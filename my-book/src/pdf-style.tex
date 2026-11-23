@@ -1,4 +1,3 @@
-
 % ============================================================
 % Custom Pandoc PDF Styling
 % No Eisvogel dependency
@@ -29,6 +28,19 @@
 \definecolor{codebackground}{HTML}{F0F0F0}
 \definecolor{quotebackground}{HTML}{F5F5F5}
 \definecolor{quoteborder}{HTML}{B8B8B8}
+
+\colorlet{admnoteaccent}{HTML}{1E66B0}    % note / info: blue
+\colorlet{admnotebg}{HTML}{EAF2FB}
+\colorlet{admtipaccent}{HTML}{2E7D32}    % tip / important / success: green
+\colorlet{admtipbg}{HTML}{EAF6EA}
+\colorlet{admwarnaccent}{HTML}{E67E22}   % warning / caution: orange
+\colorlet{admwarnbg}{HTML}{FDF3E7}
+\colorlet{admquestionaccent}{HTML}{0E7C86} % question / example: teal
+\colorlet{admquestionbg}{HTML}{E8F6F7}
+\colorlet{admdangeraccent}{HTML}{C0392B}  % danger / failure / bug: red
+\colorlet{admdangerbg}{HTML}{FBECEB}
+\colorlet{admabstractaccent}{HTML}{5E6D7E} % abstract / summary: gray-blue
+\colorlet{admabstractbg}{HTML}{EEF2F5}
 
 % ------------------------------------------------------------
 % Code block formatting
@@ -71,6 +83,83 @@
     {\end{mdframed}}
 
 % ------------------------------------------------------------
+% Admonition boxes (mdBook admonitions -> color-coded alerts)
+% ------------------------------------------------------------
+% mdbook-pandoc emits fenced admonitions as LaTeX environments named
+% admonition-note, admonition-tip, admonition-warning, etc. These are
+% rendered as tinted boxes with a colored left bar; the title text in
+% the source (e.g. "Note") stays as body text inside the box.
+
+\makeatletter
+
+% Shared frame builder: #1 accent color, #2 background color
+\newcommand{\admonitionbegin}[2]{%
+  \begin{mdframed}[
+    backgroundcolor=#2,
+    linecolor=#1,
+    linewidth=3pt,
+    topline=false,
+    bottomline=false,
+    rightline=false,
+    leftline=true,
+    innerleftmargin=12pt,
+    innerrightmargin=10pt,
+    innertopmargin=8pt,
+    innerbottommargin=8pt,
+    skipabove=12pt,
+    skipbelow=12pt,
+    needspace=3\baselineskip
+  ]\ignorespaces
+}
+\newcommand{\admonitionend}{\end{mdframed}}
+
+% Define an admonition environment only if not already defined
+% (avoids clashing with definitions injected by the backend).
+\newcommand{\defineadmonitionifnew}[3]{%
+  \ifcsname #1\endcsname\else
+    \newenvironment{#1}
+      {\admonitionbegin{#2}{#3}}
+      {\admonitionend}
+  \fi
+}
+
+\defineadmonitionifnew{admonition-note}{admnoteaccent}{admnotebg}
+\defineadmonitionifnew{admonition-tip}{admtipaccent}{admtipbg}
+\defineadmonitionifnew{admonition-warning}{admwarnaccent}{admwarnbg}
+\defineadmonitionifnew{admonition-important}{admtipaccent}{admtipbg}
+\defineadmonitionifnew{admonition-caution}{admwarnaccent}{admwarnbg}
+\defineadmonitionifnew{admonition-danger}{admdangeraccent}{admdangerbg}
+\defineadmonitionifnew{admonition-example}{admquestionaccent}{admquestionbg}
+\defineadmonitionifnew{admonition-question}{admquestionaccent}{admquestionbg}
+\defineadmonitionifnew{admonition-abstract}{admabstractaccent}{admabstractbg}
+
+% Aliases for alternate admonish spellings -> existing environments
+\newcommand{\admenvalias}[2]{%
+  \expandafter\let\csname #1\expandafter\endcsname\csname #2\endcsname
+  \expandafter\let\csname end#1\expandafter\endcsname\csname end#2\endcsname
+}
+\admenvalias{admonition-info}{admonition-note}
+\admenvalias{admonition-todo}{admonition-note}
+\admenvalias{admonition-hint}{admonition-tip}
+\admenvalias{admonition-attention}{admonition-warning}
+\admenvalias{admonition-success}{admonition-tip}
+\admenvalias{admonition-check}{admonition-tip}
+\admenvalias{admonition-done}{admonition-tip}
+\admenvalias{admonition-help}{admonition-question}
+\admenvalias{admonition-faq}{admonition-question}
+\admenvalias{admonition-failure}{admonition-danger}
+\admenvalias{admonition-fail}{admonition-danger}
+\admenvalias{admonition-missing}{admonition-danger}
+\admenvalias{admonition-error}{admonition-danger}
+\admenvalias{admonition-bug}{admonition-danger}
+\admenvalias{admonition-cite}{admonition-abstract}
+\admenvalias{admonition-quote}{admonition-abstract}
+\admenvalias{admonition-tldr}{admonition-abstract}
+\admenvalias{admonition-summary}{admonition-abstract}
+
+\makeatother
+
+% ------------------------------------------------------------
 % Typography
 % ------------------------------------------------------------
 
@@ -96,6 +185,15 @@
 
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
+
+% ------------------------------------------------------------
+% Start each section on a new page
+% ------------------------------------------------------------
+% Makes \section begin a fresh page (skipping the very first section
+% so the page after the TOC is not left blank). \chapter already
+% starts a new page under the book class.
+\usepackage{titlesec}
+\newcommand{\sectionbreak}{\ifnum\value{section}>0\clearpage\fi}
 
 % ------------------------------------------------------------
 % End custom styling

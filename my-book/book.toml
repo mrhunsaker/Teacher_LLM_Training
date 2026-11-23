@@ -53,7 +53,8 @@ file-scope = true
 number-sections = true 
 standalone = true 
 table-of-contents = true 
-list-tables = true
+list-tables = true 
+include-in-header = "src/pdf-style.tex"
 
 [output.pandoc.markdown.extensions]
 math = true

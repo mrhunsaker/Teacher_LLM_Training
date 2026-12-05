@@ -46,7 +46,7 @@ Choose one of the nine fictional cases in the [unified Buendía-family case coll
 
 ### Sessions 7–10: AI literacy and independent performance
 
-7. **AI literacy foundations:** Understand LLM generation, context, variability, and appropriate tool choice.
+7. **AI literacy foundations:** Understand LLM generation, context, variability, and appropriate tool choice. Run a hands-on experiment that compares repeated and cross-tool responses to explore deterministic versus probabilistic output.
 8. **Misconceptions and failure analysis:** Identify unsupported claims and correct flawed prompts and responses.
 9. **Critical evaluation lab:** Verify claims, calculations, citations, accessibility, privacy, and task fit.
 10. **Independent performance capstone:** Complete and explain an independently planned, built, refined, and verified artifact using a role-relevant fictional case.

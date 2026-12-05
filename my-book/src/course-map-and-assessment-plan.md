@@ -32,7 +32,7 @@ This is the definitive self-study map for the course. It brings the six applied 
 | 4 | Excel progress monitoring | Enter synthetic data, verify formulas and calculations, graph performance, and describe the graph in text | Excel-ready tracker and verified data summary |
 | 5 | Data-based decisions and refinement | Examine level, trend, variability, comparability, prompt dependence, and competing explanations | Evidence-based review and next-step plan |
 | 6 | Copilot email triage and applied-course consolidation | Triage simulated email; verify original sources and dates; reflect on the six applied workflows | Advisory action report and applied-course reflection |
-| 7 | AI literacy foundations | Compare generation with retrieval, databases, calculation, observation, and professional judgment | AI operation classification and limitation explanation |
+| 7 | AI literacy foundations | Compare generation with retrieval, databases, calculation, observation, and professional judgment; complete Experiment 7.1, a same-prompt, repeated-chat, and cross-tool comparison of deterministic and probabilistic output | AI operation classification, limitation explanation, and Experiment 7.1 comparison record |
 | 8 | Misconceptions and failure analysis | Annotate a flawed response; identify unsupported claims; repair the prompt | E/I/U/X annotation and revised prompt |
 | 9 | Critical evaluation lab | Verify claims, calculations, citations, accessibility, privacy, and task fit; decide retain/revise/reject/gather evidence | Completed critical-review record |
 | 10 | Independent performance capstone | Independently plan, refine, build, verify, and explain work on a role-relevant fictional case | Capstone portfolio, 0–3 rubric, reflection |

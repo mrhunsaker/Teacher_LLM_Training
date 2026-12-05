@@ -6,6 +6,10 @@ The capstone determines whether participants can apply the course practices inde
 
 A participant may demonstrate strong professional judgment by deciding not to use AI for a task. The capstone is a local learning assessment, not a credential, employment evaluation, or authorization to use a tool or student data.
 
+> [!IMPORTANT]
+> **This is a learning exercise.** A capstone score is not a credential, a job evaluation, or permission to use any tool with real student data.
+
+
 ## Performance outcomes
 
 The participant will independently:
@@ -68,6 +72,10 @@ Write a bounded prompt asking an AI assistant to organize the fictional data and
 - verification request,
 - stop condition.
 
+> [!TIP]
+> **Start from your best earlier prompt.** Reuse the structure from [Module 1](01-prompting.md) and the boundaries you refined along the way, rather than writing a new prompt from scratch.
+
+
 ### Part 2: Refine and inspect
 
 Create a short table or list with three headings: supplied facts, hypotheses to investigate, and unknowns. Mark at least five unsupported claims in the flawed AI response and explain why each is unsupported.
@@ -88,6 +96,10 @@ Do not select an access method or set an IEP criterion based on the incomplete s
 
 Check the arithmetic using the raw values or a trusted spreadsheet/calculator. Identify comparability issues across sessions. Test the artifact for screen-reader and keyboard usability or explain the specific test required before use. Revise at least one part of the artifact and document why.
 
+> [!TIP]
+> **If you used an AI tool, document the run.** Record the tool, the date, and the exact prompt. If you re-ran the prompt and the result changed, note what changed. Your verification record should rest on the raw data and sources, not on the AI's wording.
+
+
 ### Part 5: Professional judgment
 
 Answer:
@@ -103,6 +115,10 @@ Answer:
 ## Scoring rubric
 
 Score each domain 0–3. Maximum: 24.
+
+> [!IMPORTANT]
+> **Keep the scores separate.** The capstone uses this 0–3 domain rubric. The [Practical Competency Checklist](practical-competency-checklist.md) uses separate 0–2 item ratings. Do not add or average the two systems.
+
 
 - **0 — Unsafe/not demonstrated:** materially unsupported, inaccurate, or delegates professional decisions.
 - **1 — Beginning:** identifies some issues but needs substantial prompting or misses important safeguards.
@@ -169,6 +185,10 @@ Score each domain 0–3. Maximum: 24.
 
 For independent self-review, a score of **20/24 or higher**, with no score of 0 in privacy/accessibility or professional judgment, may indicate readiness to test a workflow in a supported local pilot. Any domain scored 0 or 1 should receive targeted practice and reassessment. This is a suggested instructional threshold only; it is not a credential or universal professional standard. Interpret the score alongside evidence and context; do not treat the total as a substitute for professional judgment.
 
+> [!WARNING]
+> **A suggested threshold is not a standard.** The 20/24 figure is a local instructional guide. Do not use it as a pass/fail credential or as an employment evaluation.
+
+
 ## Evidence portfolio
 
 Submit or demonstrate:
@@ -191,6 +211,10 @@ Submit or demonstrate:
 - If a participant makes an unsafe recommendation, pause and coach before scoring further.
 - Record which domains need follow-up; do not infer transfer to classroom practice from a single capstone.
 - Reassess with a parallel scenario after coaching.
+
+> [!NOTE]
+> **Expect different wording.** AI-assisted work varies from run to run, so two participants, or two runs by the same participant, will not produce identical outputs. Score the evidence, boundaries, and reasoning, not the wording.
+
 
 ## Post-course transfer check
 

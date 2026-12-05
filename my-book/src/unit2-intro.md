@@ -4,6 +4,10 @@ Unit 2 builds the critical AI literacy and independent judgment needed to evalua
 
 Continue using the same fictional case selected for Unit 1. Complete the materials in order and keep evidence of what you verified, revised, rejected, and decided independently.
 
+> [!NOTE]
+> **Lesson 7 includes a hands-on experiment.** You will need two different chat-based AI tools, a word processor, and a spreadsheet. See [Experiment 7.1](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer).
+
+
 ## Unit materials
 
 ### [2.2 AI Literacy Self-Directed Practice Guide — Sessions 7–10](ai-literacy-self-study-guide.md)
@@ -12,7 +16,7 @@ The guide organizes the final four sessions into an independent study sequence. 
 
 ### [2.3 Lesson 7 — AI Literacy Foundations](09-ai-literacy-foundations.md)
 
-Establish a practical understanding of generative AI and LLM behavior, including fluent but fallible output, variation, uncertainty, and the need to match tools to tasks. Identify appropriate uses and situations where not using AI is the better decision.
+Establish a practical understanding of generative AI and LLM behavior, including fluent but fallible output, variation, uncertainty, and the need to match tools to tasks. Run a hands-on experiment in which the same prompt is submitted repeatedly and to a second tool, and use the results to understand deterministic and probabilistic processes. Identify appropriate uses and situations where not using AI is the better decision.
 
 ### [2.4 Lesson 8 — AI Misconceptions and Failure Analysis](10-misconceptions-and-failure-analysis.md)
 
@@ -33,3 +37,8 @@ Use the parallel pre- and post-assessment items to evaluate critical reasoning a
 ## Unit 2 checkpoint
 
 Before completing the course, confirm that you can identify unsupported AI claims, verify important statements against authoritative sources or raw data, recognize when context is insufficient, test accessibility and privacy safeguards, and explain why professional judgment remains with the educator and authorized team.
+
+> [!TIP]
+> **Use your evidence portfolio as a checklist.** If you cannot point to evidence for one of these items, revisit the relevant lesson before the capstone.
+
+

@@ -23,7 +23,7 @@ The course teaches bounded, privacy-conscious use of large language models (LLMs
 | 4 | Excel progress monitoring | Excel-ready tracker and verified data summary |
 | 5 | Data-based decisions and refinement | Data interpretation and next-step plan |
 | 6 | Copilot email triage using simulated messages | Advisory action report with source verification |
-| 7 | AI literacy foundations | Explanation of model limits and tool selection |
+| 7 | AI literacy foundations | Explanation of model limits and tool selection; Experiment 7.1 comparison record |
 | 8 | Misconceptions and failure analysis | E/I/U/X annotation and revised prompt |
 | 9 | Critical evaluation | Verified claims, calculations, sources, accessibility, and privacy review |
 | 10 | Independent performance capstone | Artifact, verification record, reflection, and 0–3 capstone rubric |

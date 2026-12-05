@@ -7,6 +7,10 @@
 - Create a line chart and a transparent criterion flag.
 - Verify formulas before relying on the workbook.
 
+> [!NOTE]
+> **Spreadsheets are deterministic.** Given the same inputs, an Excel formula returns the same result every time. A large language model does not work this way, as you will see in [Experiment 7.1](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer). That is why this course uses a spreadsheet, not an LLM, for the arithmetic behind a progress decision.
+
+
 ## Workbook layout
 
 Create a workbook with two sheets:
@@ -29,6 +33,10 @@ Use one row per session. Add these columns:
 
 Convert the range to an Excel Table (Insert → Table) and name it `ProgressData`. Do not type over formula columns H or I.
 
+> [!TIP]
+> **Use an Excel Table so formulas fill down automatically.** After you add a new row, confirm that the formula columns filled in before you enter data.
+
+
 **Sheet 2: Dashboard**
 Include the goal criterion, a chart, qualifying-session count, and a plain-language status.
 
@@ -49,6 +57,10 @@ For the requested training rule, a session qualifies when independent accuracy i
 ```
 
 This simple version treats any session above 90% as qualifying. If the team-approved target or service plan requires minimum opportunities, a specific setting, or other conditions, add those conditions to the formula before use.
+
+> [!WARNING]
+> **"Greater than 90%" means 90% does not qualify.** A session of 9/10 (90%) does not meet the rule, while 10/11 (90.9%) does. Make sure the written goal, the formula, and the chart label all use the same rule.
+
 
 On the Dashboard, if qualifying-session flags are in Data!I2:I101:
 
@@ -102,6 +114,10 @@ Then the dashboard can use:
 
 This requires rows to be sorted chronologically and no missing session rows to be mistaken for consecutive observations. Decide whether invalid sessions break the sequence and adapt the rule accordingly.
 
+> [!WARNING]
+> **Check your column letters before copying these formulas.** In the layout above, column J is already the Notes column. Put the helper count in an unused column (for example, K) and update the formulas and the dashboard reference to match. Do not enter the first illustrative formula, the one that refers to `I0`. It is shown only to explain why a helper column is needed.
+
+
 ## Validation checks
 
 - Opportunities must be positive whole numbers for a scored session.
@@ -113,6 +129,10 @@ This requires rows to be sorted chronologically and no missing session rows to b
 - Test three qualifying rows and fewer than three qualifying rows.
 - Check the chart after adding a new row.
 
+> [!IMPORTANT]
+> **Run the test cases before you enter practice or real data.** If any known case gives an unexpected result, fix the formula first. A workbook that has not been tested with known values should not support a decision.
+
+
 ## Accessibility and safe use
 
 Use clear labels, high contrast, keyboard-accessible tables, and no color-only status. Add text status in addition to any conditional formatting. Protect formula cells if appropriate, but ensure authorized staff can maintain the workbook. Store it only in district-approved locations.
@@ -120,3 +140,8 @@ Use clear labels, high contrast, keyboard-accessible tables, and no color-only s
 ## Scope of the status flag
 
 “Training criterion met” means only that the entered rows meet the formula as written. It does not automatically mean the target is achieved, services or instruction should change, or the learner no longer needs support. Review data quality, independence, generalization, maintenance, and team-defined conditions before making instructional decisions.
+
+> [!CAUTION]
+> **A flag is a review cue, not a decision.** "Training criterion met" never means that a student has mastered a skill or that instruction should change. Those decisions belong to the responsible professional and the team.
+
+

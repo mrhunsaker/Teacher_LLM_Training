@@ -10,6 +10,10 @@
 
 If your role contributes to IEP goal development, use this module to brainstorm options for qualified educator and team review. If your role does not write IEP goals, use the same process to clarify a measurable educational question, service outcome, or observation target within your scope. Do not draft clinical goals, assessment conclusions, or IEP language outside your role or authority. The digital-access example below is one worked example, not a required case.
 
+> [!IMPORTANT]
+> **Stay within your role.** The model can brainstorm options, but only qualified professionals and the IEP team decide goals, services, and placement. If goal writing is outside your role, use this module to define an observation target or a list of questions for the authorized team.
+
+
 Examples of other role-relevant targets include:
 
 - **Deaf and hard-of-hearing education:** define observable access and participation indicators during classroom discussion, while recording the communication supports and conditions.
@@ -36,6 +40,10 @@ Use a synthetic profile for practice. Do not paste a full IEP or evaluation. Inc
 
 Avoid unnecessary disability labels and unique personal details. For an actual student, use only a district-approved system and minimum necessary information.
 
+> [!CAUTION]
+> **Use a synthetic profile for practice.** Do not paste a full IEP, an evaluation report, or any information that could identify a real learner into an AI tool unless your district has approved that exact tool and workflow.
+
+
 ## Step 2: Ask for goal options, not a final IEP
 
 Copy and adapt this prompt:
@@ -54,6 +62,10 @@ Copy and adapt this prompt:
 >
 > **Output:** A table with three candidate goals, followed by a short list of missing information the IEP team should consider. Stop there.
 
+> [!WARNING]
+> **The 90% criterion is a training convention.** The prompt asks the model to treat it as a requested draft criterion and to say so if it does not fit the skill. Check whether the model silently changed the criterion or invented baseline data.
+
+
 ## Step 3: Ask targeted follow-up questions
 
 The model should help identify what is not yet known. Ask one question at a time:
@@ -64,6 +76,10 @@ The model should help identify what is not yet known. Ask one question at a time
 - “What evidence supports the proposed criterion for this learner?”
 
 Do not ask the model to fill gaps by guessing. Return to observation, assessment, student input, and team discussion.
+
+> [!TIP]
+> **Brainstorming is where variation helps.** If you run this prompt more than once, you will likely get different goal options each time. For brainstorming that is useful, because you collect more candidate ideas. It becomes a problem only when you treat any one output as the answer. [Module 7](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer) explains why the outputs differ.
+
 
 ## Step 4: Check the goal
 
@@ -78,9 +94,17 @@ A useful draft makes clear:
 
 IDEA requires measurable annual goals and a statement of how progress toward goals will be measured and when periodic progress reports will be provided. See [34 CFR § 300.320](https://sites.ed.gov/idea/regs/b/d/300.320). This course does not provide legal advice; follow state and district requirements.
 
+> [!NOTE]
+> **Check the source yourself.** Confirm the current regulation text and any additional state or district requirements directly, rather than relying on an AI summary of the law. [Module 9](11-critical-evaluation-lab.md) practices this check.
+
+
 ## Important measurement distinction
 
 Report both accuracy and assistance. A learner may complete a task accurately with verbal cues, modeling, or physical guidance. Those data are valuable, but they should not be recorded as independent performance. Define prompt levels before collecting data.
+
+> [!WARNING]
+> **Prompted is not independent.** If the model reports a single combined accuracy figure, ask it to separate independent and prompted performance, and do not record prompted responses as independent.
+
 
 ## Quality check
 
@@ -95,3 +119,8 @@ Report both accuracy and assistance. A learner may complete a task accurately wi
 ## Practice assignment
 
 Choose the synthetic snapshot in this module or the role-relevant case you selected from the [unified Buendía-family case collection](multidisciplinary-case-studies.md). Generate up to three role-appropriate goal or outcome options. If IEP goal writing is outside your role, produce an observation target or questions for the authorized team instead. Highlight every phrase that needs a team decision. Revise one option without allowing the model to invent facts.
+
+> [!TIP]
+> **Keep your highlights.** The list of phrases that need a team decision is useful evidence. Save it with the option you revised and a note about what you changed and why.
+
+

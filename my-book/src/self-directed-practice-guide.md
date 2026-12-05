@@ -14,6 +14,10 @@ The course is designed for special education professionals—including special a
 
 Use an LLM only as a bounded drafting, questioning, and analysis partner. It does not replace student assessment, educator judgment, IEP-team decisions, or professional responsibility.
 
+> [!IMPORTANT]
+> **The professional decides.** The model drafts, questions, and organizes. Assessment, goals, services, placement, and IEP-team decisions stay with qualified people.
+
+
 ## Course purpose and learning outcomes
 
 By completing Sessions 1–6, you will practice how to:
@@ -36,6 +40,10 @@ By completing Sessions 1–6, you will practice how to:
 
 Do not connect personal or district email accounts. The email practice uses simulated messages.
 
+> [!CAUTION]
+> **Do not connect a real mailbox.** Session 6 uses fictional messages only. Connecting a personal or district account to an AI tool for practice is not part of this course.
+
+
 ## Session 1: Bounded prompting
 
 **Estimated time:** 75–90 minutes.
@@ -49,6 +57,10 @@ Do not connect personal or district email accounts. The email practice uses simu
 - Annotate facts, assumptions, and unknowns in the output.
 
 **Save:** One bounded prompt, its revision, and a note identifying decisions the model must not make.
+
+> [!TIP]
+> **Test more than once.** If you run your prompt in a live tool, run it a second time and note what differs. Differences are expected; see [Module 7](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer) for why.
+
 
 **Self-check:** The prompt has one task; uses no real student information; distinguishes facts from unknowns; requests a usable output format; and explicitly prohibits diagnosis, eligibility, placement, service, or IEP-team decisions.
 
@@ -100,6 +112,10 @@ Do not connect personal or district email accounts. The email practice uses simu
 
 **Save:** A completed spreadsheet tracker and a written data summary with verification notes.
 
+> [!TIP]
+> **Let the spreadsheet do the arithmetic.** Use Excel for calculations and an LLM, if at all, only to describe values you have already verified.
+
+
 **Self-check:** The record documents valid opportunities, prompt levels, accommodations, conditions, and missing data. Do not treat a spreadsheet flag or chart as an instructional decision.
 
 ## Session 5: Interpret and refine
@@ -117,6 +133,10 @@ Do not connect personal or district email accounts. The email practice uses simu
 **Save:** A verified interpretation, limitations, possible explanations, and review plan.
 
 **Self-check:** No causal claim is made from a small dataset. Do not change instruction solely because a model recommends it.
+
+> [!NOTE]
+> **Preview of Session 7.** If you ask the model to describe the same data twice, the descriptions may differ. Session 7 gives you a structured way to examine that variation.
+
 
 ## Session 6: Copilot workflow and applied-course consolidation
 

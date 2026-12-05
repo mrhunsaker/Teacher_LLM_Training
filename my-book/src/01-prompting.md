@@ -7,6 +7,10 @@
 - Review the output before using it.
 - Use prompting as part of a collaborative design cycle rather than a one-time request for a finished plan.
 
+> [!NOTE]
+> **Start here.** Every later module reuses the prompt structure you build in this one. As you work, keep a running document of your prompts, your revisions, and what the model got wrong. You will use it as evidence in the workbook and portfolio.
+
+
 ## The course design cycle: Plan → Refine → Build → Refine
 
 A prompt is one move in a professional workflow, not a substitute for planning. The educator or qualified service provider owns the sequence and approves each transition.
@@ -18,6 +22,10 @@ A prompt is one move in a professional workflow, not a substitute for planning. 
 
 Do not let the model move from brainstorming to goal writing, service recommendations, or instructional programming unless the responsible professional explicitly requests that next step within their role and authority. A useful collaboration includes teacher edits, rejected suggestions, and a brief record of why the plan changed.
 
+> [!WARNING]
+> **Watch for scope creep.** If the model starts drafting goals, recommending services, or suggesting placement before you asked, stop. Restate the boundary and discard the extra content rather than editing it down. Unrequested content that stays in a draft is easy to carry forward by mistake.
+
+
 ## The six-part prompt
 
 1. **Role:** What perspective should the model use? Example: “You are a planning assistant supporting a special education professional. My role and scope of practice are [state role].”
@@ -26,6 +34,10 @@ Do not let the model move from brainstorming to goal writing, service recommenda
 4. **Constraints:** What it must and must not do.
 5. **Output format:** A table, short list, or specific headings.
 6. **Stop condition:** Tell it exactly when to stop and what not to add.
+
+> [!TIP]
+> **Use the six parts as a diagnostic checklist.** When a response goes wrong, one of the six parts is usually missing or vague. Tighten that part and run the prompt again instead of making the whole prompt longer.
+
 
 ## Copy-ready bounded prompt
 
@@ -43,6 +55,10 @@ Do not let the model move from brainstorming to goal writing, service recommenda
 >
 > **Stop condition:** After producing the requested output and the brief compliance check, stop.
 
+> [!CAUTION]
+> **Fill the brackets safely.** Paste only fictional or district-approved, de-identified information. Real student details entered into an unapproved tool may be a reportable privacy incident, not a practice mistake.
+
+
 ## Practice: tighten a vague request
 
 Vague: “Make a complete special education plan for this student.”
@@ -54,6 +70,10 @@ Bounded: “Using only the fictional case facts and synthetic baseline below, he
 The six-part prompt above remains the standard starting point. The interview workflow below is an **optional companion method**, not a replacement for the copy-ready bounded prompt or the existing Plan → Refine → Build → Refine process. It is useful when the professional knows the desired outcome but wants help identifying what the prompt needs to specify.
 
 The LLM first interviews the professional, one question at a time. The professional's answers are then used to assemble and refine the actual task prompt. The model must not answer its own questions, fill gaps with assumptions, or move into the requested analysis/report until the professional approves the assembled prompt.
+
+> [!TIP]
+> **"I don't know" is a valid answer.** During the interview, record missing information as unknown rather than guessing. Unknowns become explicit instructions in the final prompt.
+
 
 ### Step 1 — Ask the LLM to conduct a prompt-design interview
 
@@ -71,6 +91,10 @@ The LLM first interviews the professional, one question at a time. The professio
 > 9. The stop condition and what should happen if essential information is missing.
 >
 > Do not request names or other identifiable student information. Do not infer answers. If I do not know an answer, record it as unknown and ask whether the final prompt should request clarification, state the limitation, or omit that element. When you have enough information, summarize my answers and ask me to correct or approve the summary. Do not generate the final task prompt until I approve.
+
+> [!IMPORTANT]
+> **You approve the prompt, not the model.** Do not let the model answer its own interview questions or assemble the final prompt before you have reviewed and approved the summary of your answers.
+
 
 ### Step 2 — Convert the approved answers into the actual prompt
 
@@ -106,6 +130,10 @@ Use a separate prompt for each step:
 | Model assumes independence | “Report prompt level separately; do not equate prompted accuracy with independent performance.” |
 | Model gives a single answer as definitive | “Offer alternatives and state what the team must verify.” |
 
+> [!TIP]
+> **Change one thing at a time.** Add a single boundary, run the prompt again, and compare. If you add several boundaries at once, you cannot tell which one fixed the problem. Model output also varies from run to run (see [Module 7](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer)), so a fix should hold up across more than one test.
+
+
 ## Quality check
 
 - Is there one clear task?
@@ -119,3 +147,8 @@ Use a separate prompt for each step:
 ## Practice assignment
 
 Write a prompt that asks an LLM to convert a short, synthetic observation into a neutral list of observable skill components. Test it twice. Revise the prompt if the model adds diagnosis, eligibility conclusions, or recommendations you did not request. Then use a second prompt to critique the first output and record which suggestions you accepted or rejected.
+
+> [!NOTE]
+> **Your two tests will probably not match.** When you test the prompt twice, expect differences in wording and sometimes in content. This is normal behavior for most chat-based AI tools, not a sign that you did something wrong. Do not simply keep the version you like better: record what differed and revise the prompt to constrain the differences that matter. [Experiment 7.1](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer) examines this variation directly.
+
+

@@ -4,6 +4,10 @@ Unit 1 develops a practical, human-directed workflow for using large language mo
 
 Work through the materials below in order. Use one fictional case from the [Unified Buendía-Family Special Education Case Studies](multidisciplinary-case-studies.md) throughout the unit, and retain the artifacts you create for the final workbook.
 
+> [!IMPORTANT]
+> **Fictional or approved data only.** All practice in this unit uses fictional or synthetic information. Do not enter real student information into any AI tool unless your district has approved that exact tool and workflow.
+
+
 ## Unit materials
 
 ### [1.2 AI Skills Self-Directed Practice Guide — Sessions 1–6](self-directed-practice-guide.md)
@@ -45,3 +49,8 @@ Consolidate the unit's work in a text-based workbook. Organize the prompts, plan
 ## Unit 1 checkpoint
 
 Before moving to Unit 2, review your evidence portfolio and confirm that you can define a bounded task, distinguish facts from hypotheses and unknowns, build a task-aligned measurement tool, verify calculations and interpretations, and explain which decisions remain with the responsible professional or team.
+
+> [!TIP]
+> **If you cannot yet do one of these, return to the module that teaches it** before you start Unit 2, rather than carrying the gap forward.
+
+

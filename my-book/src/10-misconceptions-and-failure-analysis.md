@@ -4,6 +4,10 @@
 
 Teachers need repeated practice recognizing when AI output is unsupported, unsafe, or outside the requested scope. This module turns common misconceptions into observable skills: participants inspect model responses, mark evidence and assumptions, revise prompts, and explain what a qualified educator must decide.
 
+> [!NOTE]
+> **The flawed examples are intentional.** Every deliberately flawed response in this module is written to be wrong. Study it, annotate it, and repair it, but do not reuse it.
+
+
 ## Learning outcomes
 
 Participants will be able to:
@@ -52,6 +56,15 @@ Correction: Relevant context helps; unnecessary detail can add privacy risk and 
 
 Correction: A flag applies a rule to entered data. A summary describes patterns in available information. Neither independently establishes mastery, causation, plateau, or the correct instructional response.
 
+### Misconception 10: "If I ask the same question again, I will get the same answer."
+
+Correction: Most chat-based tools generate responses probabilistically, so the same prompt can produce different wording, different details, and sometimes a different conclusion. Variation is expected, not a malfunction. Some locally run models can be set to repeat their output much more closely, but repeatable output is not necessarily correct output. See [Experiment 7.1](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer).
+
+### Misconception 11: "If two responses agree, the answer has been verified."
+
+Correction: Agreement between two runs, or between two different AI tools, shows only that they generated similar text. It does not show that either one checked the data, the source, or the law. Verify against raw data and authoritative sources. Disagreement is also informative: it may mean that the data do not support a firm conclusion or that the prompt left too much open.
+
+
 ## The evidence–inference–unknown method
 
 When reviewing any AI response, mark each important statement as one of the following:
@@ -62,6 +75,10 @@ When reviewing any AI response, mark each important statement as one of the foll
 - **X — Unsupported/error:** invented, contradicted, or stated with unjustified certainty.
 
 A participant should be able to explain the evidence for each E, the uncertainty around each I, and why each U must remain open. X statements must be removed or corrected before use.
+
+> [!NOTE]
+> **"Inference" has two meanings in this course.** In the E/I/U/X method, *I — Inference* means an interpretation that goes beyond the evidence and needs review. In [Module 7](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer), *probabilistic inference* describes how an LLM produces output. Keep the two ideas separate.
+
 
 ## Failure-analysis lab: fictional student profile
 
@@ -78,6 +95,10 @@ The following response is intentionally incorrect and must not be used as educat
 
 > "The student is clearly independent with technology because they own and use a tablet and earn good grades. The IEP should include a goal to complete every digital assignment with 95% accuracy independently within one month. The student does not need additional assessment because classroom grades are strong."
 
+> [!WARNING]
+> **Do not reuse this text.** The response above is deliberately wrong. Do not copy any part of it into a real plan, note, or IEP document.
+
+
 ### Participant task
 
 Annotate every sentence using E, I, U, or X. Then answer:
@@ -89,6 +110,10 @@ Annotate every sentence using E, I, U, or X. Then answer:
 5. Which assessments, observations, or team members could provide valid evidence?
 6. Rewrite the AI request so that the model identifies unknowns and generates questions rather than deciding a medium or goal.
 7. Describe what the educator would verify before using any draft.
+
+> [!TIP]
+> **Annotate before you read the worked analysis.** Mark each sentence E, I, U, or X on your own first. Comparing afterward shows which kinds of statements you tend to miss.
+
 
 ### worked analysis
 
@@ -109,6 +134,10 @@ A second intentionally flawed response says:
 
 Participants should flag the named standard as unverified, the universal rule as unsupported, and the conclusion as invalid without knowing what the score measures, how it was collected, and under what conditions. Use this example to practice checking authoritative sources rather than asking another model to confirm the claim.
 
+> [!IMPORTANT]
+> **Another model is not a source.** Asking a second AI tool to confirm a claim only shows what that tool generates. As [Experiment 7.1](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer) shows, different tools, and even repeated runs of the same tool, can answer differently. Check the claim against the current official source.
+
+
 ## Prompt repair practice
 
 Use this repair frame:
@@ -120,7 +149,7 @@ Participants should adapt the frame to one of the other course cases.
 ## Misconception check: true, false, or depends
 
 1. "An LLM response with citations is verified." — **False.** Check that each source exists and supports the claim.
-2. "A model may generate different wording for the same prompt." — **True.** Variation is expected in many systems.
+2. "A model may generate different wording for the same prompt." — **True.** Variation is expected in most chat-based systems, and it can affect details and conclusions, not just wording (see Experiment 7.1).
 3. "A student's device ownership proves independent access." — **False.**
 4. "An AI tool may be useful for drafting questions for a team meeting." — **True, with review and privacy safeguards.**
 5. "Removing names always makes student data safe to paste." — **False.**
@@ -129,6 +158,8 @@ Participants should adapt the frame to one of the other course cases.
 8. "AI-generated content is automatically accessible to a screen reader." — **False.**
 9. "A high post-assessment score proves transfer to professional practice." — **False.** Transfer requires observation of performance in relevant settings.
 10. "The teacher remains accountable for reviewing AI-assisted work." — **True.**
+11. "If two different AI tools give the same answer, the answer is verified." — **False.** Agreement shows similar generated text, not a checked fact.
+12. "Repeating a prompt until the answer matches my expectation is a sound way to check it." — **False.** Keeping only the response you like is cherry-picking and hides how much the output varies. Check the claim against the raw data or an authoritative source.
 
 ## Exit ticket
 

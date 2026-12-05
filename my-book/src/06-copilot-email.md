@@ -15,9 +15,17 @@ Use the district-managed Microsoft 365 account and tenant. Microsoft describes e
 
 For this workflow, keep student-identifiable details out of prompts unless the district has explicitly approved the precise system and use. Prefer a summary that says “review classroom access question” rather than repeating sensitive student information. Do not paste email contents into an external LLM.
 
+> [!CAUTION]
+> **Real email stays inside the district-approved tool.** Do not paste real messages into a consumer chatbot, and do not forward district email to an outside address. For practice in this course, use only the fictional messages in [Practice Lab 4](practice-labs.md).
+
+
 ## Important: daily prompt versus automatic workflow
 
 The prompt below creates a repeatable morning review, but it does not schedule itself. In the basic workflow, the teacher opens Outlook and runs it at the start of the workday. Outlook's built-in **Prioritize my inbox**, where available, can evaluate incoming messages using Microsoft's priority categories, but it is not the same as generating this custom dated 1–5 report. A truly scheduled unattended digest would require a district-approved automation such as Power Automate, appropriate licensing/connectors, administrator approval, and privacy/security review. Do not build an unattended email-flow or grant mailbox access to an unapproved service.
+
+> [!WARNING]
+> **Do not automate this yet.** Running the prompt each morning is a manual, human-supervised workflow. Scheduling, mailbox permissions, and automation need district approval and a security review before anyone builds them.
+
 
 ## Option A: Copilot Chat in Outlook
 
@@ -67,6 +75,10 @@ It is also technically possible to perform this workflow with a locally installe
 
 Running capable local models can consume substantial RAM, GPU memory/VRAM, CPU capacity, disk space, and battery, and may slow other applications. Building and maintaining the mail connection, model runtime, and safeguards also requires technical work. This is a large drag on computer resources and beyond the scope of this course. The course focuses on district-approved hosted tools and simple, human-reviewed workflows.
 
+> [!NOTE]
+> **Local models are optional and advanced.** They are outside the main workflow of this course. [Module 7](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer) includes a short, optional comparison of how locally run models and hosted chat tools differ in how repeatable their answers are.
+
+
 ## Copy-ready morning prompt
 
 > Review the email messages available to you in my Outlook inbox received since my last workday review. Do not send, reply, forward, delete, archive, flag, or move any messages. Do not create calendar events or tasks. This is a read-and-report-only request.
@@ -88,6 +100,10 @@ Running capable local models can consume substantial RAM, GPU memory/VRAM, CPU c
 >
 > **Stop condition:** Return the report only. Wait for my review and further instructions.
 
+> [!WARNING]
+> **Keep the request read-only.** If the assistant offers to reply, archive, flag, or create tasks for you, decline. Mark a message as handled only after you have completed the action yourself.
+
+
 ## Create your priority list
 
 Use district-approved role names or contact names in the prompt. Examples include supervisor, case manager, principal, related-service coordinator, classroom teacher, or a district safety contact. Avoid copying broad address books or distribution lists into the prompt. Define what makes a sender important and what makes a message actionable.
@@ -104,6 +120,10 @@ Use district-approved role names or contact names in the prompt. Examples includ
 
 Copilot may not know district-specific urgency. The teacher must review the message and apply professional judgment.
 
+> [!NOTE]
+> **Scores can change from run to run.** The same inbox, run twice, may produce different urgency scores or a different order, because the response is generated rather than calculated (see [Module 7](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer)). Treat every score as a suggestion, and open the original message for any item scored 4 or 5 or with an unclear deadline.
+
+
 ## Build a daily checklist
 
 - [ ] Sign in to the district account and confirm the approved Copilot experience.
@@ -113,6 +133,10 @@ Copilot may not know district-specific urgency. The teacher must review the mess
 - [ ] Move confirmed actions into the district-approved task system or personal work list.
 - [ ] Mark messages handled only after completing the action yourself.
 - [ ] Recheck the inbox during the day; the morning report is a snapshot, not continuous monitoring.
+
+> [!TIP]
+> **Keep the checklist where you will see it.** A short, repeatable routine is more reliable than remembering each step. Adjust the list to match your district's approved task system.
+
 
 ## Product limitations to know
 
@@ -130,3 +154,8 @@ Microsoft's Outlook “Prioritize my inbox” feature, where available, assigns 
 ## Practice assignment
 
 Use a fictional set of five emails. Run the prompt, check the extracted actions and dates against the source messages, and correct any missed or invented item. Do not use real student or family messages for this practice.
+
+> [!TIP]
+> **Ready-made practice messages.** [Practice Lab 4](practice-labs.md) includes a set of simulated messages with a self-check key, including a message that supersedes an earlier request.
+
+

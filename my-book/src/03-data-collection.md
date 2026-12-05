@@ -22,6 +22,10 @@ Before creating a worksheet, answer:
 
 Do not use a percentage if the denominator is unclear. For task analysis, score each step consistently. For frequency, record count and observation duration. For latency or fluency, record time using a defined start and stop.
 
+> [!IMPORTANT]
+> **Define first, build second.** If two adults cannot answer these seven questions the same way, the data they collect will not be comparable. Write the answers down before you ask an AI tool to generate any form.
+
+
 ## Shared data dictionary
 
 | Field | Definition |
@@ -39,6 +43,10 @@ Do not use a percentage if the denominator is unclear. For task analysis, score 
 | Notes | Brief factual context; avoid subjective labels |
 
 Adapt prompt codes to the student's plan and district terminology. Physical prompting may be inappropriate for some skills; never use a code set without team agreement.
+
+> [!WARNING]
+> **Prompt codes must match the student's plan.** Do not adopt a code set because an AI tool suggested it. Confirm the codes with the team, and do not assume that every prompt level is appropriate for every skill.
+
 
 ## Direct-instruction or service data-collection sheet
 
@@ -73,9 +81,17 @@ Classroom-partner data should not require staff to interrupt instruction or cond
 - Record the number of opportunities as well as the percentage. 10/11 and 1/1 are not equally stable estimates.
 - For skills with safety implications, follow the specific safety protocol; do not treat a percentage threshold as permission to reduce supervision.
 
+> [!CAUTION]
+> **Safety skills are different.** A percentage on a data sheet never replaces the safety protocol for a skill. Do not reduce supervision on the basis of a score.
+
+
 ## Prompt to create a tailored worksheet
 
 > Create two one-page data collection forms for the following synthetic instructional, communication, behavioral, access, or related-service skill and operational definition: [insert]. One form is for the professional delivering the instruction or service; the other is for a classroom partner or second observer in a relevant routine. Adapt fields to the selected discipline and case. Both forms must measure the same observable behavior and use the same definition of opportunity, correct response, prompt levels, and access conditions. Include date, setting/activity, opportunities, independent correct, prompted correct, incorrect/no response, and factual notes. Do not invent student information. Use accessible, uncluttered formatting and plain labels. Output the two tables only.
+
+> [!TIP]
+> **Test the forms before you trust them.** Have a colleague score the same short scenario (a written vignette or a video) using only your form. If two scorers disagree, revise the definition of an opportunity or a prompt code. The AI-generated form is a draft; your written definition is the standard.
+
 
 ## Accessibility considerations
 
@@ -86,6 +102,10 @@ Classroom-partner data should not require staff to interrupt instruction or cond
 - Ensure the form works with screen readers and keyboard navigation.
 - Provide a printable version with sufficient writing space.
 - Ask the student which format is usable; do not assume a single format based on a diagnostic label.
+
+> [!IMPORTANT]
+> **Test, don't assume.** Try the form with the keyboard and screen reader (or other access tools) that the intended users actually rely on. If you cannot test it, record it as "not tested" rather than assuming it works.
+
 
 ## Quality check
 

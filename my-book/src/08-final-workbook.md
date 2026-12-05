@@ -10,6 +10,10 @@ The complete Plan → Refine → Build → Refine capstone workbook, including w
 
 Open the DOCX in Microsoft Word or a compatible editor. Save a working copy before entering responses or recording review results.
 
+> [!TIP]
+> **Add your Experiment 7.1 record to your evidence portfolio.** The workbook organizes the Unit 1 and Unit 2 artifacts. Keep your same-prompt comparison table and reflection from [Module 7](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer) with them.
+
+
 ## Participant use
 
 - Select one role-relevant fictional case and use the workbook progressively across the Plan → Refine → Build → Refine cycle.

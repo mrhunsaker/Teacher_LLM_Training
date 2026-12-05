@@ -8,11 +8,19 @@ All ten fictional cases have equal standing; no discipline is the default. Use t
 
 For each session, read the linked module, complete the practice steps, save the listed evidence, and use the self-check questions before proceeding. If you cannot verify a claim or safely complete a task, record the limitation and stop rather than guessing.
 
+> [!IMPORTANT]
+> **Stopping is an acceptable outcome.** If you cannot verify a claim or safely complete a task, recording the limitation is a correct result and is better than a guess.
+
+
 ## Session 7 — AI literacy foundations
 
 **Estimated time:** 75–90 minutes.
 
 **Before you begin:** Complete the AI-literacy pre-assessment in [AI Literacy Assessment](ai-literacy-assessment.md), then read [Module 7](09-ai-literacy-foundations.md).
+
+> [!NOTE]
+> **Plan extra time for Experiment 7.1.** Session 7 now includes a hands-on comparison that takes about 45–60 minutes and needs two different chat-based AI tools. You may complete it in a separate sitting from the reading, but finish it in one block.
+
 
 **Work through:**
 1. Explain in your own words how an LLM generates a response from input and context.
@@ -20,16 +28,21 @@ For each session, read the linked module, complete the practice steps, save the 
 3. Test one bounded prompt using fictional information, or walk through the example without using a live model.
 4. Identify what the model cannot know from the supplied prompt.
 5. List one task where another tool or a human process is more appropriate.
+6. Complete [Experiment 7.1](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer): run the same data-interpretation prompt twice in the same tool (deleting the chat between runs) and once in a different tool, check the arithmetic in a spreadsheet, and compare the responses.
 
-**Save:** A short explanation of one model limitation and a task-selection note.
+**Save:** A short explanation of one model limitation, a task-selection note, and your Experiment 7.1 record (the master prompt, three responses, comparison table, spreadsheet check, and a short reflection).
 
-**Self-check:** Can you explain why fluent output is not verification? Can you name a task where AI should not be used and explain why?
+**Self-check:** Can you explain why fluent output is not verification? Can you name a task where AI should not be used and explain why? Can you explain, in your own words, why the same prompt can produce different responses and why that matters when an LLM interprets data?
 
 ## Session 8 — Misconceptions and failure analysis
 
 **Estimated time:** 75–90 minutes.
 
 **Read:** [Module 8](10-misconceptions-and-failure-analysis.md).
+
+> [!TIP]
+> **Annotate first.** Complete your own E/I/U/X annotation before you compare it with the worked analysis.
+
 
 **Work through:**
 1. Review the misconceptions identified in your pre-assessment.
@@ -47,6 +60,10 @@ For each session, read the linked module, complete the practice steps, save the 
 **Estimated time:** 75–90 minutes.
 
 **Read:** [Module 9](11-critical-evaluation-lab.md).
+
+> [!WARNING]
+> **Do not verify a claim with another AI response.** Use the current official source, the raw data, or a qualified colleague. Another model's agreement is not verification.
+
 
 **Work through:**
 1. Apply the six-step review sequence to the sample goal, service-outcome, or observation-target draft.
@@ -86,6 +103,10 @@ After completing the capstone, complete both post-assessments in a separate bloc
 - AI-literacy post-assessment: 15–20 minutes.
 
 Do not compress both assessments into the final ten minutes of the capstone. The [Course Map and Assessment Plan](course-map-and-assessment-plan.md) and each assessment's instructions specify that both post-assessments occur after the capstone.
+
+> [!IMPORTANT]
+> **Post-assessments come after the capstone.** Complete them in a separate block so that the results reflect your independent performance rather than a rushed finish.
+
 
 ## Independent learning principles
 

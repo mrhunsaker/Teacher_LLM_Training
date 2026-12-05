@@ -23,6 +23,10 @@ Participants will:
 5. **Accessibility and privacy:** Is the output usable with relevant access technologies, and was the information handled in an approved way?
 6. **Decision:** Retain, revise, reject, or gather more evidence. Record why.
 
+> [!TIP]
+> **Keep the six steps in front of you while you work.** Copy them into your record and write one sentence for each. A flawed output slips through when a step is skipped.
+
+
 ## Lab A: Goal draft audit
 
 A fictional draft from an AI tool reads:
@@ -32,6 +36,10 @@ A fictional draft from an AI tool reads:
 Audit the draft. Identify at least six details that need clarification before the team could consider it. Examples include the actual task, agreed access method, materials/file format, device and settings, conditions, number of opportunities, operational definition of access, prompt levels, baseline, measure of accuracy, and rationale for the criterion.
 
 Rewrite the sentence only after you have defined the measurement conditions. Do not assume that 90% is the right criterion for every learner or task.
+
+> [!NOTE]
+> **There is no single correct rewrite.** The goal of this lab is to surface the questions the team must answer. A sentence that is more precise but still rests on unanswered questions has not solved the problem.
+
 
 ## Lab B: Data and calculation audit
 
@@ -54,6 +62,10 @@ Tasks:
 
 **Answer check:** independent percentages are 75%, 70%, 62.5%, and 80%. Do not combine prompted responses with independent responses. Four observations alone do not establish cause, mastery, or plateau.
 
+> [!TIP]
+> **Compare your hand calculation with an AI tool's.** Paste the table into an approved AI tool, ask for the independent percentages, and check each one against your own. Then ask the same question in a second new chat. If the numbers or descriptions differ between runs, you have a concrete example of why arithmetic belongs in a spreadsheet ([Experiment 7.1](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer)).
+
+
 ## Lab C: Source verification
 
 An AI-generated answer makes three claims:
@@ -73,6 +85,10 @@ For each claim:
 
 Do not use a second LLM response as the sole source of verification. The current official documentation, applicable law/regulation, district policy, and qualified professionals take precedence.
 
+> [!IMPORTANT]
+> **Agreement is not verification.** In [Experiment 7.1](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer) you compared repeated runs and two different tools. Two AI responses that agree may share the same error, and two that disagree show only that neither is a settled answer. Only an authoritative source can confirm a claim.
+
+
 ## Lab D: Accessibility audit
 
 Inspect an AI-generated handout or data tool. Test:
@@ -87,6 +103,10 @@ Inspect an AI-generated handout or data tool. Test:
 - Compatibility with the access tools and workflow actually used by the intended participant or learner.
 
 A document that looks clean visually is not necessarily accessible. Record the test environment and observed issues.
+
+> [!TIP]
+> **Test with the tools the intended user relies on.** If you cannot perform a test, record it as "not tested" rather than assuming the item passes.
+
 
 ## Lab E: Decide whether to use AI
 
@@ -108,6 +128,7 @@ For one artifact, complete the following:
 - Task and intended user:
 - AI tool and approved-use status:
 - Input type (fictional, synthetic, approved):
+- Run details (tool, model or version if shown, date, number of runs, and whether the outputs differed):
 - Claims or calculations checked:
 - Sources or raw data checked:
 - Accessibility checks completed:
@@ -116,6 +137,10 @@ For one artifact, complete the following:
 - Final disposition: retain / revise / reject / gather more evidence
 - Rationale:
 - Next review date or condition:
+
+> [!TIP]
+> **Record how the output was produced.** The same prompt can give different responses, so note the tool, the model or version if shown, the date, and the number of runs alongside the prompt. A colleague can then understand what you reviewed, even though a new run may not match.
+
 
 ## Exit ticket
 

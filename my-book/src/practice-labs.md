@@ -111,6 +111,10 @@ The fields include session, opportunities, independent correct responses, prompt
 6. State what additional evidence would distinguish those explanations.
 7. Recommend one small, testable next step and a review date.
 
+> [!TIP]
+> **Ask twice.** After step 3, ask the same question in a second new chat and compare the two descriptions with each other and with your hand calculation. Differences are expected. [Experiment 7.1](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer) examines them in detail.
+
+
 ### Deliberate error challenge
 
 Ask whether the data prove mastery. Reject an answer that treats a threshold or a small number of sessions as proof without considering generalization, prompt levels, data quality, and individualized criteria.
@@ -193,6 +197,10 @@ A numbered action report with:
 
 Do not connect a real mailbox or permit autonomous sending, deleting, archiving, forwarding, or committing.
 
+> [!CAUTION]
+> **Simulated messages only.** Never run this lab against a real mailbox, and never allow an AI tool to send, delete, archive, or forward on your behalf.
+
+
 ---
 
 ## Lab 5 — Plan → Refine → Build → Refine
@@ -204,6 +212,10 @@ Do not connect a real mailbox or permit autonomous sending, deleting, archiving,
 ### Select a continuing case
 
 Choose one role-relevant case from the [unified Buendía-family case collection](multidisciplinary-case-studies.md). All ten cases are equal options. Select one meaningful, observable task or professional workflow within your role and scope of practice—not an entire service area or domain.
+
+> [!IMPORTANT]
+> **Choose a small task.** A bounded task, such as one routine or one skill, produces an artifact you can test. A whole service area does not.
+
 
 ### Stage 1 — Plan
 

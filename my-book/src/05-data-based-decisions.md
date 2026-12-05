@@ -21,6 +21,10 @@ Review these features:
 
 A single low score is not a plateau. Three identical points do not automatically establish a plateau. A flat trend may reflect insufficient opportunities, inconsistent access, changing task difficulty, absence, measurement error, or instruction that was not delivered as planned.
 
+> [!IMPORTANT]
+> **Describe the pattern; do not explain it.** Words such as "plateau," "regression," or "mastery" imply a cause or a conclusion. Until you have checked comparability, prompt levels, and context, use descriptive language such as "has remained at 60% for the last three sessions."
+
+
 ## A cautious plateau review
 
 Before using the word “plateau,” ask:
@@ -50,9 +54,17 @@ Use district or team procedures to define the review window. This course does no
 >
 > **Output:** 1) factual summary, 2) limitations, 3) questions to investigate, 4) possible next data to collect. Stop.
 
+> [!WARNING]
+> **Do not rely on the model's arithmetic.** Calculate the percentages yourself, or in the [Module 4](04-excel-monitoring.md) workbook, before you ask for a description. Check every number in the response against your own. An LLM can describe a pattern fluently and still miscalculate a percentage or misstate a trend.
+
+
 ## Example interpretation
 
 Synthetic data show independent accuracy of 40%, 50%, 50%, 60%, 60%, and 60% over six comparable sessions. A careful description is: “Performance increased from 40% to 60% and has remained at 60% for the last three sessions. The small number of observations and absence of cross-setting data limit conclusions. This pattern may reflect slowing progress, but does not establish a plateau. Review instructional fidelity, prompt use, task difficulty, and performance with classroom materials before changing instruction.”
+
+> [!TIP]
+> **Notice the careful wording.** The example says what the numbers show, says what the data cannot establish, and names what to check next. Use it as a model for your own descriptions and as a standard for judging an AI response.
+
 
 ## Decision record
 
@@ -71,3 +83,8 @@ Synthetic data show independent accuracy of 40%, 50%, 50%, 60%, 60%, and 60% ove
 ## Practice assignment
 
 Use the synthetic example above. Ask an LLM to describe the pattern, then compare its response to your own. Mark any unsupported causal claims, overconfident plateau statements, or invented context.
+
+> [!NOTE]
+> **Try it more than once.** Ask the same question in a new chat and compare the two descriptions. If the label (growth, variable performance, insufficient evidence, or possible plateau) changes between runs, that tells you how much weight any single response deserves. [Experiment 7.1](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer) is built around exactly this comparison.
+
+

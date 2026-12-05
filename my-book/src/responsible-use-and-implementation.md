@@ -4,6 +4,10 @@
 
 Use this checklist before entering education-related information into an AI system. Follow district policy and applicable law. This checklist is not legal advice and does not authorize use of a tool.
 
+> [!IMPORTANT]
+> **Approval comes first.** A checklist cannot make an unapproved tool or an unapproved use acceptable. Confirm approval before you enter any education-related information.
+
+
 ### Before using the tool
 
 - [ ] The district has approved this specific tool and account type for the intended information.
@@ -39,6 +43,10 @@ Removing a name alone may not de-identify a record. Combinations of age, disabil
 - [ ] Document professional review where required.
 
 If uncertain, stop. Use fictional data, consult the district privacy or technology lead, or use an approved internal workflow.
+
+> [!WARNING]
+> **Deleting a chat is not a privacy control.** Removing a conversation from your history does not necessarily remove it from the provider's systems, and retention differs by product, plan, and settings. Check what your approved tool retains before entering any real information, and do not rely on deleting a chat to undo a disclosure.
+
 
 ## District implementation guide
 

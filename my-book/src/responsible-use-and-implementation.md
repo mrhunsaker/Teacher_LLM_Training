@@ -8,6 +8,18 @@ Use this checklist before entering education-related information into an AI syst
 > **Approval comes first.** A checklist cannot make an unapproved tool or an unapproved use acceptable. Confirm approval before you enter any education-related information.
 
 
+![A decision flow with three yes-or-no questions about approval, using fictional data, and removing identifiers, leading to the minimum information step and a review of the output. A full text description follows.](images/before-you-paste.png)
+
+*Figure 1. Decision flow before you enter information into an AI tool.*
+
+**Text description of Figure 1.** The flow runs down the left side, with side exits to the right.
+
+1. **Question 1:** "Has the district approved this specific tool and account type for this information?" If no, go to a red STOP box: use fictional data or an approved internal workflow. If yes, continue down.
+2. **Question 2:** "Can the task be done with fictional or less detailed information?" If yes, go to a green box: use fictional or less detailed information. If no, continue down.
+3. **Question 3:** "Have you removed names, IDs, birth dates, addresses, photos, recordings, and details that could identify a learner in combination?" If no, go to a red box: remove them first, because a name alone is not the only identifier and combinations can identify a person. If yes, continue down.
+4. **Provide only the minimum information needed.**
+5. **After you receive output:** check for identifying details the model repeated or inferred, verify factual, legal, technical, and mathematical claims, and save only reviewed work in a district-approved location.
+
 ### Before using the tool
 
 - [ ] The district has approved this specific tool and account type for the intended information.

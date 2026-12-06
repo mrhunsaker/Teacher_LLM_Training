@@ -8,6 +8,19 @@
 
 Choose a bounded task from your selected case in the [unified Buendía-family case collection](multidisciplinary-case-studies.md). Adapt the fields to the skill or workflow being observed: academic performance, communication, behavior, access, participation, or a related-service outcome. Do not assume that the same prompt codes, opportunity definitions, or accuracy measure fit every discipline.
 
+![A six-step flow from defining a skill to collecting data, with one model step in the middle and the others done by you. A full text description follows.](images/data-collection-pipeline.png)
+
+*Figure 3.1. From operational definition to collected data.*
+
+**Text description of Figure 3.1.** Six boxes are arranged in two rows of three. Arrows run left to right along the top row, then from the last box in the top row down and back to the first box in the bottom row, then left to right along the bottom row.
+
+1. **Define the skill** (you): write an operational definition that says what counts as a valid opportunity and a correct response.
+2. **Set the data dictionary** (you): agree on prompt levels and codes with the team, and define independent versus prompted.
+3. **Ask the model for a draft** (model): give it your definitions, and it drafts a tailored data-collection sheet.
+4. **Test the form** (you): a second scorer uses only the form, and you revise definitions where scorers disagree.
+5. **Check accessibility** (you): try the form with the keyboard, screen reader, or other tools that users actually rely on.
+6. **Collect and enter data** (spreadsheet): record the data, then enter it in the Module 4 spreadsheet.
+
 ## Start with an operational definition
 
 Before creating a worksheet, answer:

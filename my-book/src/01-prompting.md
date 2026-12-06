@@ -20,6 +20,20 @@ A prompt is one move in a professional workflow, not a substitute for planning. 
 3. **Build:** Request one concrete artifact, such as a task analysis, data sheet, checklist, or draft lesson component.
 4. **Refine:** Test the artifact in context, collect evidence and student feedback, then ask the model to help identify needed revisions. Repeat as needed.
 
+![Cycle diagram with four boxes in a loop: Plan, Refine, Build, and a second Refine. A center note says you approve every transition. A full text description follows.](images/design-cycle.png)
+
+*Figure 1.1. The Plan, Refine, Build, Refine design cycle.*
+
+**Text description of Figure 1.1.** Four boxes are arranged in a square, joined by arrows that run clockwise.
+
+1. **Plan** (top left): state the question, the task, what is known, and what is unknown. Ask the model to organize the problem only. An arrow leads right to the next box.
+2. **Refine** (top right): ask the model to challenge assumptions and identify missing observations. Correct errors and approve a narrow direction. An arrow leads down to the next box.
+3. **Build** (bottom right): request one concrete artifact, such as a task analysis, data sheet, checklist, or draft lesson component. An arrow leads left to the next box.
+4. **Refine** (bottom left): test the artifact in context, collect evidence and student feedback, and identify needed revisions. A dashed arrow labeled "Repeat as needed" leads from this box back up to Plan.
+
+A dashed box in the center reads "You approve every transition." 
+
+
 Do not let the model move from brainstorming to goal writing, service recommendations, or instructional programming unless the responsible professional explicitly requests that next step within their role and authority. A useful collaboration includes teacher edits, rejected suggestions, and a brief record of why the plan changed.
 
 > [!WARNING]
@@ -34,6 +48,22 @@ Do not let the model move from brainstorming to goal writing, service recommenda
 4. **Constraints:** What it must and must not do.
 5. **Output format:** A table, short list, or specific headings.
 6. **Stop condition:** Tell it exactly when to stop and what not to add.
+
+![A vertical stack of six boxes showing the parts of a bounded prompt: role, task, context, constraints, output format, and stop condition. A full text description follows.](images/six-part-prompt.png)
+
+*Figure 1.2. The six parts of a bounded prompt.*
+
+**Text description of Figure 1.2.** Six boxes are stacked from top to bottom, each with an arrow pointing to the next.
+
+1. **Role:** what perspective the model should use, including your own role and scope of practice.
+2. **Task:** one action only, for example, create three possible ways to measure this skill.
+3. **Context:** only the minimum relevant background, with no identifying student information.
+4. **Constraints:** what the model must and must not do, including decisions it must not make.
+5. **Output format:** a table, a short list, or specific headings.
+6. **Stop condition** (shown in red): exactly when to stop and what not to add.
+
+A final box reads "Result: a draft response that you review, not a decision." 
+
 
 > [!TIP]
 > **Use the six parts as a diagnostic checklist.** When a response goes wrong, one of the six parts is usually missing or vague. Tighten that part and run the prompt again instead of making the whole prompt longer.
@@ -70,6 +100,20 @@ Bounded: “Using only the fictional case facts and synthetic baseline below, he
 The six-part prompt above remains the standard starting point. The interview workflow below is an **optional companion method**, not a replacement for the copy-ready bounded prompt or the existing Plan → Refine → Build → Refine process. It is useful when the professional knows the desired outcome but wants help identifying what the prompt needs to specify.
 
 The LLM first interviews the professional, one question at a time. The professional's answers are then used to assemble and refine the actual task prompt. The model must not answer its own questions, fill gaps with assumptions, or move into the requested analysis/report until the professional approves the assembled prompt.
+
+![A six-step flow in two rows alternating between the model and you, from the model's interview questions to your approval and test of the final prompt. A full text description follows.](images/prompt-interview.png)
+
+*Figure 1.3. Building a prompt through an LLM-led interview.*
+
+**Text description of Figure 1.3.** Six boxes are arranged in two rows of three. Arrows run left to right along the top row, then from the last box in the top row down and back to the first box in the bottom row, then left to right along the bottom row. Blue boxes are model steps and amber boxes are your steps.
+
+1. **Model asks questions** (model): it interviews you about the task, one question at a time, and must not answer for you.
+2. **You answer** (you): record anything you do not know as "unknown," and do not give identifying details.
+3. **Model summarizes** (model): it summarizes your answers and asks you to correct or approve them.
+4. **You approve the summary** (you): correct errors. The model may not continue until you approve.
+5. **Model drafts the prompt** (model): it assembles the final task prompt and shows you the draft.
+6. **You test and run** (you): approve the draft, test it, revise it, and only then run the approved prompt.
+
 
 > [!TIP]
 > **"I don't know" is a valid answer.** During the interview, record missing information as unknown rather than guessing. Unknowns become explicit instructions in the final prompt.

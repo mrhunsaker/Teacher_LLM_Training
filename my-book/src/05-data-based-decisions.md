@@ -6,6 +6,27 @@
 - Distinguish limited data, variable performance, slow progress, and a possible plateau.
 - Use an LLM to organize questions while retaining professional judgment.
 
+![A seven-step flow from raw session data to a team decision, with an optional step where a model describes numbers you have already verified. A full text description follows.](images/data-to-decision.png)
+
+*Figure 5.1. From session data to a team decision.*
+
+**Text description of Figure 5.1.** Seven boxes are arranged in two rows, with arrows running left to right. An arrow leads from the end of the top row down and back to the start of the bottom row. An optional dashed box sits above step 3.
+
+**Top row:**
+
+1. **Raw session data:** valid opportunities, independent and prompted counts, and conditions for each session.
+2. **Verify the arithmetic** (spreadsheet): calculate percentages in the spreadsheet and check every number.
+3. **Describe the pattern:** level, trend, variability, data density, independence, and generalization.
+4. **Check the context:** was the same definition used, were the same supports available, was instruction delivered as planned, and are prompt levels changing?
+
+**Bottom row:**
+
+5. **Choose a cautious label:** growth, variable performance, insufficient evidence, or possible plateau, using tentative language.
+6. **List questions and next data:** what would you ask the student, and what would you observe or collect next?
+7. **Team decision:** the responsible professional and the team decide, and record the decision and the review date.
+
+**Optional step above step 3:** a dashed box reads "Optional: model describes verified numbers." A dashed arrow labeled "check every number" leads from it to step 3.
+
 ## Read the graph in context
 
 Review these features:

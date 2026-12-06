@@ -11,6 +11,22 @@
 > **Spreadsheets are deterministic.** Given the same inputs, an Excel formula returns the same result every time. A large language model does not work this way, as you will see in [Experiment 7.1](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer). That is why this course uses a spreadsheet, not an LLM, for the arithmetic behind a progress decision.
 
 
+![Diagram of the workbook. Typed data on Sheet 1 feeds formula columns, which feed a count, a status message, and a chart on Sheet 2. A full text description follows.](images/workbook-data-flow.png)
+
+*Figure 4.1. How data moves through the progress-monitoring workbook.*
+
+**Text description of Figure 4.1.** The diagram has two panels side by side and a note below them.
+
+**Left panel, Sheet 1: Data (one row per session).** Three boxes are stacked.
+
+1. "You type these columns (A–G)": Session, Date, Setting, Opportunities, Independent Correct, Prompted Correct, and Incorrect/No Response. An arrow leads down to the next box.
+2. "Formulas calculate these columns": column H, Independent Accuracy (E divided by D); column I, Qualifying Session? (H greater than 90%); and optional column K, Qualifying Run Length, for a consecutive-session rule.
+3. "Column J: Notes": free text for context, not used in any formula.
+
+**Right panel, Sheet 2: Dashboard.** An arrow leads from the formula box to this panel, which holds three boxes: a count of qualifying sessions (the Yes values in column I); a status message, either "Training criterion met" or "Not yet met," based on the team's rule; and a chart of independent accuracy by session with a 90% reference line. Prompted performance is not plotted.
+
+**Note below the panels:** a flag is a review cue, not a decision. The professional and the team decide what the data mean.
+
 ## Workbook layout
 
 Create a workbook with two sheets:
@@ -30,8 +46,9 @@ Use one row per session. Add these columns:
 | H | Independent Accuracy |
 | I | Qualifying Session? |
 | J | Notes |
+| K | Qualifying Run Length (optional helper; see the consecutive-session section) |
 
-Convert the range to an Excel Table (Insert → Table) and name it `ProgressData`. Do not type over formula columns H or I.
+Convert the range to an Excel Table (Insert → Table) and name it `ProgressData`. Do not type over formula columns H, I, or (if you add it) K.
 
 > [!TIP]
 > **Use an Excel Table so formulas fill down automatically.** After you add a new row, confirm that the formula columns filled in before you enter data.
@@ -88,35 +105,27 @@ To display whether at least three qualifying sessions have been recorded:
 
 ## Optional formula for a consecutive three-session rule
 
-If I2 contains Yes/No, enter in J2 (or another unused column) and fill down:
+If the team's rule requires three **consecutive** qualifying sessions, use the optional helper column K, "Qualifying Run Length." It counts how many qualifying sessions in a row end at each row. Enter this formula in K2 and fill down. Use the same formula in every row:
 
 ```excel
-=IF(AND(I2="Yes",I1="Yes",I0="Yes"),"3 consecutive","")
+=IF(I2="Yes",N(K1)+1,0)
 ```
 
-This illustrative formula is not valid as written for the first data rows because Excel does not have row 0. For a robust setup, place a helper count in J2:
-
-```excel
-=IF(I2="Yes",1,0)
-```
-
-In J3 and fill down:
-
-```excel
-=IF(I3="Yes",J2+1,0)
-```
+How it works: if the row qualifies, the formula adds 1 to the count in the row above. If it does not qualify, the count resets to 0. In the first data row, the cell above is the column heading, which is text. The `N()` function turns text into 0, so the count starts at 1 without needing a special first-row formula.
 
 Then the dashboard can use:
 
 ```excel
-=IF(MAX(Data!J2:J101)>=3,"3 consecutive qualifying sessions","Not yet met")
+=IF(MAX(Data!K2:K101)>=3,"3 consecutive qualifying sessions","Not yet met")
 ```
 
-This requires rows to be sorted chronologically and no missing session rows to be mistaken for consecutive observations. Decide whether invalid sessions break the sequence and adapt the rule accordingly.
+For example, qualifying results of Yes, Yes, No, Yes, Yes, Yes produce run lengths of 1, 2, 0, 1, 2, 3, so the maximum is 3 and the rule is met.
 
-> [!WARNING]
-> **Check your column letters before copying these formulas.** In the layout above, column J is already the Notes column. Put the helper count in an unused column (for example, K) and update the formulas and the dashboard reference to match. Do not enter the first illustrative formula, the one that refers to `I0`. It is shown only to explain why a helper column is needed.
+> [!IMPORTANT]
+> **This rule depends on the order of the rows.** Sessions must be sorted chronologically, and a missing session must not be mistaken for a consecutive one. Decide in advance whether an invalid or unscored session breaks the sequence, and adapt the rule to match the written goal.
 
+> [!NOTE]
+> **Why not compare three rows directly?** A formula that checks the current row and the two rows above it cannot be copied into the first two data rows, because those rows do not have two rows above them. The helper column avoids that problem.
 
 ## Validation checks
 
@@ -127,6 +136,7 @@ This requires rows to be sorted chronologically and no missing session rows to b
 - Confirm dates and session order.
 - Test formulas with known cases: 9/10 = 90% (does not qualify); 10/11 = 90.91% (qualifies); 8/10 = 80% (does not qualify); blank opportunities = blank accuracy.
 - Test three qualifying rows and fewer than three qualifying rows.
+- If you use the optional consecutive-session helper, test Yes, Yes, No, Yes, Yes (longest run is 2, so the rule is not met) and Yes, No, Yes, Yes, Yes (longest run is 3, so the rule is met).
 - Check the chart after adding a new row.
 
 > [!IMPORTANT]

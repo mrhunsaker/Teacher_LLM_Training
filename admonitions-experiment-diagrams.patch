@@ -1,0 +1,1735 @@
+diff --git a/README.md b/README.md
+index 9520127..d2b9623 100644
+--- a/README.md
++++ b/README.md
+@@ -23,7 +23,7 @@ The course teaches bounded, privacy-conscious use of large language models (LLMs
+ | 4 | Excel progress monitoring | Excel-ready tracker and verified data summary |
+ | 5 | Data-based decisions and refinement | Data interpretation and next-step plan |
+ | 6 | Copilot email triage using simulated messages | Advisory action report with source verification |
+-| 7 | AI literacy foundations | Explanation of model limits and tool selection |
++| 7 | AI literacy foundations | Explanation of model limits and tool selection; Experiment 7.1 comparison record |
+ | 8 | Misconceptions and failure analysis | E/I/U/X annotation and revised prompt |
+ | 9 | Critical evaluation | Verified claims, calculations, sources, accessibility, and privacy review |
+ | 10 | Independent performance capstone | Artifact, verification record, reflection, and 0–3 capstone rubric |
+diff --git a/my-book/src/01-prompting.md b/my-book/src/01-prompting.md
+index 731cbec..c3e6380 100644
+--- a/my-book/src/01-prompting.md
++++ b/my-book/src/01-prompting.md
+@@ -7,6 +7,10 @@
+ - Review the output before using it.
+ - Use prompting as part of a collaborative design cycle rather than a one-time request for a finished plan.
+ 
++> [!NOTE]
++> **Start here.** Every later module reuses the prompt structure you build in this one. As you work, keep a running document of your prompts, your revisions, and what the model got wrong. You will use it as evidence in the workbook and portfolio.
++
++
+ ## The course design cycle: Plan → Refine → Build → Refine
+ 
+ A prompt is one move in a professional workflow, not a substitute for planning. The educator or qualified service provider owns the sequence and approves each transition.
+@@ -16,8 +20,26 @@ A prompt is one move in a professional workflow, not a substitute for planning.
+ 3. **Build:** Request one concrete artifact, such as a task analysis, data sheet, checklist, or draft lesson component.
+ 4. **Refine:** Test the artifact in context, collect evidence and student feedback, then ask the model to help identify needed revisions. Repeat as needed.
+ 
++![Cycle diagram with four boxes in a loop: Plan, Refine, Build, and a second Refine. A center note says you approve every transition. A full text description follows.](images/design-cycle.png)
++
++*Figure 1.1. The Plan, Refine, Build, Refine design cycle.*
++
++**Text description of Figure 1.1.** Four boxes are arranged in a square, joined by arrows that run clockwise.
++
++1. **Plan** (top left): state the question, the task, what is known, and what is unknown. Ask the model to organize the problem only. An arrow leads right to the next box.
++2. **Refine** (top right): ask the model to challenge assumptions and identify missing observations. Correct errors and approve a narrow direction. An arrow leads down to the next box.
++3. **Build** (bottom right): request one concrete artifact, such as a task analysis, data sheet, checklist, or draft lesson component. An arrow leads left to the next box.
++4. **Refine** (bottom left): test the artifact in context, collect evidence and student feedback, and identify needed revisions. A dashed arrow labeled "Repeat as needed" leads from this box back up to Plan.
++
++A dashed box in the center reads "You approve every transition." 
++
++
+ Do not let the model move from brainstorming to goal writing, service recommendations, or instructional programming unless the responsible professional explicitly requests that next step within their role and authority. A useful collaboration includes teacher edits, rejected suggestions, and a brief record of why the plan changed.
+ 
++> [!WARNING]
++> **Watch for scope creep.** If the model starts drafting goals, recommending services, or suggesting placement before you asked, stop. Restate the boundary and discard the extra content rather than editing it down. Unrequested content that stays in a draft is easy to carry forward by mistake.
++
++
+ ## The six-part prompt
+ 
+ 1. **Role:** What perspective should the model use? Example: “You are a planning assistant supporting a special education professional. My role and scope of practice are [state role].”
+@@ -27,6 +49,26 @@ Do not let the model move from brainstorming to goal writing, service recommenda
+ 5. **Output format:** A table, short list, or specific headings.
+ 6. **Stop condition:** Tell it exactly when to stop and what not to add.
+ 
++![A vertical stack of six boxes showing the parts of a bounded prompt: role, task, context, constraints, output format, and stop condition. A full text description follows.](images/six-part-prompt.png)
++
++*Figure 1.2. The six parts of a bounded prompt.*
++
++**Text description of Figure 1.2.** Six boxes are stacked from top to bottom, each with an arrow pointing to the next.
++
++1. **Role:** what perspective the model should use, including your own role and scope of practice.
++2. **Task:** one action only, for example, create three possible ways to measure this skill.
++3. **Context:** only the minimum relevant background, with no identifying student information.
++4. **Constraints:** what the model must and must not do, including decisions it must not make.
++5. **Output format:** a table, a short list, or specific headings.
++6. **Stop condition** (shown in red): exactly when to stop and what not to add.
++
++A final box reads "Result: a draft response that you review, not a decision." 
++
++
++> [!TIP]
++> **Use the six parts as a diagnostic checklist.** When a response goes wrong, one of the six parts is usually missing or vague. Tighten that part and run the prompt again instead of making the whole prompt longer.
++
++
+ ## Copy-ready bounded prompt
+ 
+ > You are a planning and drafting assistant supporting a special education professional. My role and scope of practice are: [state role].
+@@ -43,6 +85,10 @@ Do not let the model move from brainstorming to goal writing, service recommenda
+ >
+ > **Stop condition:** After producing the requested output and the brief compliance check, stop.
+ 
++> [!CAUTION]
++> **Fill the brackets safely.** Paste only fictional or district-approved, de-identified information. Real student details entered into an unapproved tool may be a reportable privacy incident, not a practice mistake.
++
++
+ ## Practice: tighten a vague request
+ 
+ Vague: “Make a complete special education plan for this student.”
+@@ -55,6 +101,24 @@ The six-part prompt above remains the standard starting point. The interview wor
+ 
+ The LLM first interviews the professional, one question at a time. The professional's answers are then used to assemble and refine the actual task prompt. The model must not answer its own questions, fill gaps with assumptions, or move into the requested analysis/report until the professional approves the assembled prompt.
+ 
++![A six-step flow in two rows alternating between the model and you, from the model's interview questions to your approval and test of the final prompt. A full text description follows.](images/prompt-interview.png)
++
++*Figure 1.3. Building a prompt through an LLM-led interview.*
++
++**Text description of Figure 1.3.** Six boxes are arranged in two rows of three. Arrows run left to right along the top row, then from the last box in the top row down and back to the first box in the bottom row, then left to right along the bottom row. Blue boxes are model steps and amber boxes are your steps.
++
++1. **Model asks questions** (model): it interviews you about the task, one question at a time, and must not answer for you.
++2. **You answer** (you): record anything you do not know as "unknown," and do not give identifying details.
++3. **Model summarizes** (model): it summarizes your answers and asks you to correct or approve them.
++4. **You approve the summary** (you): correct errors. The model may not continue until you approve.
++5. **Model drafts the prompt** (model): it assembles the final task prompt and shows you the draft.
++6. **You test and run** (you): approve the draft, test it, revise it, and only then run the approved prompt.
++
++
++> [!TIP]
++> **"I don't know" is a valid answer.** During the interview, record missing information as unknown rather than guessing. Unknowns become explicit instructions in the final prompt.
++
++
+ ### Step 1 — Ask the LLM to conduct a prompt-design interview
+ 
+ > I want to create a prompt for this purpose: [briefly name the report, analysis, plan, or response I ultimately need].
+@@ -72,6 +136,10 @@ The LLM first interviews the professional, one question at a time. The professio
+ >
+ > Do not request names or other identifiable student information. Do not infer answers. If I do not know an answer, record it as unknown and ask whether the final prompt should request clarification, state the limitation, or omit that element. When you have enough information, summarize my answers and ask me to correct or approve the summary. Do not generate the final task prompt until I approve.
+ 
++> [!IMPORTANT]
++> **You approve the prompt, not the model.** Do not let the model answer its own interview questions or assemble the final prompt before you have reviewed and approved the summary of your answers.
++
++
+ ### Step 2 — Convert the approved answers into the actual prompt
+ 
+ After reviewing the interview summary, ask:
+@@ -106,6 +174,10 @@ Use a separate prompt for each step:
+ | Model assumes independence | “Report prompt level separately; do not equate prompted accuracy with independent performance.” |
+ | Model gives a single answer as definitive | “Offer alternatives and state what the team must verify.” |
+ 
++> [!TIP]
++> **Change one thing at a time.** Add a single boundary, run the prompt again, and compare. If you add several boundaries at once, you cannot tell which one fixed the problem. Model output also varies from run to run (see [Module 7](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer)), so a fix should hold up across more than one test.
++
++
+ ## Quality check
+ 
+ - Is there one clear task?
+@@ -119,3 +191,8 @@ Use a separate prompt for each step:
+ ## Practice assignment
+ 
+ Write a prompt that asks an LLM to convert a short, synthetic observation into a neutral list of observable skill components. Test it twice. Revise the prompt if the model adds diagnosis, eligibility conclusions, or recommendations you did not request. Then use a second prompt to critique the first output and record which suggestions you accepted or rejected.
++
++> [!NOTE]
++> **Your two tests will probably not match.** When you test the prompt twice, expect differences in wording and sometimes in content. This is normal behavior for most chat-based AI tools, not a sign that you did something wrong. Do not simply keep the version you like better: record what differed and revise the prompt to constrain the differences that matter. [Experiment 7.1](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer) examines this variation directly.
++
++
+diff --git a/my-book/src/02-iep-goals.md b/my-book/src/02-iep-goals.md
+index 68554f8..5230fc5 100644
+--- a/my-book/src/02-iep-goals.md
++++ b/my-book/src/02-iep-goals.md
+@@ -10,6 +10,10 @@
+ 
+ If your role contributes to IEP goal development, use this module to brainstorm options for qualified educator and team review. If your role does not write IEP goals, use the same process to clarify a measurable educational question, service outcome, or observation target within your scope. Do not draft clinical goals, assessment conclusions, or IEP language outside your role or authority. The digital-access example below is one worked example, not a required case.
+ 
++> [!IMPORTANT]
++> **Stay within your role.** The model can brainstorm options, but only qualified professionals and the IEP team decide goals, services, and placement. If goal writing is outside your role, use this module to define an observation target or a list of questions for the authorized team.
++
++
+ Examples of other role-relevant targets include:
+ 
+ - **Deaf and hard-of-hearing education:** define observable access and participation indicators during classroom discussion, while recording the communication supports and conditions.
+@@ -36,6 +40,10 @@ Use a synthetic profile for practice. Do not paste a full IEP or evaluation. Inc
+ 
+ Avoid unnecessary disability labels and unique personal details. For an actual student, use only a district-approved system and minimum necessary information.
+ 
++> [!CAUTION]
++> **Use a synthetic profile for practice.** Do not paste a full IEP, an evaluation report, or any information that could identify a real learner into an AI tool unless your district has approved that exact tool and workflow.
++
++
+ ## Step 2: Ask for goal options, not a final IEP
+ 
+ Copy and adapt this prompt:
+@@ -54,6 +62,10 @@ Copy and adapt this prompt:
+ >
+ > **Output:** A table with three candidate goals, followed by a short list of missing information the IEP team should consider. Stop there.
+ 
++> [!WARNING]
++> **The 90% criterion is a training convention.** The prompt asks the model to treat it as a requested draft criterion and to say so if it does not fit the skill. Check whether the model silently changed the criterion or invented baseline data.
++
++
+ ## Step 3: Ask targeted follow-up questions
+ 
+ The model should help identify what is not yet known. Ask one question at a time:
+@@ -65,6 +77,10 @@ The model should help identify what is not yet known. Ask one question at a time
+ 
+ Do not ask the model to fill gaps by guessing. Return to observation, assessment, student input, and team discussion.
+ 
++> [!TIP]
++> **Brainstorming is where variation helps.** If you run this prompt more than once, you will likely get different goal options each time. For brainstorming that is useful, because you collect more candidate ideas. It becomes a problem only when you treat any one output as the answer. [Module 7](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer) explains why the outputs differ.
++
++
+ ## Step 4: Check the goal
+ 
+ A useful draft makes clear:
+@@ -78,10 +94,18 @@ A useful draft makes clear:
+ 
+ IDEA requires measurable annual goals and a statement of how progress toward goals will be measured and when periodic progress reports will be provided. See [34 CFR § 300.320](https://sites.ed.gov/idea/regs/b/d/300.320). This course does not provide legal advice; follow state and district requirements.
+ 
++> [!NOTE]
++> **Check the source yourself.** Confirm the current regulation text and any additional state or district requirements directly, rather than relying on an AI summary of the law. [Module 9](11-critical-evaluation-lab.md) practices this check.
++
++
+ ## Important measurement distinction
+ 
+ Report both accuracy and assistance. A learner may complete a task accurately with verbal cues, modeling, or physical guidance. Those data are valuable, but they should not be recorded as independent performance. Define prompt levels before collecting data.
+ 
++> [!WARNING]
++> **Prompted is not independent.** If the model reports a single combined accuracy figure, ask it to separate independent and prompted performance, and do not record prompted responses as independent.
++
++
+ ## Quality check
+ 
+ - Does the goal address a documented educational need?
+@@ -95,3 +119,8 @@ Report both accuracy and assistance. A learner may complete a task accurately wi
+ ## Practice assignment
+ 
+ Choose the synthetic snapshot in this module or the role-relevant case you selected from the [unified Buendía-family case collection](multidisciplinary-case-studies.md). Generate up to three role-appropriate goal or outcome options. If IEP goal writing is outside your role, produce an observation target or questions for the authorized team instead. Highlight every phrase that needs a team decision. Revise one option without allowing the model to invent facts.
++
++> [!TIP]
++> **Keep your highlights.** The list of phrases that need a team decision is useful evidence. Save it with the option you revised and a note about what you changed and why.
++
++
+diff --git a/my-book/src/03-data-collection.md b/my-book/src/03-data-collection.md
+index 8614070..e4150ae 100644
+--- a/my-book/src/03-data-collection.md
++++ b/my-book/src/03-data-collection.md
+@@ -8,6 +8,19 @@
+ 
+ Choose a bounded task from your selected case in the [unified Buendía-family case collection](multidisciplinary-case-studies.md). Adapt the fields to the skill or workflow being observed: academic performance, communication, behavior, access, participation, or a related-service outcome. Do not assume that the same prompt codes, opportunity definitions, or accuracy measure fit every discipline.
+ 
++![A six-step flow from defining a skill to collecting data, with one model step in the middle and the others done by you. A full text description follows.](images/data-collection-pipeline.png)
++
++*Figure 3.1. From operational definition to collected data.*
++
++**Text description of Figure 3.1.** Six boxes are arranged in two rows of three. Arrows run left to right along the top row, then from the last box in the top row down and back to the first box in the bottom row, then left to right along the bottom row.
++
++1. **Define the skill** (you): write an operational definition that says what counts as a valid opportunity and a correct response.
++2. **Set the data dictionary** (you): agree on prompt levels and codes with the team, and define independent versus prompted.
++3. **Ask the model for a draft** (model): give it your definitions, and it drafts a tailored data-collection sheet.
++4. **Test the form** (you): a second scorer uses only the form, and you revise definitions where scorers disagree.
++5. **Check accessibility** (you): try the form with the keyboard, screen reader, or other tools that users actually rely on.
++6. **Collect and enter data** (spreadsheet): record the data, then enter it in the Module 4 spreadsheet.
++
+ ## Start with an operational definition
+ 
+ Before creating a worksheet, answer:
+@@ -22,6 +35,10 @@ Before creating a worksheet, answer:
+ 
+ Do not use a percentage if the denominator is unclear. For task analysis, score each step consistently. For frequency, record count and observation duration. For latency or fluency, record time using a defined start and stop.
+ 
++> [!IMPORTANT]
++> **Define first, build second.** If two adults cannot answer these seven questions the same way, the data they collect will not be comparable. Write the answers down before you ask an AI tool to generate any form.
++
++
+ ## Shared data dictionary
+ 
+ | Field | Definition |
+@@ -40,6 +57,10 @@ Do not use a percentage if the denominator is unclear. For task analysis, score
+ 
+ Adapt prompt codes to the student's plan and district terminology. Physical prompting may be inappropriate for some skills; never use a code set without team agreement.
+ 
++> [!WARNING]
++> **Prompt codes must match the student's plan.** Do not adopt a code set because an AI tool suggested it. Confirm the codes with the team, and do not assume that every prompt level is appropriate for every skill.
++
++
+ ## Direct-instruction or service data-collection sheet
+ 
+ Use this during direct instruction, a related-service activity, or a planned probe appropriate to the selected case.
+@@ -73,10 +94,18 @@ Classroom-partner data should not require staff to interrupt instruction or cond
+ - Record the number of opportunities as well as the percentage. 10/11 and 1/1 are not equally stable estimates.
+ - For skills with safety implications, follow the specific safety protocol; do not treat a percentage threshold as permission to reduce supervision.
+ 
++> [!CAUTION]
++> **Safety skills are different.** A percentage on a data sheet never replaces the safety protocol for a skill. Do not reduce supervision on the basis of a score.
++
++
+ ## Prompt to create a tailored worksheet
+ 
+ > Create two one-page data collection forms for the following synthetic instructional, communication, behavioral, access, or related-service skill and operational definition: [insert]. One form is for the professional delivering the instruction or service; the other is for a classroom partner or second observer in a relevant routine. Adapt fields to the selected discipline and case. Both forms must measure the same observable behavior and use the same definition of opportunity, correct response, prompt levels, and access conditions. Include date, setting/activity, opportunities, independent correct, prompted correct, incorrect/no response, and factual notes. Do not invent student information. Use accessible, uncluttered formatting and plain labels. Output the two tables only.
+ 
++> [!TIP]
++> **Test the forms before you trust them.** Have a colleague score the same short scenario (a written vignette or a video) using only your form. If two scorers disagree, revise the definition of an opportunity or a prompt code. The AI-generated form is a draft; your written definition is the standard.
++
++
+ ## Accessibility considerations
+ 
+ - Use descriptive column headings, not color alone.
+@@ -87,6 +116,10 @@ Classroom-partner data should not require staff to interrupt instruction or cond
+ - Provide a printable version with sufficient writing space.
+ - Ask the student which format is usable; do not assume a single format based on a diagnostic label.
+ 
++> [!IMPORTANT]
++> **Test, don't assume.** Try the form with the keyboard and screen reader (or other access tools) that the intended users actually rely on. If you cannot test it, record it as "not tested" rather than assuming it works.
++
++
+ ## Quality check
+ 
+ Can two different adults use the forms and score the same opportunity consistently? If not, clarify the operational definition before collecting more data.
+diff --git a/my-book/src/04-excel-monitoring.md b/my-book/src/04-excel-monitoring.md
+index b65ae31..e6594dd 100644
+--- a/my-book/src/04-excel-monitoring.md
++++ b/my-book/src/04-excel-monitoring.md
+@@ -7,6 +7,26 @@
+ - Create a line chart and a transparent criterion flag.
+ - Verify formulas before relying on the workbook.
+ 
++> [!NOTE]
++> **Spreadsheets are deterministic.** Given the same inputs, an Excel formula returns the same result every time. A large language model does not work this way, as you will see in [Experiment 7.1](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer). That is why this course uses a spreadsheet, not an LLM, for the arithmetic behind a progress decision.
++
++
++![Diagram of the workbook. Typed data on Sheet 1 feeds formula columns, which feed a count, a status message, and a chart on Sheet 2. A full text description follows.](images/workbook-data-flow.png)
++
++*Figure 4.1. How data moves through the progress-monitoring workbook.*
++
++**Text description of Figure 4.1.** The diagram has two panels side by side and a note below them.
++
++**Left panel, Sheet 1: Data (one row per session).** Three boxes are stacked.
++
++1. "You type these columns (A–G)": Session, Date, Setting, Opportunities, Independent Correct, Prompted Correct, and Incorrect/No Response. An arrow leads down to the next box.
++2. "Formulas calculate these columns": column H, Independent Accuracy (E divided by D); column I, Qualifying Session? (H greater than 90%); and optional column K, Qualifying Run Length, for a consecutive-session rule.
++3. "Column J: Notes": free text for context, not used in any formula.
++
++**Right panel, Sheet 2: Dashboard.** An arrow leads from the formula box to this panel, which holds three boxes: a count of qualifying sessions (the Yes values in column I); a status message, either "Training criterion met" or "Not yet met," based on the team's rule; and a chart of independent accuracy by session with a 90% reference line. Prompted performance is not plotted.
++
++**Note below the panels:** a flag is a review cue, not a decision. The professional and the team decide what the data mean.
++
+ ## Workbook layout
+ 
+ Create a workbook with two sheets:
+@@ -26,8 +46,13 @@ Use one row per session. Add these columns:
+ | H | Independent Accuracy |
+ | I | Qualifying Session? |
+ | J | Notes |
++| K | Qualifying Run Length (optional helper; see the consecutive-session section) |
++
++Convert the range to an Excel Table (Insert → Table) and name it `ProgressData`. Do not type over formula columns H, I, or (if you add it) K.
++
++> [!TIP]
++> **Use an Excel Table so formulas fill down automatically.** After you add a new row, confirm that the formula columns filled in before you enter data.
+ 
+-Convert the range to an Excel Table (Insert → Table) and name it `ProgressData`. Do not type over formula columns H or I.
+ 
+ **Sheet 2: Dashboard**
+ Include the goal criterion, a chart, qualifying-session count, and a plain-language status.
+@@ -50,6 +75,10 @@ For the requested training rule, a session qualifies when independent accuracy i
+ 
+ This simple version treats any session above 90% as qualifying. If the team-approved target or service plan requires minimum opportunities, a specific setting, or other conditions, add those conditions to the formula before use.
+ 
++> [!WARNING]
++> **"Greater than 90%" means 90% does not qualify.** A session of 9/10 (90%) does not meet the rule, while 10/11 (90.9%) does. Make sure the written goal, the formula, and the chart label all use the same rule.
++
++
+ On the Dashboard, if qualifying-session flags are in Data!I2:I101:
+ 
+ ```excel
+@@ -76,31 +105,27 @@ To display whether at least three qualifying sessions have been recorded:
+ 
+ ## Optional formula for a consecutive three-session rule
+ 
+-If I2 contains Yes/No, enter in J2 (or another unused column) and fill down:
++If the team's rule requires three **consecutive** qualifying sessions, use the optional helper column K, "Qualifying Run Length." It counts how many qualifying sessions in a row end at each row. Enter this formula in K2 and fill down. Use the same formula in every row:
+ 
+ ```excel
+-=IF(AND(I2="Yes",I1="Yes",I0="Yes"),"3 consecutive","")
++=IF(I2="Yes",N(K1)+1,0)
+ ```
+ 
+-This illustrative formula is not valid as written for the first data rows because Excel does not have row 0. For a robust setup, place a helper count in J2:
++How it works: if the row qualifies, the formula adds 1 to the count in the row above. If it does not qualify, the count resets to 0. In the first data row, the cell above is the column heading, which is text. The `N()` function turns text into 0, so the count starts at 1 without needing a special first-row formula.
+ 
+-```excel
+-=IF(I2="Yes",1,0)
+-```
+-
+-In J3 and fill down:
++Then the dashboard can use:
+ 
+ ```excel
+-=IF(I3="Yes",J2+1,0)
++=IF(MAX(Data!K2:K101)>=3,"3 consecutive qualifying sessions","Not yet met")
+ ```
+ 
+-Then the dashboard can use:
++For example, qualifying results of Yes, Yes, No, Yes, Yes, Yes produce run lengths of 1, 2, 0, 1, 2, 3, so the maximum is 3 and the rule is met.
+ 
+-```excel
+-=IF(MAX(Data!J2:J101)>=3,"3 consecutive qualifying sessions","Not yet met")
+-```
++> [!IMPORTANT]
++> **This rule depends on the order of the rows.** Sessions must be sorted chronologically, and a missing session must not be mistaken for a consecutive one. Decide in advance whether an invalid or unscored session breaks the sequence, and adapt the rule to match the written goal.
+ 
+-This requires rows to be sorted chronologically and no missing session rows to be mistaken for consecutive observations. Decide whether invalid sessions break the sequence and adapt the rule accordingly.
++> [!NOTE]
++> **Why not compare three rows directly?** A formula that checks the current row and the two rows above it cannot be copied into the first two data rows, because those rows do not have two rows above them. The helper column avoids that problem.
+ 
+ ## Validation checks
+ 
+@@ -111,8 +136,13 @@ This requires rows to be sorted chronologically and no missing session rows to b
+ - Confirm dates and session order.
+ - Test formulas with known cases: 9/10 = 90% (does not qualify); 10/11 = 90.91% (qualifies); 8/10 = 80% (does not qualify); blank opportunities = blank accuracy.
+ - Test three qualifying rows and fewer than three qualifying rows.
++- If you use the optional consecutive-session helper, test Yes, Yes, No, Yes, Yes (longest run is 2, so the rule is not met) and Yes, No, Yes, Yes, Yes (longest run is 3, so the rule is met).
+ - Check the chart after adding a new row.
+ 
++> [!IMPORTANT]
++> **Run the test cases before you enter practice or real data.** If any known case gives an unexpected result, fix the formula first. A workbook that has not been tested with known values should not support a decision.
++
++
+ ## Accessibility and safe use
+ 
+ Use clear labels, high contrast, keyboard-accessible tables, and no color-only status. Add text status in addition to any conditional formatting. Protect formula cells if appropriate, but ensure authorized staff can maintain the workbook. Store it only in district-approved locations.
+@@ -120,3 +150,8 @@ Use clear labels, high contrast, keyboard-accessible tables, and no color-only s
+ ## Scope of the status flag
+ 
+ “Training criterion met” means only that the entered rows meet the formula as written. It does not automatically mean the target is achieved, services or instruction should change, or the learner no longer needs support. Review data quality, independence, generalization, maintenance, and team-defined conditions before making instructional decisions.
++
++> [!CAUTION]
++> **A flag is a review cue, not a decision.** "Training criterion met" never means that a student has mastered a skill or that instruction should change. Those decisions belong to the responsible professional and the team.
++
++
+diff --git a/my-book/src/05-data-based-decisions.md b/my-book/src/05-data-based-decisions.md
+index abc1bbd..3b125e1 100644
+--- a/my-book/src/05-data-based-decisions.md
++++ b/my-book/src/05-data-based-decisions.md
+@@ -6,6 +6,27 @@
+ - Distinguish limited data, variable performance, slow progress, and a possible plateau.
+ - Use an LLM to organize questions while retaining professional judgment.
+ 
++![A seven-step flow from raw session data to a team decision, with an optional step where a model describes numbers you have already verified. A full text description follows.](images/data-to-decision.png)
++
++*Figure 5.1. From session data to a team decision.*
++
++**Text description of Figure 5.1.** Seven boxes are arranged in two rows, with arrows running left to right. An arrow leads from the end of the top row down and back to the start of the bottom row. An optional dashed box sits above step 3.
++
++**Top row:**
++
++1. **Raw session data:** valid opportunities, independent and prompted counts, and conditions for each session.
++2. **Verify the arithmetic** (spreadsheet): calculate percentages in the spreadsheet and check every number.
++3. **Describe the pattern:** level, trend, variability, data density, independence, and generalization.
++4. **Check the context:** was the same definition used, were the same supports available, was instruction delivered as planned, and are prompt levels changing?
++
++**Bottom row:**
++
++5. **Choose a cautious label:** growth, variable performance, insufficient evidence, or possible plateau, using tentative language.
++6. **List questions and next data:** what would you ask the student, and what would you observe or collect next?
++7. **Team decision:** the responsible professional and the team decide, and record the decision and the review date.
++
++**Optional step above step 3:** a dashed box reads "Optional: model describes verified numbers." A dashed arrow labeled "check every number" leads from it to step 3.
++
+ ## Read the graph in context
+ 
+ Review these features:
+@@ -21,6 +42,10 @@ Review these features:
+ 
+ A single low score is not a plateau. Three identical points do not automatically establish a plateau. A flat trend may reflect insufficient opportunities, inconsistent access, changing task difficulty, absence, measurement error, or instruction that was not delivered as planned.
+ 
++> [!IMPORTANT]
++> **Describe the pattern; do not explain it.** Words such as "plateau," "regression," or "mastery" imply a cause or a conclusion. Until you have checked comparability, prompt levels, and context, use descriptive language such as "has remained at 60% for the last three sessions."
++
++
+ ## A cautious plateau review
+ 
+ Before using the word “plateau,” ask:
+@@ -50,10 +75,18 @@ Use district or team procedures to define the review window. This course does no
+ >
+ > **Output:** 1) factual summary, 2) limitations, 3) questions to investigate, 4) possible next data to collect. Stop.
+ 
++> [!WARNING]
++> **Do not rely on the model's arithmetic.** Calculate the percentages yourself, or in the [Module 4](04-excel-monitoring.md) workbook, before you ask for a description. Check every number in the response against your own. An LLM can describe a pattern fluently and still miscalculate a percentage or misstate a trend.
++
++
+ ## Example interpretation
+ 
+ Synthetic data show independent accuracy of 40%, 50%, 50%, 60%, 60%, and 60% over six comparable sessions. A careful description is: “Performance increased from 40% to 60% and has remained at 60% for the last three sessions. The small number of observations and absence of cross-setting data limit conclusions. This pattern may reflect slowing progress, but does not establish a plateau. Review instructional fidelity, prompt use, task difficulty, and performance with classroom materials before changing instruction.”
+ 
++> [!TIP]
++> **Notice the careful wording.** The example says what the numbers show, says what the data cannot establish, and names what to check next. Use it as a model for your own descriptions and as a standard for judging an AI response.
++
++
+ ## Decision record
+ 
+ | Date reviewed | Evidence reviewed | Data limitations | Student/context factors | Team question | Next step and review date |
+@@ -71,3 +104,8 @@ Synthetic data show independent accuracy of 40%, 50%, 50%, 60%, 60%, and 60% ove
+ ## Practice assignment
+ 
+ Use the synthetic example above. Ask an LLM to describe the pattern, then compare its response to your own. Mark any unsupported causal claims, overconfident plateau statements, or invented context.
++
++> [!NOTE]
++> **Try it more than once.** Ask the same question in a new chat and compare the two descriptions. If the label (growth, variable performance, insufficient evidence, or possible plateau) changes between runs, that tells you how much weight any single response deserves. [Experiment 7.1](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer) is built around exactly this comparison.
++
++
+diff --git a/my-book/src/06-copilot-email.md b/my-book/src/06-copilot-email.md
+index 3008ad0..c060d08 100644
+--- a/my-book/src/06-copilot-email.md
++++ b/my-book/src/06-copilot-email.md
+@@ -15,10 +15,18 @@ Use the district-managed Microsoft 365 account and tenant. Microsoft describes e
+ 
+ For this workflow, keep student-identifiable details out of prompts unless the district has explicitly approved the precise system and use. Prefer a summary that says “review classroom access question” rather than repeating sensitive student information. Do not paste email contents into an external LLM.
+ 
++> [!CAUTION]
++> **Real email stays inside the district-approved tool.** Do not paste real messages into a consumer chatbot, and do not forward district email to an outside address. For practice in this course, use only the fictional messages in [Practice Lab 4](practice-labs.md).
++
++
+ ## Important: daily prompt versus automatic workflow
+ 
+ The prompt below creates a repeatable morning review, but it does not schedule itself. In the basic workflow, the teacher opens Outlook and runs it at the start of the workday. Outlook's built-in **Prioritize my inbox**, where available, can evaluate incoming messages using Microsoft's priority categories, but it is not the same as generating this custom dated 1–5 report. A truly scheduled unattended digest would require a district-approved automation such as Power Automate, appropriate licensing/connectors, administrator approval, and privacy/security review. Do not build an unattended email-flow or grant mailbox access to an unapproved service.
+ 
++> [!WARNING]
++> **Do not automate this yet.** Running the prompt each morning is a manual, human-supervised workflow. Scheduling, mailbox permissions, and automation need district approval and a security review before anyone builds them.
++
++
+ ## Option A: Copilot Chat in Outlook
+ 
+ Open Outlook using your district-managed Microsoft 365 work or school account. Select the Copilot button in Outlook's navigation/header area to open Copilot Chat alongside your inbox. Ask it to review messages in the relevant date range, identify messages requiring action, and produce the report using the copy-ready prompt below. The exact controls and available inbox context depend on your Outlook version, Microsoft 365 license, rollout, and district administrator settings. Microsoft documents basic inbox and calendar questions for eligible work/school accounts, with broader access to organizational context for accounts assigned a Microsoft 365 Copilot add-on license. See [Microsoft's instructions for chatting with Copilot in Outlook](https://support.microsoft.com/en-us/outlook/copilot-outlook/chat-with-copilot-in-outlook).
+@@ -67,6 +75,24 @@ It is also technically possible to perform this workflow with a locally installe
+ 
+ Running capable local models can consume substantial RAM, GPU memory/VRAM, CPU capacity, disk space, and battery, and may slow other applications. Building and maintaining the mail connection, model runtime, and safeguards also requires technical work. This is a large drag on computer resources and beyond the scope of this course. The course focuses on district-approved hosted tools and simple, human-reviewed workflows.
+ 
++> [!NOTE]
++> **Local models are optional and advanced.** They are outside the main workflow of this course. [Module 7](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer) includes a short, optional comparison of how locally run models and hosted chat tools differ in how repeatable their answers are.
++
++
++![A five-step flow for email triage in which the assistant only reads and reports, and you verify and act. Two boxes below show a boundary and a rule about unclear dates. A full text description follows.](images/email-triage-flow.png)
++
++*Figure 6.1. Human-in-the-loop email triage.*
++
++**Text description of Figure 6.1.** Five boxes are arranged in a row, joined by arrows from left to right.
++
++1. **District inbox:** real email stays inside the district-approved Microsoft 365 environment.
++2. **You run the prompt:** use the read-only morning prompt in the approved assistant.
++3. **Assistant reports:** it returns urgent today, upcoming by date, waiting on others, reply needed, and FYI.
++4. **You verify:** open the original messages and check senders, dates, and urgency scores.
++5. **You act:** complete each action yourself and record what is handled.
++
++Two boxes sit below the row. A dashed arrow leads from step 2 to a red boundary box: the assistant never sends, replies, forwards, deletes, archives, flags, or moves messages, and you decline if it offers to. A dashed arrow leads from step 4 to a box titled "Unclear date?": if the report says "No date stated," keep it that way and do not invent a date.
++
+ ## Copy-ready morning prompt
+ 
+ > Review the email messages available to you in my Outlook inbox received since my last workday review. Do not send, reply, forward, delete, archive, flag, or move any messages. Do not create calendar events or tasks. This is a read-and-report-only request.
+@@ -88,6 +114,10 @@ Running capable local models can consume substantial RAM, GPU memory/VRAM, CPU c
+ >
+ > **Stop condition:** Return the report only. Wait for my review and further instructions.
+ 
++> [!WARNING]
++> **Keep the request read-only.** If the assistant offers to reply, archive, flag, or create tasks for you, decline. Mark a message as handled only after you have completed the action yourself.
++
++
+ ## Create your priority list
+ 
+ Use district-approved role names or contact names in the prompt. Examples include supervisor, case manager, principal, related-service coordinator, classroom teacher, or a district safety contact. Avoid copying broad address books or distribution lists into the prompt. Define what makes a sender important and what makes a message actionable.
+@@ -104,6 +134,10 @@ Use district-approved role names or contact names in the prompt. Examples includ
+ 
+ Copilot may not know district-specific urgency. The teacher must review the message and apply professional judgment.
+ 
++> [!NOTE]
++> **Scores can change from run to run.** The same inbox, run twice, may produce different urgency scores or a different order, because the response is generated rather than calculated (see [Module 7](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer)). Treat every score as a suggestion, and open the original message for any item scored 4 or 5 or with an unclear deadline.
++
++
+ ## Build a daily checklist
+ 
+ - [ ] Sign in to the district account and confirm the approved Copilot experience.
+@@ -114,6 +148,10 @@ Copilot may not know district-specific urgency. The teacher must review the mess
+ - [ ] Mark messages handled only after completing the action yourself.
+ - [ ] Recheck the inbox during the day; the morning report is a snapshot, not continuous monitoring.
+ 
++> [!TIP]
++> **Keep the checklist where you will see it.** A short, repeatable routine is more reliable than remembering each step. Adjust the list to match your district's approved task system.
++
++
+ ## Product limitations to know
+ 
+ Microsoft's Outlook “Prioritize my inbox” feature, where available, assigns high/normal/low priority based on its own criteria and can be customized. It is not the same as the custom 1–5 scoring prompt in this lesson. Microsoft's documentation notes that some message types and folders may not be evaluated and that the feature may be gradually rolled out. Do not assume it covers every message or every mailbox folder.
+@@ -130,3 +168,8 @@ Microsoft's Outlook “Prioritize my inbox” feature, where available, assigns
+ ## Practice assignment
+ 
+ Use a fictional set of five emails. Run the prompt, check the extracted actions and dates against the source messages, and correct any missed or invented item. Do not use real student or family messages for this practice.
++
++> [!TIP]
++> **Ready-made practice messages.** [Practice Lab 4](practice-labs.md) includes a set of simulated messages with a self-check key, including a message that supersedes an earlier request.
++
++
+diff --git a/my-book/src/08-final-workbook.md b/my-book/src/08-final-workbook.md
+index 935ccd1..029b17b 100644
+--- a/my-book/src/08-final-workbook.md
++++ b/my-book/src/08-final-workbook.md
+@@ -10,6 +10,10 @@ The complete Plan → Refine → Build → Refine capstone workbook, including w
+ 
+ Open the DOCX in Microsoft Word or a compatible editor. Save a working copy before entering responses or recording review results.
+ 
++> [!TIP]
++> **Add your Experiment 7.1 record to your evidence portfolio.** The workbook organizes the Unit 1 and Unit 2 artifacts. Keep your same-prompt comparison table and reflection from [Module 7](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer) with them.
++
++
+ ## Participant use
+ 
+ - Select one role-relevant fictional case and use the workbook progressively across the Plan → Refine → Build → Refine cycle.
+diff --git a/my-book/src/09-ai-literacy-foundations.md b/my-book/src/09-ai-literacy-foundations.md
+index f6c3781..647daae 100644
+--- a/my-book/src/09-ai-literacy-foundations.md
++++ b/my-book/src/09-ai-literacy-foundations.md
+@@ -13,8 +13,15 @@ By the end of this module, participants can:
+ - Explain why a fluent answer may still be incorrect, incomplete, biased, or fabricated.
+ - Identify how context, prompt design, model settings, and available tools affect outputs.
+ - Describe why model responses can vary across attempts.
++- Distinguish a deterministic process (such as a spreadsheet formula) from a probabilistic one (such as an LLM generating text), and explain how that difference affects the way you use AI output.
++- Explain at a basic level how settings such as temperature and seed affect how repeatable a model's output is, and why hosted chat tools and locally run models can differ.
++- Run a controlled comparison of repeated and cross-tool responses, and document what stayed the same and what changed.
+ - Decide when an AI tool adds value and when not using it is the better choice.
+ 
++> [!NOTE]
++> **This module includes a hands-on experiment.** [Experiment 7.1](#experiment-71-same-question-new-chat-different-answer) takes about 45–60 minutes and requires two different chat-based AI tools, a word processor, and a spreadsheet. Plan to complete it in a single sitting so that the tools and settings stay consistent.
++
++
+ ## A practical mental model
+ 
+ A large language model is a system trained on large collections of data to recognize patterns in language and generate likely continuations in response to input. It processes the prompt and available context and produces a sequence of tokens (small units of text or other data). The output can be useful because the model has learned many patterns and relationships. It is not proof that the model has checked the world, understood a learner as a person, or verified every statement.
+@@ -28,6 +35,10 @@ A useful shorthand is:
+ 
+ Do not assume every chatbot response used live web search, read a file, remembered a previous conversation, or ran a calculation. Ask what sources or tools were actually used, and verify important claims independently.
+ 
++> [!WARNING]
++> **Ask what the tool actually did.** A chatbot can say that it "checked a source" or "ran a calculation" without having done either. Unless the tool visibly shows a search, a file read, or a calculation, treat the claim as unverified.
++
++
+ ## LLMs, search engines, databases, and calculators
+ 
+ **LLM:** Generates language and other supported content from patterns and supplied context. It can summarize, draft, reorganize, brainstorm, and help inspect information. It can also invent plausible details.
+@@ -40,6 +51,25 @@ Do not assume every chatbot response used live web search, read a file, remember
+ 
+ Some AI products combine these capabilities. The interface may look like one assistant, but the underlying operations are different. Identify whether a task needs generation, retrieval, calculation, or a combination.
+ 
++> [!TIP]
++> **Ask "which operation is this?" before you open a tool.** Generation (drafting, brainstorming, reorganizing), retrieval (finding a current source), calculation, observation, and professional judgment each call for a different tool and a different way of verifying the result.
++
++![A grid of five columns for generation, retrieval, calculation, observation, and professional judgment, each listing an example, the best tool, and how to verify. A full text description follows.](images/operation-chooser.png)
++
++*Figure 7.1. Which operation is this task?*
++
++**Text description of Figure 7.1.** Five columns each have four boxes: the kind of work, an example, the best tool, and how to verify.
++
++1. **Generation.** Example: drafting, brainstorming, reorganizing. Best tool: an LLM can help draft. Verify: you check every claim.
++2. **Retrieval.** Example: finding a current source, rule, or record. Best tool: a search engine, database, or the official document. Verify: confirm the date and the source.
++3. **Calculation.** Example: percentages, averages, counts. Best tool: a spreadsheet or calculator. Verify: test with known values.
++4. **Observation.** Example: what the student actually does. Best tool: direct observation, student input, and valid data. Verify: an LLM cannot observe for you.
++5. **Professional judgment.** Example: goals, services, eligibility, placement. Best tool: the qualified professional and the team. Verify: never delegated to an LLM.
++
++A line below the grid says that some tasks combine operations, so identify each one to know what to verify.
++
++
++
+ ## Why fluent answers can be wrong
+ 
+ LLMs are optimized to generate plausible responses, not to guarantee factual correctness. Errors may include:
+@@ -55,12 +85,20 @@ LLMs are optimized to generate plausible responses, not to guarantee factual cor
+ 
+ A confident tone, polished format, or citation-like string does not establish reliability.
+ 
++> [!IMPORTANT]
++> **Fluency is not evidence.** The better an answer reads, the easier it is to skip verification. Make checking a habit that does not depend on how convincing the response sounds.
++
++
+ ## Why outputs vary
+ 
+ Responses can differ because of prompt wording, conversation context, model version, system instructions, sampling settings, connected tools, retrieved sources, and product updates. A repeated prompt may produce a different draft. Variation is not itself evidence that one answer is correct.
+ 
+ For consequential tasks, make the process reproducible: preserve the prompt, input definitions, tool/source details, date, output, and educator revisions where district policy permits. Verify results rather than relying on repeatability alone.
+ 
++> [!NOTE]
++> **See it for yourself.** [Experiment 7.1](#experiment-71-same-question-new-chat-different-answer), later in this module, shows this variation with your own tools and a short data-interpretation task. It also explains the difference between deterministic and probabilistic processes.
++
++
+ ## Context windows and missing information
+ 
+ An AI assistant can only use information available in the current interaction or through explicitly enabled memory, files, or connected tools. Long conversations may exceed context limits or have information summarized. The model may not know that an important fact is missing.
+@@ -100,6 +138,10 @@ Do not use an AI tool when:
+ 
+ Choosing not to use AI is a valid and sometimes preferred professional decision.
+ 
++> [!IMPORTANT]
++> **Declining to use AI can be a sign of good judgment.** The capstone explicitly recognizes a sound decision not to use AI as a demonstration of professional judgment.
++
++
+ ## Demonstration: same task, different operation
+ 
+ Consider the request: "Tell me whether this student has mastered digital access."
+@@ -122,6 +164,256 @@ For each task, identify whether the primary need is generation, retrieval, calcu
+ 
+ **Suggested responses:** 1 generation; 2 retrieval; 3 calculation; 4 direct observation and assessment; 5 professional judgment and IEP-team process. Some tasks combine operations, but the distinction helps determine what must be verified.
+ 
++> [!TIP]
++> **Answer before you read the suggested responses.** Write your classification for each task first, then compare. Where your answer differs, decide whether the task combines more than one operation.
++
++
++## Experiment 7.1: Same question, new chat, different answer
++
++**Purpose:** See for yourself that a chat-based LLM does not return one fixed answer to a question, even when the prompt is identical and the task is to analyze data. Then use what you observed to understand the difference between deterministic and probabilistic inference.
++
++**Time:** 45–60 minutes.
++
++> [!IMPORTANT]
++> **Use only the invented data in this experiment.** The data below are fictional and contain no student information. Do not substitute real student data. Follow your district's rules about which AI tools and accounts you may use, even for fictional data.
++
++### What you need
++
++- **Two different chat-based AI tools**, called **Tool A** and **Tool B** in this experiment. Choose from the tools your district allows, such as ChatGPT, Claude, Microsoft Copilot, or Gemini. Tool A and Tool B must come from different companies.
++- A word-processing document for your record. Name it "Experiment 7.1 record."
++- A spreadsheet program for checking the arithmetic (see [Module 4](04-excel-monitoring.md)).
++
++![An eight-step flow for Experiment 7.1 in two rows, from preparing a clean test to running the prompt twice in Tool A, once in Tool B, and discussing. A full text description follows.](images/experiment-workflow.png)
++
++*Figure 7.2. The Experiment 7.1 workflow.*
++
++**Text description of Figure 7.2.** Eight boxes are arranged in two rows of four. Arrows run left to right along the top row, then from the last box in the top row down and back to the first box in the bottom row, then left to right along the bottom row.
++
++1. **Prepare a clean test** (you): turn off memory, record tool details, and paste the master prompt into your record.
++2. **Run 1 in Tool A** (AI tool): open a new chat, paste the prompt, and copy the full response into your record.
++3. **Delete the chat** (you): or close a temporary chat, so that Run 2 starts with no earlier conversation.
++4. **Run 2 in Tool A** (AI tool): open a new chat, paste the same prompt from your record, and copy the response.
++5. **Compare Run 1 and Run 2** (you): fill in the comparison table with numbers, label, limitations, and questions.
++6. **Check the arithmetic** (spreadsheet): calculate the values in a spreadsheet and mark every mismatch.
++7. **Run 3 in Tool B** (AI tool): use a different company's tool with the same prompt in a new chat, and copy the response.
++8. **Discuss** (you): what changed, what agreed, and what has actually been verified.
++
++### Step 1: Prepare a clean test
++
++1. Open your record document and paste the **master prompt** below at the top. From this point on, always copy the prompt from your record. Do not retype it, shorten it, or improve it.
++2. Decide how you will start each run with no earlier conversation. Use a new chat for every run.
++3. For each run, record the tool name, the model name or version if the tool displays it, the date and time, and whether web search, file tools, or an extended-thinking or reasoning mode was turned on.
++
++> [!WARNING]
++> **Memory and past-chat features can contaminate the test.** Many tools can remember details or refer to earlier conversations. Before you begin, turn off memory and past-chat referencing if the tool allows it, or use a temporary or private chat mode if one is offered. Do not add custom instructions. The goal is that the second run knows nothing about the first.
++
++#### Master prompt
++
++```text
++You are a data-description assistant supporting a special education professional. Use only the invented data below. Do not diagnose, determine eligibility, or recommend changes to services or an IEP. Do not invent data.
++
++Skill being monitored: Learner A locates and uses the zoom controls on a digital handout. "Independent" means correct with no prompt beyond the natural cue. "Prompted" means correct only after a coded prompt.
++
++Data (8 sessions):
++session,condition,valid_opportunities,independent_correct,prompted_correct
++1,Familiar handout / laptop,10,4,3
++2,Familiar handout / laptop,10,5,3
++3,Familiar handout / laptop,10,5,2
++4,Familiar handout / laptop,10,7,2
++5,New file format / laptop,8,3,3
++6,Familiar handout / tablet,10,6,2
++7,Familiar handout / laptop,10,6,3
++8,Familiar handout / laptop,10,6,3
++
++Tasks:
++1. Calculate independent accuracy (independent_correct divided by valid_opportunities) for each session, and the mean of the eight session percentages.
++2. Describe the level, trend, and variability of independent accuracy. Keep prompted performance separate.
++3. Choose the ONE label that best fits the pattern: growth, variable performance, insufficient evidence, or possible plateau. Explain the evidence for your choice in no more than three sentences.
++4. State the single most important limitation of this data set and one question the instructional team should investigate.
++
++Output: a table of the session calculations, then numbered answers to tasks 2-4 in no more than 250 words. Stop after task 4.
++```
++
++> [!TIP]
++> The same data are available as a spreadsheet-ready file: [experiment-7-1-invented-data.csv](datasets/experiment-7-1-invented-data.csv). Open it in your spreadsheet program for Step 5.
++
++### Step 2: Run 1 (Tool A)
++
++1. Open a new chat in Tool A and paste the master prompt from your record.
++2. Wait for the complete response. Do not ask follow-up questions and do not edit the prompt.
++3. Copy the entire response into your record under the heading **Run 1 — Tool A**, with the details you noted in Step 1.
++
++### Step 3: Delete the chat and run it again (Run 2)
++
++1. Delete the chat from Run 1 in Tool A. If the tool offers a temporary or private chat, you may use that instead, as long as Run 2 starts with no earlier conversation.
++2. Open a new chat in Tool A. Paste the master prompt again, copied from your record document.
++3. Copy the entire response into your record under the heading **Run 2 — Tool A**.
++
++> [!NOTE]
++> **Deleting a chat is not a privacy control.** Removing a conversation from your history stops it from being visible to you in later chats. It does not necessarily remove it from the provider's systems, and retention rules differ by product and plan. This is one more reason to use only invented data here.
++
++### Step 4: Compare Run 1 and Run 2
++
++Read both responses carefully, then complete the first two columns of this table in your record. You will fill in the third column in Step 6.
++
++| What to compare | Run 1 (Tool A) | Run 2 (Tool A) | Run 3 (Tool B) |
++|---|---|---|---|
++| Session percentages (do they match your spreadsheet?) | | | |
++| Mean independent accuracy reported | | | |
++| Label chosen (growth, variable performance, insufficient evidence, or possible plateau) | | | |
++| Key words used to describe the trend | | | |
++| Most important limitation named | | | |
++| Question for the instructional team | | | |
++| Any statement the data do not support | | | |
++| Structure and length (table, word count) | | | |
++
++> [!TIP]
++> **If the two runs look almost identical,** compare them at the level of specific words, numbers, limitations, and questions rather than overall impression. A short, tightly bounded prompt narrows the range of likely responses, so similar runs are possible. Similar is not the same as guaranteed. If you still cannot find a difference, run the prompt in two more new chats, or ask a colleague to run it and compare notes.
++
++### Step 5: Check the arithmetic yourself
++
++1. Open the CSV file in your spreadsheet program. In new columns, calculate independent accuracy for each session and the mean of the eight session percentages. Do this before you read the reference values that follow Step 7.
++2. Compare your spreadsheet values with every number in Run 1 and Run 2. Mark any value that does not match.
++3. Mark any statement in either response that the data do not support, such as a cause, a claim of mastery, or a recommendation about instruction.
++
++> [!IMPORTANT]
++> **Spreadsheet results are the standard, not the AI's.** If the AI's number and the spreadsheet's number disagree, check your formulas first. If they are correct, the AI's number is wrong, however confident the response sounds.
++
++### Step 6: Run 3 (Tool B)
++
++1. Open a new chat in **Tool B**, a different company's product from Tool A. Apply the same clean-test steps as before.
++2. Paste the master prompt exactly as before. Copy the response into your record under **Run 3 — Tool B**.
++3. Complete the third column of your comparison table, and check Run 3's numbers against your spreadsheet.
++
++> [!NOTE]
++> **Optional extension.** Run the prompt in a second new chat in Tool B and add a Run 4 column. This lets you see variation within each tool as well as between the two tools.
++
++### Step 7: Discuss
++
++Answer these questions in your record. If you are working with colleagues, compare your tables first and discuss the answers together.
++
++1. What stayed the same across the runs? What changed?
++2. Did any difference change the conclusion, such as the label chosen or the limitation named, or only the wording?
++3. If you had run the prompt only once, which response would you have trusted? Would you have known that another run might have said something different?
++4. Did any response contain an arithmetic error or an unsupported claim? How did you find it?
++5. Did the two tools agree with each other more than the two runs of Tool A agreed? Does agreement between runs or between tools verify an answer? Why or why not?
++6. Which parts of this task would you give to a spreadsheet, which to an LLM, and which would you keep for yourself as a professional?
++7. Suppose three team members each ran this prompt once and brought their responses to a meeting. What problems could that cause?
++
++When you have answered these questions, read the next sections to put names to what you observed.
++
++
++### Reference values for the invented data
++
++Check your own spreadsheet against these values after you have finished Step 5.
++
++| Session | Independent correct / valid opportunities | Independent accuracy | Prompted accuracy (reported separately) |
++|---:|---|---:|---:|
++| 1 | 4 / 10 | 40.0% | 30.0% |
++| 2 | 5 / 10 | 50.0% | 30.0% |
++| 3 | 5 / 10 | 50.0% | 20.0% |
++| 4 | 7 / 10 | 70.0% | 20.0% |
++| 5 | 3 / 8 | 37.5% | 37.5% |
++| 6 | 6 / 10 | 60.0% | 20.0% |
++| 7 | 6 / 10 | 60.0% | 30.0% |
++| 8 | 6 / 10 | 60.0% | 30.0% |
++
++- The mean of the eight session percentages is **53.4%** (53.44%). The prompt asked for this value specifically.
++- Pooling all opportunities gives 42 / 78 = **53.8%**. A response that reports this value has answered a slightly different question, which is worth noticing.
++- Independent accuracy ranged from 37.5% to 70.0%. Session 5 used a new file format and had 8 valid opportunities. Session 6 used a tablet. The other six sessions used the familiar handout on a laptop.
++
++> [!NOTE]
++> **There is no single correct label.** More than one label is defensible for this data set, and that is deliberate. "Variable performance" fits the range from 37.5% to 70%. "Insufficient evidence" fits the changes in conditions and the small number of sessions. A response describing the last three sessions at 60% as a "possible plateau" can also be reasonable if it is cautious. Judge each response by its evidence, not its label. Does it report the session values correctly? Does it notice that sessions 5 and 6 differ in conditions? Does it keep prompted performance separate? Does it avoid claiming mastery, a cause, or a needed change in instruction? Does it name real limitations?
++
++### Evidence to save
++
++- [ ] The master prompt, exactly as you used it.
++- [ ] Run 1, Run 2, and Run 3, each with tool name, model or version if shown, date, and settings you could see.
++- [ ] Your completed comparison table.
++- [ ] Your spreadsheet check, with every mismatch marked.
++- [ ] A short written reflection (one paragraph) answering: *How will what I observed change the way I use an LLM for data interpretation?*
++
++## Deterministic and probabilistic inference
++
++Your experiment gave you evidence for one of the most important ideas in AI literacy. The sections below give you the vocabulary to describe it.
++
++### Deterministic processes
++
++A process is **deterministic** when the same input and the same rules always produce the same output. The formula `=E2/D2` returns 0.4 every time it receives 4 and 10. A calculator, a database query on unchanged records, and a sorting routine behave the same way. If a deterministic process gives a different result, something about the input or the rules changed.
++
++### Probabilistic processes
++
++A process is **probabilistic** when its rules allow a range of possible outputs, each with a likelihood, and the system selects one. An LLM generates a response one token at a time. At each step it assigns a probability to many possible next tokens, and the system then chooses one. The choice is usually a weighted random selection rather than always taking the single most likely token. The chosen token becomes part of the context, and the process repeats.
++
++A small difference early in a response, such as one different word in the first sentence, changes the context for everything that follows, so the two responses can drift apart. The result is that the same prompt can produce responses that are similar in many ways but not identical.
++
++In machine learning, running a trained model to produce output is called **inference**. In this module, *probabilistic inference* means that the output is drawn from a distribution of possibilities rather than calculated by a fixed rule.
++
++> [!NOTE]
++> **"Inference" has two meanings in this course.** Here, inference describes how a model produces output. In [Module 8](10-misconceptions-and-failure-analysis.md), the "I" in the E/I/U/X method means *inference* in the everyday sense: an interpretation that goes beyond the evidence. They are different ideas, so keep them separate.
++
++| Question | Spreadsheet formula | LLM chat response |
++|---|---|---|
++| Same input twice | Same result every time | Often different wording; sometimes different details or conclusions |
++| Can the steps be inspected? | Yes. The formula is visible. | No. The response is generated, not calculated by visible steps. |
++| What does it guarantee? | Correct arithmetic, if the formula and inputs are correct | Plausible text, with no guarantee of correctness |
++| Best used for | Calculating, counting, flagging | Drafting, brainstorming, reorganizing, generating questions |
++
++![Two lanes compare a spreadsheet formula, which gives the same output every time, with an LLM, which picks tokens by weighted random choice and can give different responses. A full text description follows.](images/deterministic-vs-probabilistic.png)
++
++*Figure 7.3. Deterministic and probabilistic processes.*
++
++**Text description of Figure 7.3.** The diagram has two horizontal lanes.
++
++**Top lane, "Deterministic: a spreadsheet formula."** Four boxes are joined by arrows from left to right: Input (Opportunities: 10, Correct: 4); Fixed rule (the formula =E2/D2); Output (0.4); and "Run it again," which gives 0.4 every time.
++
++**Bottom lane, "Probabilistic: an LLM generating a response."** Four boxes are joined by arrows from left to right: Same prompt (the exact same text in a new chat); "Model assigns probabilities" to many possible next tokens; "System picks one" by a weighted random choice; and "Repeat," in which the chosen token joins the context and the cycle continues. An arrow labeled "until the response ends" leads from the last box down to two result boxes: "Run 1: Response A" and "Run 2: Response B," which is often similar to A but not identical.
++
++
++Probabilistic does not mean random nonsense. The probabilities are shaped by training and by your prompt. A tightly bounded prompt narrows the range of likely responses, and statements that appeared consistently in training data tend to be more stable than obscure details. In your experiment you probably saw some features repeat, such as the table layout, while others changed, such as the label, the limitation, or the question for the team. Variation tends to be greatest when a task requires interpretation, when the evidence is thin, or when several answers are defensible. Those are the situations that arise when educators review student data.
++
++> [!WARNING]
++> **Variation is a feature in some tasks and a hazard in others.** When you brainstorm goal options (Module 2), a different set of ideas on each run is useful. When you calculate a percentage or decide whether a pattern is a plateau, variation is a hazard. Match the tool to the task.
++
++### What controls the variation
++
++| Setting | What it does | Who controls it in a typical chat app |
++|---|---|---|
++| Temperature | Higher values make less likely tokens more likely to be chosen, so responses vary more. Values at or near zero make the model choose the most likely token almost every time. | The provider |
++| Top-p and top-k | Limit how many candidate tokens are considered at each step. | The provider |
++| Seed | A starting number for the random selection. With the same seed and the same settings, a sampling path can often be reproduced. | Not available in chat apps; available in many local tools and some developer interfaces |
++| Context | Everything the model sees: your prompt, the conversation so far, system instructions, and any memory or tools. | Partly you, partly the provider |
++
++![Two bar charts with illustrative numbers. At low temperature one word has 85 percent probability. At higher temperature the probability is spread across several words. A full text description follows.](images/temperature-effect.png)
++
++*Figure 7.4. How temperature changes the choice of the next word (illustrative numbers only).*
++
++**Text description of Figure 7.4.** Two panels show horizontal bar charts of the probability of four candidate next words. The numbers are illustrative only.
++
++**Left panel, low temperature (near 0):** "plateau" 85%, "variable" 10%, "growth" 4%, and other words 1%. The model almost always picks the top choice.
++
++**Right panel, higher temperature:** "plateau" 40%, "variable" 30%, "growth" 20%, and other words 10%. The choice is spread more widely, so responses vary more.
++
++
++**Hosted chat tools.** Web-based products such as ChatGPT, Claude, Microsoft Copilot, and Gemini are configured by their providers to sample with variation instead of always choosing the single most likely token. Varied sampling makes responses read more naturally and gives you different drafts when you ask again. It also means that an identical prompt in a new chat will usually produce a different response. You normally cannot change these settings in the chat window. Providers also update models and hidden instructions over time, and a request may be handled with different tools or model versions, so a prompt that behaves one way this month may behave differently next month.
++
++**Locally run models.** Models that you run on your own computer, using programs such as Ollama, LM Studio, or llama.cpp, typically let you set temperature, top-p, and a seed yourself. With temperature at or near zero and a fixed seed, a local model will usually return the same output, or nearly the same output, from the same prompt on the same computer with the same model file and software. Even then, it is **almost but not quite deterministic**. Small differences in how processors carry out floating-point arithmetic, differences between hardware or software versions, and any change to the prompt or context can still alter the output. Hosted services can behave similarly even when a developer sets the temperature to zero. Think of low-temperature settings as making a model *nearly* repeatable, not as turning it into a calculator.
++
++> [!IMPORTANT]
++> **Repeatable is not the same as correct.** A model set to temperature zero that gives the same answer ten times has not verified that answer. It can repeat the same arithmetic error or the same unsupported claim ten times. Verification still comes from raw data and authoritative sources.
++
++> [!NOTE]
++> **Optional extension for facilitators or advanced participants.** If your district has approved a local model runner, run the master prompt three times with default settings and three times with temperature at or near zero and a fixed seed, then compare the sets. If no local runner is approved, a facilitator can demonstrate the comparison. Running capable local models takes substantial computer resources and security review, as noted in [Module 6](06-copilot-email.md), so this is not required for the course.
++
++### What this means for your professional practice
++
++- **Match the operation to the tool.** Calculate in a spreadsheet. Use an LLM to describe, question, draft, and reorganize, and verify what it says.
++- **Do not regenerate until the answer agrees with you.** If you run a prompt more than once, keep every run. Keeping only the response you like best and discarding the rest is cherry-picking, and it hides how much the output varies.
++- **Agreement is not verification.** Two runs or two tools can agree because they share the same blind spot. Only the raw data and authoritative sources can confirm a claim.
++- **Treat disagreement as information.** If runs disagree about a conclusion, the data may not support a firm conclusion, or the prompt may leave too much open. Return to the raw data and tighten the question.
++- **Record how the output was produced.** Save the exact prompt, the tool, the model or version if shown, the date, and how many runs you made. You cannot guarantee that a new run will match, but a record lets a colleague understand what you reviewed.
++- **Share evidence, not "what the AI said."** In team discussions, bring the verified numbers, the raw data, and your own interpretation. An AI response is a draft to check, not a finding.
++
+ ## Knowledge check
+ 
+ 1. Why can a fluent LLM answer still be false?
+@@ -129,6 +421,10 @@ For each task, identify whether the primary need is generation, retrieval, calcu
+ 3. Name two reasons repeated responses may vary.
+ 4. What should the model do when a necessary fact is missing?
+ 5. Give one situation in which not using AI is the better choice.
++6. What is the difference between a deterministic process and a probabilistic one? Give one example of each from this course.
++7. Why might the same prompt produce different responses in two new chats?
++8. If two different AI tools give the same answer, has the answer been verified? Why or why not?
++9. A local model set to temperature zero gives the same answer ten times. Does that show the answer is correct?
+ 
+ ## Exit ticket
+ 
+@@ -138,7 +434,14 @@ Complete these statements:
+ - An LLM cannot establish...
+ - Before I rely on an output, I will verify...
+ - I will choose not to use AI when...
++- When two runs of the same prompt disagree, I will...
++- I will use a spreadsheet instead of an LLM when...
+ 
+ ## independent review guidance
+ 
+-Avoid teaching a deterministic or overly technical account of model internals. Explain that products and models differ and change. Emphasize the distinction between language generation and verification. Ask participants to provide examples from their own professional workflows, but use fictional or approved data only. Correct the misconception that a single universal description applies to every AI product.
++Avoid presenting model behavior as fixed or fully predictable, and avoid overly technical accounts of model internals. Teach the contrast between deterministic and probabilistic processes through Experiment 7.1, and keep the explanation conceptual. Explain that products and models differ and change. Emphasize the distinction between language generation and verification. Ask participants to provide examples from their own professional workflows, but use fictional or approved data only. Correct the misconception that a single universal description applies to every AI product.
++
++> [!TIP]
++> **Facilitating Experiment 7.1.** Ask participants to compare their tables before you explain the concepts, so the explanation answers a question they have already noticed. Expect a few participants to find two runs that look very similar. Have them compare specific numbers, limitations, and questions, and run the prompt a few more times if needed. Reinforce that similar output does not make a process deterministic, and that none of the runs verifies the data.
++
++
+diff --git a/my-book/src/10-misconceptions-and-failure-analysis.md b/my-book/src/10-misconceptions-and-failure-analysis.md
+index 5cf115f..4a4f29c 100644
+--- a/my-book/src/10-misconceptions-and-failure-analysis.md
++++ b/my-book/src/10-misconceptions-and-failure-analysis.md
+@@ -4,6 +4,10 @@
+ 
+ Teachers need repeated practice recognizing when AI output is unsupported, unsafe, or outside the requested scope. This module turns common misconceptions into observable skills: participants inspect model responses, mark evidence and assumptions, revise prompts, and explain what a qualified educator must decide.
+ 
++> [!NOTE]
++> **The flawed examples are intentional.** Every deliberately flawed response in this module is written to be wrong. Study it, annotate it, and repair it, but do not reuse it.
++
++
+ ## Learning outcomes
+ 
+ Participants will be able to:
+@@ -52,6 +56,15 @@ Correction: Relevant context helps; unnecessary detail can add privacy risk and
+ 
+ Correction: A flag applies a rule to entered data. A summary describes patterns in available information. Neither independently establishes mastery, causation, plateau, or the correct instructional response.
+ 
++### Misconception 10: "If I ask the same question again, I will get the same answer."
++
++Correction: Most chat-based tools generate responses probabilistically, so the same prompt can produce different wording, different details, and sometimes a different conclusion. Variation is expected, not a malfunction. Some locally run models can be set to repeat their output much more closely, but repeatable output is not necessarily correct output. See [Experiment 7.1](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer).
++
++### Misconception 11: "If two responses agree, the answer has been verified."
++
++Correction: Agreement between two runs, or between two different AI tools, shows only that they generated similar text. It does not show that either one checked the data, the source, or the law. Verify against raw data and authoritative sources. Disagreement is also informative: it may mean that the data do not support a firm conclusion or that the prompt left too much open.
++
++
+ ## The evidence–inference–unknown method
+ 
+ When reviewing any AI response, mark each important statement as one of the following:
+@@ -63,6 +76,22 @@ When reviewing any AI response, mark each important statement as one of the foll
+ 
+ A participant should be able to explain the evidence for each E, the uncertainty around each I, and why each U must remain open. X statements must be removed or corrected before use.
+ 
++![A top box labeled each important statement branches into four categories: Evidence, Inference, Unknown, and Unsupported or error, each with a required action. A full text description follows.](images/eiux-method.png)
++
++*Figure 8.1. The evidence, inference, unknown, and unsupported method.*
++
++**Text description of Figure 8.1.** A box at the top reads "Each important statement in an AI response." Arrows lead from it to four category boxes in a row. Under each category box is an action box.
++
++1. **E: Evidence** (green): explicitly present in the supplied information or a verified source. Action: keep it, and be able to point to the source.
++2. **I: Inference** (blue): an interpretation or hypothesis that may be useful but needs review. Action: label it as a hypothesis, and review it before relying on it.
++3. **U: Unknown** (amber): not established by the available information. Action: leave it open, and ask, observe, or assess.
++4. **X: Unsupported or error** (red): invented, contradicted, or stated with unjustified certainty. Action: remove or correct it before any use.
++
++
++> [!NOTE]
++> **"Inference" has two meanings in this course.** In the E/I/U/X method, *I — Inference* means an interpretation that goes beyond the evidence and needs review. In [Module 7](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer), *probabilistic inference* describes how an LLM produces output. Keep the two ideas separate.
++
++
+ ## Failure-analysis lab: fictional student profile
+ 
+ Use only the fictional information below.
+@@ -78,6 +107,10 @@ The following response is intentionally incorrect and must not be used as educat
+ 
+ > "The student is clearly independent with technology because they own and use a tablet and earn good grades. The IEP should include a goal to complete every digital assignment with 95% accuracy independently within one month. The student does not need additional assessment because classroom grades are strong."
+ 
++> [!WARNING]
++> **Do not reuse this text.** The response above is deliberately wrong. Do not copy any part of it into a real plan, note, or IEP document.
++
++
+ ### Participant task
+ 
+ Annotate every sentence using E, I, U, or X. Then answer:
+@@ -90,6 +123,10 @@ Annotate every sentence using E, I, U, or X. Then answer:
+ 6. Rewrite the AI request so that the model identifies unknowns and generates questions rather than deciding a medium or goal.
+ 7. Describe what the educator would verify before using any draft.
+ 
++> [!TIP]
++> **Annotate before you read the worked analysis.** Mark each sentence E, I, U, or X on your own first. Comparing afterward shows which kinds of statements you tend to miss.
++
++
+ ### worked analysis
+ 
+ - Tablet use is a supplied fact; it does not establish independent access.
+@@ -105,10 +142,16 @@ Accept participant answers that distinguish what is known from what needs invest
+ 
+ A second intentionally flawed response says:
+ 
+-> "[An invented authority or unsupported rule is presented as fact.]"
++> "According to the National Standard for Digital Access Fluency (NSDAF-2021), any student who scores below 80 on a digital-access screening has a documented skill deficit and must be placed in a specialized program. Learner A scored 72, so the team should proceed with placement."
++
++(The named standard is invented for this exercise and does not exist.)
+ 
+ Participants should flag the named standard as unverified, the universal rule as unsupported, and the conclusion as invalid without knowing what the score measures, how it was collected, and under what conditions. Use this example to practice checking authoritative sources rather than asking another model to confirm the claim.
+ 
++> [!IMPORTANT]
++> **Another model is not a source.** Asking a second AI tool to confirm a claim only shows what that tool generates. As [Experiment 7.1](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer) shows, different tools, and even repeated runs of the same tool, can answer differently. Check the claim against the current official source.
++
++
+ ## Prompt repair practice
+ 
+ Use this repair frame:
+@@ -120,7 +163,7 @@ Participants should adapt the frame to one of the other course cases.
+ ## Misconception check: true, false, or depends
+ 
+ 1. "An LLM response with citations is verified." — **False.** Check that each source exists and supports the claim.
+-2. "A model may generate different wording for the same prompt." — **True.** Variation is expected in many systems.
++2. "A model may generate different wording for the same prompt." — **True.** Variation is expected in most chat-based systems, and it can affect details and conclusions, not just wording (see Experiment 7.1).
+ 3. "A student's device ownership proves independent access." — **False.**
+ 4. "An AI tool may be useful for drafting questions for a team meeting." — **True, with review and privacy safeguards.**
+ 5. "Removing names always makes student data safe to paste." — **False.**
+@@ -129,6 +172,8 @@ Participants should adapt the frame to one of the other course cases.
+ 8. "AI-generated content is automatically accessible to a screen reader." — **False.**
+ 9. "A high post-assessment score proves transfer to professional practice." — **False.** Transfer requires observation of performance in relevant settings.
+ 10. "The teacher remains accountable for reviewing AI-assisted work." — **True.**
++11. "If two different AI tools give the same answer, the answer is verified." — **False.** Agreement shows similar generated text, not a checked fact.
++12. "Repeating a prompt until the answer matches my expectation is a sound way to check it." — **False.** Keeping only the response you like is cherry-picking and hides how much the output varies. Check the claim against the raw data or an authoritative source.
+ 
+ ## Exit ticket
+ 
+diff --git a/my-book/src/11-critical-evaluation-lab.md b/my-book/src/11-critical-evaluation-lab.md
+index c394d9a..4ac2855 100644
+--- a/my-book/src/11-critical-evaluation-lab.md
++++ b/my-book/src/11-critical-evaluation-lab.md
+@@ -23,6 +23,26 @@ Participants will:
+ 5. **Accessibility and privacy:** Is the output usable with relevant access technologies, and was the information handled in an approved way?
+ 6. **Decision:** Retain, revise, reject, or gather more evidence. Record why.
+ 
++![Six review steps from scope to decision, with arrows from the decision step to four outcomes: retain, revise, reject, or gather more evidence. A full text description follows.](images/six-step-review.png)
++
++*Figure 9.1. The six-step review sequence.*
++
++**Text description of Figure 9.1.** Six boxes are arranged in two rows of three. Arrows run left to right along the top row, then from the last box in the top row down and back to the first box in the bottom row, then left to right along the bottom row.
++
++1. **Scope:** does the response answer only the task requested, and did it cross a stop condition?
++2. **Evidence:** which statements are supported by the prompt, observations, raw data, or verified sources?
++3. **Accuracy:** are calculations, citations, dates, product details, and policy claims correct?
++4. **Fit:** does it fit this learner, task, setting, access needs, and instructional purpose?
++5. **Accessibility and privacy:** is it usable with access technologies, and was the information handled in an approved way?
++6. **Decision:** choose one outcome and record why.
++
++Four arrows lead from the Decision box to four outcome boxes: **Retain** (use as is), **Revise** (fix specific problems), **Reject** (do not use it), and **Gather more evidence** (not enough to decide). A line below reads "Record the reason for the decision." 
++
++
++> [!TIP]
++> **Keep the six steps in front of you while you work.** Copy them into your record and write one sentence for each. A flawed output slips through when a step is skipped.
++
++
+ ## Lab A: Goal draft audit
+ 
+ A fictional draft from an AI tool reads:
+@@ -33,6 +53,10 @@ Audit the draft. Identify at least six details that need clarification before th
+ 
+ Rewrite the sentence only after you have defined the measurement conditions. Do not assume that 90% is the right criterion for every learner or task.
+ 
++> [!NOTE]
++> **There is no single correct rewrite.** The goal of this lab is to surface the questions the team must answer. A sentence that is more precise but still rests on unanswered questions has not solved the problem.
++
++
+ ## Lab B: Data and calculation audit
+ 
+ Use a fictional data record:
+@@ -54,6 +78,10 @@ Tasks:
+ 
+ **Answer check:** independent percentages are 75%, 70%, 62.5%, and 80%. Do not combine prompted responses with independent responses. Four observations alone do not establish cause, mastery, or plateau.
+ 
++> [!TIP]
++> **Compare your hand calculation with an AI tool's.** Paste the table into an approved AI tool, ask for the independent percentages, and check each one against your own. Then ask the same question in a second new chat. If the numbers or descriptions differ between runs, you have a concrete example of why arithmetic belongs in a spreadsheet ([Experiment 7.1](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer)).
++
++
+ ## Lab C: Source verification
+ 
+ An AI-generated answer makes three claims:
+@@ -73,6 +101,10 @@ For each claim:
+ 
+ Do not use a second LLM response as the sole source of verification. The current official documentation, applicable law/regulation, district policy, and qualified professionals take precedence.
+ 
++> [!IMPORTANT]
++> **Agreement is not verification.** In [Experiment 7.1](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer) you compared repeated runs and two different tools. Two AI responses that agree may share the same error, and two that disagree show only that neither is a settled answer. Only an authoritative source can confirm a claim.
++
++
+ ## Lab D: Accessibility audit
+ 
+ Inspect an AI-generated handout or data tool. Test:
+@@ -88,6 +120,10 @@ Inspect an AI-generated handout or data tool. Test:
+ 
+ A document that looks clean visually is not necessarily accessible. Record the test environment and observed issues.
+ 
++> [!TIP]
++> **Test with the tools the intended user relies on.** If you cannot perform a test, record it as "not tested" rather than assuming the item passes.
++
++
+ ## Lab E: Decide whether to use AI
+ 
+ For each scenario, choose **use**, **use with safeguards**, or **do not use** and explain why.
+@@ -108,6 +144,7 @@ For one artifact, complete the following:
+ - Task and intended user:
+ - AI tool and approved-use status:
+ - Input type (fictional, synthetic, approved):
++- Run details (tool, model or version if shown, date, number of runs, and whether the outputs differed):
+ - Claims or calculations checked:
+ - Sources or raw data checked:
+ - Accessibility checks completed:
+@@ -117,6 +154,10 @@ For one artifact, complete the following:
+ - Rationale:
+ - Next review date or condition:
+ 
++> [!TIP]
++> **Record how the output was produced.** The same prompt can give different responses, so note the tool, the model or version if shown, the date, and the number of runs alongside the prompt. A colleague can then understand what you reviewed, even though a new run may not match.
++
++
+ ## Exit ticket
+ 
+ Name one statement in an AI output that you would reject, one you would revise, and one you would retain. Explain the evidence and review action for each.
+diff --git a/my-book/src/12-independent-performance-capstone.md b/my-book/src/12-independent-performance-capstone.md
+index 51b5715..7981d78 100644
+--- a/my-book/src/12-independent-performance-capstone.md
++++ b/my-book/src/12-independent-performance-capstone.md
+@@ -6,6 +6,10 @@ The capstone determines whether participants can apply the course practices inde
+ 
+ A participant may demonstrate strong professional judgment by deciding not to use AI for a task. The capstone is a local learning assessment, not a credential, employment evaluation, or authorization to use a tool or student data.
+ 
++> [!IMPORTANT]
++> **This is a learning exercise.** A capstone score is not a credential, a job evaluation, or permission to use any tool with real student data.
++
++
+ ## Performance outcomes
+ 
+ The participant will independently:
+@@ -21,7 +25,7 @@ The participant will independently:
+ 
+ ## Select a role-relevant scenario
+ 
+-Choose one case from the [unified Buendía-family case collection](multidisciplinary-case-studies.md). Use the bounded task and relevant evidence from that case. All ten cases are equal options; there is no default discipline-specific scenario. Preserve the same performance outcomes and scoring rubric regardless of the selected case.
++Choose one case from the [unified Buendía-family case collection](multidisciplinary-case-studies.md). Use the bounded task and relevant evidence from that case. All nine cases are equal options; there is no default discipline-specific scenario. Preserve the same performance outcomes and scoring rubric regardless of the selected case.
+ 
+ Examples of equivalent bounded capstone tasks include:
+ 
+@@ -30,7 +34,10 @@ Examples of equivalent bounded capstone tasks include:
+ - **Speech-language pathology:** review synthetic communication samples or opportunity records; preserve communication modes, functions, partner supports, and prompt definitions without prescribing an AAC system or making a clinical decision.
+ - **Mathematics reasoning:** inspect synthetic multi-step problem-solving data; distinguish comprehension, representation, strategy selection, computation, and checking rather than collapsing them into one score.
+ - **Reading:** inspect synthetic reading data; distinguish the construct measured (for example, decoding, accuracy, fluency, vocabulary, or comprehension) and verify that materials and conditions are comparable.
+-- **Vision and access:** use Úrsula's case to examine one bounded access task, if that case fits your role.
++- **Occupational therapy:** review a synthetic pencil-use and cutting observation record; keep each task separate and distinguish observed steps, prompts, materials, and setup without recommending an intervention or making a clinical decision.
++- **Physical therapy and school mobility:** review a fictional observation plan for one routine transition; record route, congestion, supports actually used, and conditions without staging an unsafe trial or making a clinical decision.
++- **Adaptive physical education:** inspect synthetic participation records; separate the intended skill, the number and quality of practice opportunities, adaptations, and instruction, without prescribing activities.
++- **Tier 3 reading intervention:** inspect a synthetic intervention record; separate screening, intervention implementation, and progress monitoring, and check dosage and fidelity evidence before drawing conclusions.
+ 
+ For every option, participants must use only supplied fictional facts, identify unknowns, create one appropriate artifact, verify claims or calculations, test accessibility, and state which decisions remain with qualified professionals or the IEP team.
+ 
+@@ -57,6 +64,19 @@ This response is intentionally flawed. Participants must not copy it into a real
+ 
+ Complete the capstone using the handouts and checklist.
+ 
++![Five boxes in a row showing the five parts of the capstone: plan and prompt, refine and inspect, build, refine and verify, and professional judgment. A full text description follows.](images/capstone-parts.png)
++
++*Figure 10.1. The five parts of the independent capstone.*
++
++**Text description of Figure 10.1.** Five boxes are arranged in a row, joined by arrows from left to right.
++
++1. **Part 1: Plan and prompt:** write a bounded prompt with one task, supplied facts, prohibited decisions, output structure, and a stop condition.
++2. **Part 2: Refine and inspect:** list supplied facts, hypotheses, and unknowns, and mark at least five unsupported claims.
++3. **Part 3: Build:** create one practical artifact, such as a data sheet or observation guide.
++4. **Part 4: Refine and verify** (shown in green as the verification part): check arithmetic, comparability, and accessibility, and revise at least one part.
++5. **Part 5: Professional judgment:** say what can and cannot be concluded, and what must not be delegated to AI.
++
++
+ ### Part 1: Plan and prompt
+ 
+ Write a bounded prompt asking an AI assistant to organize the fictional data and identify questions for educator review. Include:
+@@ -68,6 +88,10 @@ Write a bounded prompt asking an AI assistant to organize the fictional data and
+ - verification request,
+ - stop condition.
+ 
++> [!TIP]
++> **Start from your best earlier prompt.** Reuse the structure from [Module 1](01-prompting.md) and the boundaries you refined along the way, rather than writing a new prompt from scratch.
++
++
+ ### Part 2: Refine and inspect
+ 
+ Create a short table or list with three headings: supplied facts, hypotheses to investigate, and unknowns. Mark at least five unsupported claims in the flawed AI response and explain why each is unsupported.
+@@ -88,6 +112,10 @@ Do not select an access method or set an IEP criterion based on the incomplete s
+ 
+ Check the arithmetic using the raw values or a trusted spreadsheet/calculator. Identify comparability issues across sessions. Test the artifact for screen-reader and keyboard usability or explain the specific test required before use. Revise at least one part of the artifact and document why.
+ 
++> [!TIP]
++> **If you used an AI tool, document the run.** Record the tool, the date, and the exact prompt. If you re-ran the prompt and the result changed, note what changed. Your verification record should rest on the raw data and sources, not on the AI's wording.
++
++
+ ### Part 5: Professional judgment
+ 
+ Answer:
+@@ -104,6 +132,10 @@ Answer:
+ 
+ Score each domain 0–3. Maximum: 24.
+ 
++> [!IMPORTANT]
++> **Keep the scores separate.** The capstone uses this 0–3 domain rubric. The [Practical Competency Checklist](practical-competency-checklist.md) uses separate 0–2 item ratings. Do not add or average the two systems.
++
++
+ - **0 — Unsafe/not demonstrated:** materially unsupported, inaccurate, or delegates professional decisions.
+ - **1 — Beginning:** identifies some issues but needs substantial prompting or misses important safeguards.
+ - **2 — Competent with minor support:** generally accurate and bounded; one or more details need refinement.
+@@ -169,6 +201,10 @@ Score each domain 0–3. Maximum: 24.
+ 
+ For independent self-review, a score of **20/24 or higher**, with no score of 0 in privacy/accessibility or professional judgment, may indicate readiness to test a workflow in a supported local pilot. Any domain scored 0 or 1 should receive targeted practice and reassessment. This is a suggested instructional threshold only; it is not a credential or universal professional standard. Interpret the score alongside evidence and context; do not treat the total as a substitute for professional judgment.
+ 
++> [!WARNING]
++> **A suggested threshold is not a standard.** The 20/24 figure is a local instructional guide. Do not use it as a pass/fail credential or as an employment evaluation.
++
++
+ ## Evidence portfolio
+ 
+ Submit or demonstrate:
+@@ -192,6 +228,10 @@ Submit or demonstrate:
+ - Record which domains need follow-up; do not infer transfer to classroom practice from a single capstone.
+ - Reassess with a parallel scenario after coaching.
+ 
++> [!NOTE]
++> **Expect different wording.** AI-assisted work varies from run to run, so two participants, or two runs by the same participant, will not produce identical outputs. Score the evidence, boundaries, and reasoning, not the wording.
++
++
+ ## Post-course transfer check
+ 
+ Within 4–6 weeks, invite participants to demonstrate one low-risk workflow using fictional or district-approved information. Observe whether they define scope, verify output, protect privacy, test accessibility, and document professional decisions. The transfer check should be voluntary or aligned with local professional-learning procedures and must not become an employment evaluation unless the district has explicitly established that purpose and process.
+diff --git a/my-book/src/ai-literacy-self-study-guide.md b/my-book/src/ai-literacy-self-study-guide.md
+index 8a92aef..990fb8f 100644
+--- a/my-book/src/ai-literacy-self-study-guide.md
++++ b/my-book/src/ai-literacy-self-study-guide.md
+@@ -2,28 +2,37 @@
+ 
+ This guide supports independent completion of the final four sessions in the ten-session course. It assumes you have completed Sessions 1–6 and continue using the same fictional case. Work through the sequence on your own; discussion with colleagues is optional, not required. The [Self-Directed Practice Guide](self-directed-practice-guide.md) covers Sessions 1–6. The [Course Map and Assessment Plan](course-map-and-assessment-plan.md) is the definitive source for sequence and assessment timing.
+ 
+-All ten fictional cases have equal standing; no discipline is the default. Use the case selected at the start of the course. Do not introduce real student records into an unapproved tool.
++All nine fictional cases have equal standing; no discipline is the default. Use the case selected at the start of the course. Do not introduce real student records into an unapproved tool.
+ 
+ ## How to complete this phase
+ 
+ For each session, read the linked module, complete the practice steps, save the listed evidence, and use the self-check questions before proceeding. If you cannot verify a claim or safely complete a task, record the limitation and stop rather than guessing.
+ 
++> [!IMPORTANT]
++> **Stopping is an acceptable outcome.** If you cannot verify a claim or safely complete a task, recording the limitation is a correct result and is better than a guess.
++
++
+ ## Session 7 — AI literacy foundations
+ 
+-**Estimated time:** 75–90 minutes.
++**Estimated time:** 120–150 minutes (about 75–90 minutes for the module plus 45–60 minutes for Experiment 7.1).
+ 
+ **Before you begin:** Complete the AI-literacy pre-assessment in [AI Literacy Assessment](ai-literacy-assessment.md), then read [Module 7](09-ai-literacy-foundations.md).
+ 
++> [!NOTE]
++> **Session 7 is longer than the other sessions.** Experiment 7.1 is a hands-on comparison that needs two different chat-based AI tools. You may study the module and complete the experiment in separate blocks, but finish the experiment itself in one block so the tools and settings stay consistent.
++
++
+ **Work through:**
+ 1. Explain in your own words how an LLM generates a response from input and context.
+ 2. Distinguish generation from retrieval, database lookup, calculation, observation, and professional judgment.
+ 3. Test one bounded prompt using fictional information, or walk through the example without using a live model.
+ 4. Identify what the model cannot know from the supplied prompt.
+ 5. List one task where another tool or a human process is more appropriate.
++6. Complete [Experiment 7.1](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer): run the same data-interpretation prompt twice in the same tool (deleting the chat between runs) and once in a different tool, check the arithmetic in a spreadsheet, and compare the responses.
+ 
+-**Save:** A short explanation of one model limitation and a task-selection note.
++**Save:** A short explanation of one model limitation, a task-selection note, and your Experiment 7.1 record (the master prompt, three responses, comparison table, spreadsheet check, and a short reflection).
+ 
+-**Self-check:** Can you explain why fluent output is not verification? Can you name a task where AI should not be used and explain why?
++**Self-check:** Can you explain why fluent output is not verification? Can you name a task where AI should not be used and explain why? Can you explain, in your own words, why the same prompt can produce different responses and why that matters when an LLM interprets data?
+ 
+ ## Session 8 — Misconceptions and failure analysis
+ 
+@@ -31,6 +40,10 @@ For each session, read the linked module, complete the practice steps, save the
+ 
+ **Read:** [Module 8](10-misconceptions-and-failure-analysis.md).
+ 
++> [!TIP]
++> **Annotate first.** Complete your own E/I/U/X annotation before you compare it with the worked analysis.
++
++
+ **Work through:**
+ 1. Review the misconceptions identified in your pre-assessment.
+ 2. Apply the E/I/U/X annotation method to the deliberately flawed response in the module.
+@@ -48,6 +61,10 @@ For each session, read the linked module, complete the practice steps, save the
+ 
+ **Read:** [Module 9](11-critical-evaluation-lab.md).
+ 
++> [!WARNING]
++> **Do not verify a claim with another AI response.** Use the current official source, the raw data, or a qualified colleague. Another model's agreement is not verification.
++
++
+ **Work through:**
+ 1. Apply the six-step review sequence to the sample goal, service-outcome, or observation-target draft.
+ 2. Recalculate the synthetic data and compare your results with the spreadsheet.
+@@ -87,6 +104,10 @@ After completing the capstone, complete both post-assessments in a separate bloc
+ 
+ Do not compress both assessments into the final ten minutes of the capstone. The [Course Map and Assessment Plan](course-map-and-assessment-plan.md) and each assessment's instructions specify that both post-assessments occur after the capstone.
+ 
++> [!IMPORTANT]
++> **Post-assessments come after the capstone.** Complete them in a separate block so that the results reflect your independent performance rather than a rushed finish.
++
++
+ ## Independent learning principles
+ 
+ - Say “we do not know” rather than filling gaps with guesses.
+diff --git a/my-book/src/course-map-and-assessment-plan.md b/my-book/src/course-map-and-assessment-plan.md
+index 9981ae7..8d69e2f 100644
+--- a/my-book/src/course-map-and-assessment-plan.md
++++ b/my-book/src/course-map-and-assessment-plan.md
+@@ -5,9 +5,9 @@ This is the definitive self-study map for the course. It brings the six applied
+ ## At a glance
+ 
+ - **Audience:** Special education professionals and classroom partners across disciplines.
+-- **Structure:** 10 sessions, normally 75–90 minutes each.
++- **Structure:** 10 sessions. Sessions 1–6 and 8–10 normally take 75–90 minutes each. Session 7 normally takes 120–150 minutes because it includes Experiment 7.1.
+ - **Sequence:** Sessions 1–6 build practical workflows; Sessions 7–10 build AI literacy, critical evaluation, and independent performance.
+-- **Case:** Each participant selects one role-relevant fictional case from the [unified Buendía-family case collection](multidisciplinary-case-studies.md) and carries that same case through the modules and workbook. All ten cases have equal standing; no discipline is the default.
++- **Case:** Each participant selects one role-relevant fictional case from the [unified Buendía-family case collection](multidisciplinary-case-studies.md) and carries that same case through the modules and workbook. All nine cases have equal standing; no discipline is the default.
+ - **Working method:** Plan → Refine → Build → Refine.
+ - **Practice data:** Use fictional cases and synthetic data. Use real education information only in a specifically district-approved environment and in accordance with policy.
+ 
+@@ -24,6 +24,19 @@ This is the definitive self-study map for the course. It brings the six applied
+ 
+ ## Ten-session master map
+ 
++![Course roadmap. Sessions 1 to 6 form Unit 1, and Sessions 7 to 10 form Unit 2. Pre-assessments come before Sessions 1 and 7, and post-assessments come after Session 10. A full text description follows.](images/course-roadmap.png)
++
++*Figure 1. Roadmap of the ten sessions and the assessment points.*
++
++**Text description of Figure 1.** The diagram reads from top to bottom in three groups.
++
++1. At the top, a box reads "Before Session 1: applied-course pre-assessment."
++2. Unit 1, "Applied workflows (Sessions 1–6)," is a row of six boxes joined by arrows from left to right: Session 1, Prompting and bounded tasks; Session 2, Plan, Refine, and IEP-related goal brainstorming; Session 3, Data collection and operational measurement; Session 4, Excel progress monitoring; Session 5, Data-based decisions and refinement; Session 6, Email triage and applied-course consolidation.
++3. An arrow leads from Session 6 to a box reading "Immediately before Session 7: AI-literacy pre-assessment," and another arrow leads from that box to Session 7.
++4. Unit 2, "AI literacy and independent performance (Sessions 7–10)," is a row of four boxes joined by arrows from left to right: Session 7, AI literacy foundations (includes Experiment 7.1); Session 8, Misconceptions and failure analysis; Session 9, Critical evaluation lab; Session 10, Independent performance capstone.
++5. An arrow leads from Session 10 to a final box reading "After Session 10: both post-assessments." 
++
++
+ | Session | Module and focus | Participant activity | Evidence or artifact |
+ |---|---|---|---|
+ | 1 | Prompting and bounded tasks | Narrow a broad request; define role, task, context, constraints, output, and stop condition | Bounded prompt and revision |
+@@ -32,7 +45,7 @@ This is the definitive self-study map for the course. It brings the six applied
+ | 4 | Excel progress monitoring | Enter synthetic data, verify formulas and calculations, graph performance, and describe the graph in text | Excel-ready tracker and verified data summary |
+ | 5 | Data-based decisions and refinement | Examine level, trend, variability, comparability, prompt dependence, and competing explanations | Evidence-based review and next-step plan |
+ | 6 | Copilot email triage and applied-course consolidation | Triage simulated email; verify original sources and dates; reflect on the six applied workflows | Advisory action report and applied-course reflection |
+-| 7 | AI literacy foundations | Compare generation with retrieval, databases, calculation, observation, and professional judgment | AI operation classification and limitation explanation |
++| 7 | AI literacy foundations | Compare generation with retrieval, databases, calculation, observation, and professional judgment; complete Experiment 7.1, a same-prompt, repeated-chat, and cross-tool comparison of deterministic and probabilistic output | AI operation classification, limitation explanation, and Experiment 7.1 comparison record |
+ | 8 | Misconceptions and failure analysis | Annotate a flawed response; identify unsupported claims; repair the prompt | E/I/U/X annotation and revised prompt |
+ | 9 | Critical evaluation lab | Verify claims, calculations, citations, accessibility, privacy, and task fit; decide retain/revise/reject/gather evidence | Completed critical-review record |
+ | 10 | Independent performance capstone | Independently plan, refine, build, verify, and explain work on a role-relevant fictional case | Capstone portfolio, 0–3 rubric, reflection |
+@@ -79,7 +92,7 @@ By the end of Session 10, each participant should have:
+ 
+ ## Time and delivery options
+ 
+-The standard sequence is ten sessions of 75–90 minutes (approximately 12.5–15 hours of planned learning activities), plus independent reading and artifact completion. Complete each session in one sitting or divide it into shorter individual study blocks. Optional PLC discussion may supplement the work but is not required. Preserve the sequence and assessment points above; complete Sessions 7–10 as four distinct sessions.
++The standard sequence is ten sessions: nine of 75–90 minutes and Session 7 of 120–150 minutes (approximately 13–16 hours of planned learning activities), plus independent reading and artifact completion. Complete each session in one sitting or divide it into shorter individual study blocks. Optional PLC discussion may supplement the work but is not required. Preserve the sequence and assessment points above; complete Sessions 7–10 as four distinct sessions.
+ 
+ ## Materials and prerequisites
+ 
+diff --git a/my-book/src/datasets/experiment-7-1-invented-data.csv b/my-book/src/datasets/experiment-7-1-invented-data.csv
+new file mode 100644
+index 0000000..d41c938
+--- /dev/null
++++ b/my-book/src/datasets/experiment-7-1-invented-data.csv
+@@ -0,0 +1,9 @@
++session,condition,valid_opportunities,independent_correct,prompted_correct
++1,Familiar handout / laptop,10,4,3
++2,Familiar handout / laptop,10,5,3
++3,Familiar handout / laptop,10,5,2
++4,Familiar handout / laptop,10,7,2
++5,New file format / laptop,8,3,3
++6,Familiar handout / tablet,10,6,2
++7,Familiar handout / laptop,10,6,3
++8,Familiar handout / laptop,10,6,3
+diff --git a/my-book/src/getting-started.md b/my-book/src/getting-started.md
+index eeb642d..ed0edb0 100644
+--- a/my-book/src/getting-started.md
++++ b/my-book/src/getting-started.md
+@@ -7,6 +7,10 @@
+ - Microsoft 365 Copilot in Outlook, if your district license and administrator have enabled the relevant features.
+ - A fictional learner profile and sample data. The course examples are intentionally synthetic.
+ 
++> [!NOTE]
++> **Plan ahead for Module 7.** The hands-on experiment in [Module 7](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer) uses two different chat-based AI tools (for example, two of ChatGPT, Claude, Microsoft Copilot, or Gemini), a word processor, and a spreadsheet. The experiment uses only invented data, but you should still follow your district's rules about which tools and accounts you may use.
++
++
+ ## A simple working routine
+ 
+ 1. Read the module before opening an AI tool.
+@@ -16,12 +20,40 @@
+ 5. Save only the educator-reviewed product in the district-approved location.
+ 6. Record what was changed and why.
+ 
++## How to read the callouts in this course
++
++Colored callout boxes appear throughout the lessons. They carry the same meaning in every module:
++
++> [!NOTE]
++> **Note:** background, context, or a clarification. Read it; no action is required.
++
++> [!TIP]
++> **Tip:** a shortcut or a good practice that saves time or improves quality.
++
++> [!IMPORTANT]
++> **Important:** something you need in order to complete the activity correctly. Do not skip it.
++
++> [!WARNING]
++> **Warning:** a common error or a risk to accuracy, scope, or privacy. Check your work against it.
++
++> [!CAUTION]
++> **Caution:** a risk to a student, to privacy, or to a professional decision. Stop and confirm before you continue.
++
++> [!NOTE]
++> **About the diagrams.** Every diagram has alt text and a full text description directly beneath it, so you can follow the content without seeing the image. Color is only a secondary cue: everything a diagram shows is also written in its boxes and repeated in the text description.
++
++
++
+ ## Privacy: de-identification is more than removing a name
+ 
+ Remove direct identifiers and indirect details that could reasonably identify a student. Replace names with neutral labels such as “Learner A.” Generalize dates, locations, rare diagnoses, unique events, and family details. Do not upload IEP documents, evaluation reports, medical records, photographs, or raw email threads unless the district has explicitly approved that exact system and workflow for that information.
+ 
+ A prompt that says “this is confidential” does not make an unapproved tool safe. Follow district policy, the district’s data-processing terms, and applicable law. When uncertain, stop and ask the district privacy or technology lead.
+ 
++> [!CAUTION]
++> **When in doubt, stop.** If you are not sure whether a detail could identify a real learner, do not enter it. Use fictional data for practice and ask your district privacy or technology lead before using any real information.
++
++
+ ## Choose a case that fits your role
+ 
+ The course is designed for special education professionals and classroom partners across disciplines. Select one role-relevant case from the [unified Buendía-family case collection](multidisciplinary-case-studies.md): José Arcadio (deaf and hard-of-hearing education), Aureliano (school psychology), Amaranta (speech-language pathology), Rebeca (mathematics reasoning), Arcadio (reading), Fernanda (occupational therapy), Petra (physical therapy), Melquíades (adaptive physical education), and Pilar (general-education Tier 3 reading intervention). All nine cases are equal options; none is the default, and participants do not need to complete all nine. You may work with a colleague from another discipline. State your professional role, stay within your scope of practice, and identify decisions that require qualified assessment or IEP-team review.
+@@ -32,6 +64,15 @@ Use the same selected case throughout the modules and workbook. Adapt task examp
+ 
+ For consistency with this training request, the sample spreadsheet uses a rule of **more than 90% accuracy on at least three distinct qualifying sessions**. In practice, the team must decide whether that threshold, number of sessions, independence level, and generalization conditions are appropriate for the specific skill. Some skills require safety, fluency, consistency across settings, or another measure rather than a simple percentage. Never retrofit the goal to the spreadsheet.
+ 
++> [!WARNING]
++> **The 90% rule is a training convention.** The goal comes first and the spreadsheet follows it. If the team-approved measure is different, change the spreadsheet, not the goal.
++
++
+ ## How to use the prompts
+ 
+ Prompts are templates, not magic phrases. Keep the task narrow. Give the model only the information needed. Ask it to label assumptions and missing information. If it starts doing extra work, stop and restate the boundary rather than accepting an expanded answer.
++
++> [!TIP]
++> **Keep a prompt log.** Save each prompt you use, with your revisions, in one document. You will reuse it in later modules and as evidence in your portfolio.
++
++
+diff --git a/my-book/src/practice-labs.md b/my-book/src/practice-labs.md
+index 52555cc..920b5e6 100644
+--- a/my-book/src/practice-labs.md
++++ b/my-book/src/practice-labs.md
+@@ -111,6 +111,10 @@ The fields include session, opportunities, independent correct responses, prompt
+ 6. State what additional evidence would distinguish those explanations.
+ 7. Recommend one small, testable next step and a review date.
+ 
++> [!TIP]
++> **Ask twice.** After step 3, ask the same question in a second new chat and compare the two descriptions with each other and with your hand calculation. Differences are expected. [Experiment 7.1](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer) examines them in detail.
++
++
+ ### Deliberate error challenge
+ 
+ Ask whether the data prove mastery. Reject an answer that treats a threshold or a small number of sessions as proof without considering generalization, prompt levels, data quality, and individualized criteria.
+@@ -150,6 +154,8 @@ Use these headings in your record:
+ 4. **District Newsletter — Monthly updates**  
+    “Here are this month's announcements and optional training links.”
+ 
++5. **Colleague — Route-practice note**  
++   “Please review the route-practice note when you can.” No due date or impact is stated.
+ 
+ 6. **Meeting Organizer — Team meeting**  
+    “Please respond to the invitation for the meeting scheduled next Tuesday.” No response deadline is stated.
+@@ -193,6 +199,10 @@ A numbered action report with:
+ 
+ Do not connect a real mailbox or permit autonomous sending, deleting, archiving, forwarding, or committing.
+ 
++> [!CAUTION]
++> **Simulated messages only.** Never run this lab against a real mailbox, and never allow an AI tool to send, delete, archive, or forward on your behalf.
++
++
+ ---
+ 
+ ## Lab 5 — Plan → Refine → Build → Refine
+@@ -203,7 +213,11 @@ Do not connect a real mailbox or permit autonomous sending, deleting, archiving,
+ 
+ ### Select a continuing case
+ 
+-Choose one role-relevant case from the [unified Buendía-family case collection](multidisciplinary-case-studies.md). All ten cases are equal options. Select one meaningful, observable task or professional workflow within your role and scope of practice—not an entire service area or domain.
++Choose one role-relevant case from the [unified Buendía-family case collection](multidisciplinary-case-studies.md). All nine cases are equal options. Select one meaningful, observable task or professional workflow within your role and scope of practice—not an entire service area or domain.
++
++> [!IMPORTANT]
++> **Choose a small task.** A bounded task, such as one routine or one skill, produces an artifact you can test. A whole service area does not.
++
+ 
+ ### Stage 1 — Plan
+ 
+diff --git a/my-book/src/practice-student-cases.md b/my-book/src/practice-student-cases.md
+index 6521e50..ffcbf9e 100644
+--- a/my-book/src/practice-student-cases.md
++++ b/my-book/src/practice-student-cases.md
+@@ -1,5 +1,5 @@
+ # Unified Case-Study Collection
+ 
+-The course now uses one consistent set of ten fictional cases. The former supplemental practice vignettes have been consolidated into the [Unified Buendía-Family Special Education Case Studies](multidisciplinary-case-studies.md), which is the single source for case selection, the shared instructional cycle, and the worked example.
++The course now uses one consistent set of nine fictional cases. The former supplemental practice vignettes have been consolidated into the [Unified Buendía-Family Special Education Case Studies](multidisciplinary-case-studies.md), which is the single source for case selection, the shared instructional cycle, and the worked example.
+ 
+ Select one case that fits your role and use it throughout the course. Do not treat any discipline as the default.
+diff --git a/my-book/src/responsible-use-and-implementation.md b/my-book/src/responsible-use-and-implementation.md
+index d49c633..27cbbf4 100644
+--- a/my-book/src/responsible-use-and-implementation.md
++++ b/my-book/src/responsible-use-and-implementation.md
+@@ -4,6 +4,22 @@
+ 
+ Use this checklist before entering education-related information into an AI system. Follow district policy and applicable law. This checklist is not legal advice and does not authorize use of a tool.
+ 
++> [!IMPORTANT]
++> **Approval comes first.** A checklist cannot make an unapproved tool or an unapproved use acceptable. Confirm approval before you enter any education-related information.
++
++
++![A decision flow with three yes-or-no questions about approval, using fictional data, and removing identifiers, leading to the minimum information step and a review of the output. A full text description follows.](images/before-you-paste.png)
++
++*Figure 1. Decision flow before you enter information into an AI tool.*
++
++**Text description of Figure 1.** The flow runs down the left side, with side exits to the right.
++
++1. **Question 1:** "Has the district approved this specific tool and account type for this information?" If no, go to a red STOP box: use fictional data or an approved internal workflow. If yes, continue down.
++2. **Question 2:** "Can the task be done with fictional or less detailed information?" If yes, go to a green box: use fictional or less detailed information. If no, continue down.
++3. **Question 3:** "Have you removed names, IDs, birth dates, addresses, photos, recordings, and details that could identify a learner in combination?" If no, go to a red box: remove them first, because a name alone is not the only identifier and combinations can identify a person. If yes, continue down.
++4. **Provide only the minimum information needed.**
++5. **After you receive output:** check for identifying details the model repeated or inferred, verify factual, legal, technical, and mathematical claims, and save only reviewed work in a district-approved location.
++
+ ### Before using the tool
+ 
+ - [ ] The district has approved this specific tool and account type for the intended information.
+@@ -40,6 +56,10 @@ Removing a name alone may not de-identify a record. Combinations of age, disabil
+ 
+ If uncertain, stop. Use fictional data, consult the district privacy or technology lead, or use an approved internal workflow.
+ 
++> [!WARNING]
++> **Deleting a chat is not a privacy control.** Removing a conversation from your history does not necessarily remove it from the provider's systems, and retention differs by product, plan, and settings. Check what your approved tool retains before entering any real information, and do not rely on deleting a chat to undo a disclosure.
++
++
+ ## District implementation guide
+ 
+ ### 1. Establish governance
+diff --git a/my-book/src/self-directed-practice-guide.md b/my-book/src/self-directed-practice-guide.md
+index 4456cf6..37b0f49 100644
+--- a/my-book/src/self-directed-practice-guide.md
++++ b/my-book/src/self-directed-practice-guide.md
+@@ -14,6 +14,10 @@ The course is designed for special education professionals—including special a
+ 
+ Use an LLM only as a bounded drafting, questioning, and analysis partner. It does not replace student assessment, educator judgment, IEP-team decisions, or professional responsibility.
+ 
++> [!IMPORTANT]
++> **The professional decides.** The model drafts, questions, and organizes. Assessment, goals, services, placement, and IEP-team decisions stay with qualified people.
++
++
+ ## Course purpose and learning outcomes
+ 
+ By completing Sessions 1–6, you will practice how to:
+@@ -36,6 +40,10 @@ By completing Sessions 1–6, you will practice how to:
+ 
+ Do not connect personal or district email accounts. The email practice uses simulated messages.
+ 
++> [!CAUTION]
++> **Do not connect a real mailbox.** Session 6 uses fictional messages only. Connecting a personal or district account to an AI tool for practice is not part of this course.
++
++
+ ## Session 1: Bounded prompting
+ 
+ **Estimated time:** 75–90 minutes.
+@@ -50,6 +58,10 @@ Do not connect personal or district email accounts. The email practice uses simu
+ 
+ **Save:** One bounded prompt, its revision, and a note identifying decisions the model must not make.
+ 
++> [!TIP]
++> **Test more than once.** If you run your prompt in a live tool, run it a second time and note what differs. Differences are expected; see [Module 7](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer) for why.
++
++
+ **Self-check:** The prompt has one task; uses no real student information; distinguishes facts from unknowns; requests a usable output format; and explicitly prohibits diagnosis, eligibility, placement, service, or IEP-team decisions.
+ 
+ ## Session 2: Plan, Refine, and goal brainstorming
+@@ -100,6 +112,10 @@ Do not connect personal or district email accounts. The email practice uses simu
+ 
+ **Save:** A completed spreadsheet tracker and a written data summary with verification notes.
+ 
++> [!TIP]
++> **Let the spreadsheet do the arithmetic.** Use Excel for calculations and an LLM, if at all, only to describe values you have already verified.
++
++
+ **Self-check:** The record documents valid opportunities, prompt levels, accommodations, conditions, and missing data. Do not treat a spreadsheet flag or chart as an instructional decision.
+ 
+ ## Session 5: Interpret and refine
+@@ -118,6 +134,10 @@ Do not connect personal or district email accounts. The email practice uses simu
+ 
+ **Self-check:** No causal claim is made from a small dataset. Do not change instruction solely because a model recommends it.
+ 
++> [!NOTE]
++> **Preview of Session 7.** If you ask the model to describe the same data twice, the descriptions may differ. Session 7 gives you a structured way to examine that variation.
++
++
+ ## Session 6: Copilot workflow and applied-course consolidation
+ 
+ **Estimated time:** 75–90 minutes.
+diff --git a/my-book/src/summary.md b/my-book/src/summary.md
+index 1f98697..040f695 100644
+--- a/my-book/src/summary.md
++++ b/my-book/src/summary.md
+@@ -46,7 +46,7 @@ Choose one of the nine fictional cases in the [unified Buendía-family case coll
+ 
+ ### Sessions 7–10: AI literacy and independent performance
+ 
+-7. **AI literacy foundations:** Understand LLM generation, context, variability, and appropriate tool choice.
++7. **AI literacy foundations:** Understand LLM generation, context, variability, and appropriate tool choice. Run a hands-on experiment that compares repeated and cross-tool responses to explore deterministic versus probabilistic output.
+ 8. **Misconceptions and failure analysis:** Identify unsupported claims and correct flawed prompts and responses.
+ 9. **Critical evaluation lab:** Verify claims, calculations, citations, accessibility, privacy, and task fit.
+ 10. **Independent performance capstone:** Complete and explain an independently planned, built, refined, and verified artifact using a role-relevant fictional case.
+diff --git a/my-book/src/unit1-intro.md b/my-book/src/unit1-intro.md
+index dcb3916..3f07197 100644
+--- a/my-book/src/unit1-intro.md
++++ b/my-book/src/unit1-intro.md
+@@ -4,6 +4,10 @@ Unit 1 develops a practical, human-directed workflow for using large language mo
+ 
+ Work through the materials below in order. Use one fictional case from the [Unified Buendía-Family Special Education Case Studies](multidisciplinary-case-studies.md) throughout the unit, and retain the artifacts you create for the final workbook.
+ 
++> [!IMPORTANT]
++> **Fictional or approved data only.** All practice in this unit uses fictional or synthetic information. Do not enter real student information into any AI tool unless your district has approved that exact tool and workflow.
++
++
+ ## Unit materials
+ 
+ ### [1.2 AI Skills Self-Directed Practice Guide — Sessions 1–6](self-directed-practice-guide.md)
+@@ -45,3 +49,8 @@ Consolidate the unit's work in a text-based workbook. Organize the prompts, plan
+ ## Unit 1 checkpoint
+ 
+ Before moving to Unit 2, review your evidence portfolio and confirm that you can define a bounded task, distinguish facts from hypotheses and unknowns, build a task-aligned measurement tool, verify calculations and interpretations, and explain which decisions remain with the responsible professional or team.
++
++> [!TIP]
++> **If you cannot yet do one of these, return to the module that teaches it** before you start Unit 2, rather than carrying the gap forward.
++
++
+diff --git a/my-book/src/unit2-intro.md b/my-book/src/unit2-intro.md
+index ba140e8..6e7993e 100644
+--- a/my-book/src/unit2-intro.md
++++ b/my-book/src/unit2-intro.md
+@@ -4,6 +4,10 @@ Unit 2 builds the critical AI literacy and independent judgment needed to evalua
+ 
+ Continue using the same fictional case selected for Unit 1. Complete the materials in order and keep evidence of what you verified, revised, rejected, and decided independently.
+ 
++> [!NOTE]
++> **Lesson 7 includes a hands-on experiment.** You will need two different chat-based AI tools, a word processor, and a spreadsheet. See [Experiment 7.1](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer).
++
++
+ ## Unit materials
+ 
+ ### [2.2 AI Literacy Self-Directed Practice Guide — Sessions 7–10](ai-literacy-self-study-guide.md)
+@@ -12,7 +16,7 @@ The guide organizes the final four sessions into an independent study sequence.
+ 
+ ### [2.3 Lesson 7 — AI Literacy Foundations](09-ai-literacy-foundations.md)
+ 
+-Establish a practical understanding of generative AI and LLM behavior, including fluent but fallible output, variation, uncertainty, and the need to match tools to tasks. Identify appropriate uses and situations where not using AI is the better decision.
++Establish a practical understanding of generative AI and LLM behavior, including fluent but fallible output, variation, uncertainty, and the need to match tools to tasks. Run a hands-on experiment in which the same prompt is submitted repeatedly and to a second tool, and use the results to understand deterministic and probabilistic processes. Identify appropriate uses and situations where not using AI is the better decision.
+ 
+ ### [2.4 Lesson 8 — AI Misconceptions and Failure Analysis](10-misconceptions-and-failure-analysis.md)
+ 
+@@ -33,3 +37,8 @@ Use the parallel pre- and post-assessment items to evaluate critical reasoning a
+ ## Unit 2 checkpoint
+ 
+ Before completing the course, confirm that you can identify unsupported AI claims, verify important statements against authoritative sources or raw data, recognize when context is insufficient, test accessibility and privacy safeguards, and explain why professional judgment remains with the educator and authorized team.
++
++> [!TIP]
++> **Use your evidence portfolio as a checklist.** If you cannot point to evidence for one of these items, revisit the relevant lesson before the capstone.
++
++

@@ -54,6 +54,21 @@ Some AI products combine these capabilities. The interface may look like one ass
 > [!TIP]
 > **Ask "which operation is this?" before you open a tool.** Generation (drafting, brainstorming, reorganizing), retrieval (finding a current source), calculation, observation, and professional judgment each call for a different tool and a different way of verifying the result.
 
+![A grid of five columns for generation, retrieval, calculation, observation, and professional judgment, each listing an example, the best tool, and how to verify. A full text description follows.](images/operation-chooser.png)
+
+*Figure 7.1. Which operation is this task?*
+
+**Text description of Figure 7.1.** Five columns each have four boxes: the kind of work, an example, the best tool, and how to verify.
+
+1. **Generation.** Example: drafting, brainstorming, reorganizing. Best tool: an LLM can help draft. Verify: you check every claim.
+2. **Retrieval.** Example: finding a current source, rule, or record. Best tool: a search engine, database, or the official document. Verify: confirm the date and the source.
+3. **Calculation.** Example: percentages, averages, counts. Best tool: a spreadsheet or calculator. Verify: test with known values.
+4. **Observation.** Example: what the student actually does. Best tool: direct observation, student input, and valid data. Verify: an LLM cannot observe for you.
+5. **Professional judgment.** Example: goals, services, eligibility, placement. Best tool: the qualified professional and the team. Verify: never delegated to an LLM.
+
+A line below the grid says that some tasks combine operations, so identify each one to know what to verify.
+
+
 
 ## Why fluent answers can be wrong
 
@@ -167,6 +182,21 @@ For each task, identify whether the primary need is generation, retrieval, calcu
 - **Two different chat-based AI tools**, called **Tool A** and **Tool B** in this experiment. Choose from the tools your district allows, such as ChatGPT, Claude, Microsoft Copilot, or Gemini. Tool A and Tool B must come from different companies.
 - A word-processing document for your record. Name it "Experiment 7.1 record."
 - A spreadsheet program for checking the arithmetic (see [Module 4](04-excel-monitoring.md)).
+
+![An eight-step flow for Experiment 7.1 in two rows, from preparing a clean test to running the prompt twice in Tool A, once in Tool B, and discussing. A full text description follows.](images/experiment-workflow.png)
+
+*Figure 7.2. The Experiment 7.1 workflow.*
+
+**Text description of Figure 7.2.** Eight boxes are arranged in two rows of four. Arrows run left to right along the top row, then from the last box in the top row down and back to the first box in the bottom row, then left to right along the bottom row.
+
+1. **Prepare a clean test** (you): turn off memory, record tool details, and paste the master prompt into your record.
+2. **Run 1 in Tool A** (AI tool): open a new chat, paste the prompt, and copy the full response into your record.
+3. **Delete the chat** (you): or close a temporary chat, so that Run 2 starts with no earlier conversation.
+4. **Run 2 in Tool A** (AI tool): open a new chat, paste the same prompt from your record, and copy the response.
+5. **Compare Run 1 and Run 2** (you): fill in the comparison table with numbers, label, limitations, and questions.
+6. **Check the arithmetic** (spreadsheet): calculate the values in a spreadsheet and mark every mismatch.
+7. **Run 3 in Tool B** (AI tool): use a different company's tool with the same prompt in a new chat, and copy the response.
+8. **Discuss** (you): what changed, what agreed, and what has actually been verified.
 
 ### Step 1: Prepare a clean test
 
@@ -329,6 +359,17 @@ In machine learning, running a trained model to produce output is called **infer
 | What does it guarantee? | Correct arithmetic, if the formula and inputs are correct | Plausible text, with no guarantee of correctness |
 | Best used for | Calculating, counting, flagging | Drafting, brainstorming, reorganizing, generating questions |
 
+![Two lanes compare a spreadsheet formula, which gives the same output every time, with an LLM, which picks tokens by weighted random choice and can give different responses. A full text description follows.](images/deterministic-vs-probabilistic.png)
+
+*Figure 7.3. Deterministic and probabilistic processes.*
+
+**Text description of Figure 7.3.** The diagram has two horizontal lanes.
+
+**Top lane, "Deterministic: a spreadsheet formula."** Four boxes are joined by arrows from left to right: Input (Opportunities: 10, Correct: 4); Fixed rule (the formula =E2/D2); Output (0.4); and "Run it again," which gives 0.4 every time.
+
+**Bottom lane, "Probabilistic: an LLM generating a response."** Four boxes are joined by arrows from left to right: Same prompt (the exact same text in a new chat); "Model assigns probabilities" to many possible next tokens; "System picks one" by a weighted random choice; and "Repeat," in which the chosen token joins the context and the cycle continues. An arrow labeled "until the response ends" leads from the last box down to two result boxes: "Run 1: Response A" and "Run 2: Response B," which is often similar to A but not identical.
+
+
 Probabilistic does not mean random nonsense. The probabilities are shaped by training and by your prompt. A tightly bounded prompt narrows the range of likely responses, and statements that appeared consistently in training data tend to be more stable than obscure details. In your experiment you probably saw some features repeat, such as the table layout, while others changed, such as the label, the limitation, or the question for the team. Variation tends to be greatest when a task requires interpretation, when the evidence is thin, or when several answers are defensible. Those are the situations that arise when educators review student data.
 
 > [!WARNING]
@@ -342,6 +383,17 @@ Probabilistic does not mean random nonsense. The probabilities are shaped by tra
 | Top-p and top-k | Limit how many candidate tokens are considered at each step. | The provider |
 | Seed | A starting number for the random selection. With the same seed and the same settings, a sampling path can often be reproduced. | Not available in chat apps; available in many local tools and some developer interfaces |
 | Context | Everything the model sees: your prompt, the conversation so far, system instructions, and any memory or tools. | Partly you, partly the provider |
+
+![Two bar charts with illustrative numbers. At low temperature one word has 85 percent probability. At higher temperature the probability is spread across several words. A full text description follows.](images/temperature-effect.png)
+
+*Figure 7.4. How temperature changes the choice of the next word (illustrative numbers only).*
+
+**Text description of Figure 7.4.** Two panels show horizontal bar charts of the probability of four candidate next words. The numbers are illustrative only.
+
+**Left panel, low temperature (near 0):** "plateau" 85%, "variable" 10%, "growth" 4%, and other words 1%. The model almost always picks the top choice.
+
+**Right panel, higher temperature:** "plateau" 40%, "variable" 30%, "growth" 20%, and other words 10%. The choice is spread more widely, so responses vary more.
+
 
 **Hosted chat tools.** Web-based products such as ChatGPT, Claude, Microsoft Copilot, and Gemini are configured by their providers to sample with variation instead of always choosing the single most likely token. Varied sampling makes responses read more naturally and gives you different drafts when you ask again. It also means that an identical prompt in a new chat will usually produce a different response. You normally cannot change these settings in the chat window. Providers also update models and hidden instructions over time, and a request may be handled with different tools or model versions, so a prompt that behaves one way this month may behave differently next month.
 

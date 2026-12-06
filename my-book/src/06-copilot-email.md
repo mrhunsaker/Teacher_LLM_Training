@@ -79,6 +79,20 @@ Running capable local models can consume substantial RAM, GPU memory/VRAM, CPU c
 > **Local models are optional and advanced.** They are outside the main workflow of this course. [Module 7](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer) includes a short, optional comparison of how locally run models and hosted chat tools differ in how repeatable their answers are.
 
 
+![A five-step flow for email triage in which the assistant only reads and reports, and you verify and act. Two boxes below show a boundary and a rule about unclear dates. A full text description follows.](images/email-triage-flow.png)
+
+*Figure 6.1. Human-in-the-loop email triage.*
+
+**Text description of Figure 6.1.** Five boxes are arranged in a row, joined by arrows from left to right.
+
+1. **District inbox:** real email stays inside the district-approved Microsoft 365 environment.
+2. **You run the prompt:** use the read-only morning prompt in the approved assistant.
+3. **Assistant reports:** it returns urgent today, upcoming by date, waiting on others, reply needed, and FYI.
+4. **You verify:** open the original messages and check senders, dates, and urgency scores.
+5. **You act:** complete each action yourself and record what is handled.
+
+Two boxes sit below the row. A dashed arrow leads from step 2 to a red boundary box: the assistant never sends, replies, forwards, deletes, archives, flags, or moves messages, and you decline if it offers to. A dashed arrow leads from step 4 to a box titled "Unclear date?": if the report says "No date stated," keep it that way and do not invent a date.
+
 ## Copy-ready morning prompt
 
 > Review the email messages available to you in my Outlook inbox received since my last workday review. Do not send, reply, forward, delete, archive, flag, or move any messages. Do not create calendar events or tasks. This is a read-and-report-only request.

@@ -39,6 +39,10 @@ Colored callout boxes appear throughout the lessons. They carry the same meaning
 > [!CAUTION]
 > **Caution:** a risk to a student, to privacy, or to a professional decision. Stop and confirm before you continue.
 
+> [!NOTE]
+> **About the diagrams.** Every diagram has alt text and a full text description directly beneath it, so you can follow the content without seeing the image. Color is only a secondary cue: everything a diagram shows is also written in its boxes and repeated in the text description.
+
+
 
 ## Privacy: de-identification is more than removing a name
 

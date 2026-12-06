@@ -23,6 +23,22 @@ Participants will:
 5. **Accessibility and privacy:** Is the output usable with relevant access technologies, and was the information handled in an approved way?
 6. **Decision:** Retain, revise, reject, or gather more evidence. Record why.
 
+![Six review steps from scope to decision, with arrows from the decision step to four outcomes: retain, revise, reject, or gather more evidence. A full text description follows.](images/six-step-review.png)
+
+*Figure 9.1. The six-step review sequence.*
+
+**Text description of Figure 9.1.** Six boxes are arranged in two rows of three. Arrows run left to right along the top row, then from the last box in the top row down and back to the first box in the bottom row, then left to right along the bottom row.
+
+1. **Scope:** does the response answer only the task requested, and did it cross a stop condition?
+2. **Evidence:** which statements are supported by the prompt, observations, raw data, or verified sources?
+3. **Accuracy:** are calculations, citations, dates, product details, and policy claims correct?
+4. **Fit:** does it fit this learner, task, setting, access needs, and instructional purpose?
+5. **Accessibility and privacy:** is it usable with access technologies, and was the information handled in an approved way?
+6. **Decision:** choose one outcome and record why.
+
+Four arrows lead from the Decision box to four outcome boxes: **Retain** (use as is), **Revise** (fix specific problems), **Reject** (do not use it), and **Gather more evidence** (not enough to decide). A line below reads "Record the reason for the decision." 
+
+
 > [!TIP]
 > **Keep the six steps in front of you while you work.** Copy them into your record and write one sentence for each. A flawed output slips through when a step is skipped.
 

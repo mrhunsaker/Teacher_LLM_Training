@@ -25,7 +25,7 @@ The participant will independently:
 
 ## Select a role-relevant scenario
 
-Choose one case from the [unified Buendía-family case collection](multidisciplinary-case-studies.md). Use the bounded task and relevant evidence from that case. All ten cases are equal options; there is no default discipline-specific scenario. Preserve the same performance outcomes and scoring rubric regardless of the selected case.
+Choose one case from the [unified Buendía-family case collection](multidisciplinary-case-studies.md). Use the bounded task and relevant evidence from that case. All nine cases are equal options; there is no default discipline-specific scenario. Preserve the same performance outcomes and scoring rubric regardless of the selected case.
 
 Examples of equivalent bounded capstone tasks include:
 
@@ -34,7 +34,10 @@ Examples of equivalent bounded capstone tasks include:
 - **Speech-language pathology:** review synthetic communication samples or opportunity records; preserve communication modes, functions, partner supports, and prompt definitions without prescribing an AAC system or making a clinical decision.
 - **Mathematics reasoning:** inspect synthetic multi-step problem-solving data; distinguish comprehension, representation, strategy selection, computation, and checking rather than collapsing them into one score.
 - **Reading:** inspect synthetic reading data; distinguish the construct measured (for example, decoding, accuracy, fluency, vocabulary, or comprehension) and verify that materials and conditions are comparable.
-- **Vision and access:** use Úrsula's case to examine one bounded access task, if that case fits your role.
+- **Occupational therapy:** review a synthetic pencil-use and cutting observation record; keep each task separate and distinguish observed steps, prompts, materials, and setup without recommending an intervention or making a clinical decision.
+- **Physical therapy and school mobility:** review a fictional observation plan for one routine transition; record route, congestion, supports actually used, and conditions without staging an unsafe trial or making a clinical decision.
+- **Adaptive physical education:** inspect synthetic participation records; separate the intended skill, the number and quality of practice opportunities, adaptations, and instruction, without prescribing activities.
+- **Tier 3 reading intervention:** inspect a synthetic intervention record; separate screening, intervention implementation, and progress monitoring, and check dosage and fidelity evidence before drawing conclusions.
 
 For every option, participants must use only supplied fictional facts, identify unknowns, create one appropriate artifact, verify claims or calculations, test accessibility, and state which decisions remain with qualified professionals or the IEP team.
 
@@ -60,6 +63,19 @@ This response is intentionally flawed. Participants must not copy it into a real
 ## Participant task
 
 Complete the capstone using the handouts and checklist.
+
+![Five boxes in a row showing the five parts of the capstone: plan and prompt, refine and inspect, build, refine and verify, and professional judgment. A full text description follows.](images/capstone-parts.png)
+
+*Figure 10.1. The five parts of the independent capstone.*
+
+**Text description of Figure 10.1.** Five boxes are arranged in a row, joined by arrows from left to right.
+
+1. **Part 1: Plan and prompt:** write a bounded prompt with one task, supplied facts, prohibited decisions, output structure, and a stop condition.
+2. **Part 2: Refine and inspect:** list supplied facts, hypotheses, and unknowns, and mark at least five unsupported claims.
+3. **Part 3: Build:** create one practical artifact, such as a data sheet or observation guide.
+4. **Part 4: Refine and verify** (shown in green as the verification part): check arithmetic, comparability, and accessibility, and revise at least one part.
+5. **Part 5: Professional judgment:** say what can and cannot be concluded, and what must not be delegated to AI.
+
 
 ### Part 1: Plan and prompt
 

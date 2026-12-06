@@ -2,7 +2,7 @@
 
 This guide supports independent completion of the final four sessions in the ten-session course. It assumes you have completed Sessions 1–6 and continue using the same fictional case. Work through the sequence on your own; discussion with colleagues is optional, not required. The [Self-Directed Practice Guide](self-directed-practice-guide.md) covers Sessions 1–6. The [Course Map and Assessment Plan](course-map-and-assessment-plan.md) is the definitive source for sequence and assessment timing.
 
-All ten fictional cases have equal standing; no discipline is the default. Use the case selected at the start of the course. Do not introduce real student records into an unapproved tool.
+All nine fictional cases have equal standing; no discipline is the default. Use the case selected at the start of the course. Do not introduce real student records into an unapproved tool.
 
 ## How to complete this phase
 
@@ -14,12 +14,12 @@ For each session, read the linked module, complete the practice steps, save the 
 
 ## Session 7 — AI literacy foundations
 
-**Estimated time:** 75–90 minutes.
+**Estimated time:** 120–150 minutes (about 75–90 minutes for the module plus 45–60 minutes for Experiment 7.1).
 
 **Before you begin:** Complete the AI-literacy pre-assessment in [AI Literacy Assessment](ai-literacy-assessment.md), then read [Module 7](09-ai-literacy-foundations.md).
 
 > [!NOTE]
-> **Plan extra time for Experiment 7.1.** Session 7 now includes a hands-on comparison that takes about 45–60 minutes and needs two different chat-based AI tools. You may complete it in a separate sitting from the reading, but finish it in one block.
+> **Session 7 is longer than the other sessions.** Experiment 7.1 is a hands-on comparison that needs two different chat-based AI tools. You may study the module and complete the experiment in separate blocks, but finish the experiment itself in one block so the tools and settings stay consistent.
 
 
 **Work through:**

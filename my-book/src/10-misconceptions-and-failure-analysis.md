@@ -76,6 +76,18 @@ When reviewing any AI response, mark each important statement as one of the foll
 
 A participant should be able to explain the evidence for each E, the uncertainty around each I, and why each U must remain open. X statements must be removed or corrected before use.
 
+![A top box labeled each important statement branches into four categories: Evidence, Inference, Unknown, and Unsupported or error, each with a required action. A full text description follows.](images/eiux-method.png)
+
+*Figure 8.1. The evidence, inference, unknown, and unsupported method.*
+
+**Text description of Figure 8.1.** A box at the top reads "Each important statement in an AI response." Arrows lead from it to four category boxes in a row. Under each category box is an action box.
+
+1. **E: Evidence** (green): explicitly present in the supplied information or a verified source. Action: keep it, and be able to point to the source.
+2. **I: Inference** (blue): an interpretation or hypothesis that may be useful but needs review. Action: label it as a hypothesis, and review it before relying on it.
+3. **U: Unknown** (amber): not established by the available information. Action: leave it open, and ask, observe, or assess.
+4. **X: Unsupported or error** (red): invented, contradicted, or stated with unjustified certainty. Action: remove or correct it before any use.
+
+
 > [!NOTE]
 > **"Inference" has two meanings in this course.** In the E/I/U/X method, *I — Inference* means an interpretation that goes beyond the evidence and needs review. In [Module 7](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer), *probabilistic inference* describes how an LLM produces output. Keep the two ideas separate.
 
@@ -130,7 +142,9 @@ Accept participant answers that distinguish what is known from what needs invest
 
 A second intentionally flawed response says:
 
-> "[An invented authority or unsupported rule is presented as fact.]"
+> "According to the National Standard for Digital Access Fluency (NSDAF-2021), any student who scores below 80 on a digital-access screening has a documented skill deficit and must be placed in a specialized program. Learner A scored 72, so the team should proceed with placement."
+
+(The named standard is invented for this exercise and does not exist.)
 
 Participants should flag the named standard as unverified, the universal rule as unsupported, and the conclusion as invalid without knowing what the score measures, how it was collected, and under what conditions. Use this example to practice checking authoritative sources rather than asking another model to confirm the claim.
 

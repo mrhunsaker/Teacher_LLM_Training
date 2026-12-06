@@ -5,9 +5,9 @@ This is the definitive self-study map for the course. It brings the six applied 
 ## At a glance
 
 - **Audience:** Special education professionals and classroom partners across disciplines.
-- **Structure:** 10 sessions, normally 75–90 minutes each.
+- **Structure:** 10 sessions. Sessions 1–6 and 8–10 normally take 75–90 minutes each. Session 7 normally takes 120–150 minutes because it includes Experiment 7.1.
 - **Sequence:** Sessions 1–6 build practical workflows; Sessions 7–10 build AI literacy, critical evaluation, and independent performance.
-- **Case:** Each participant selects one role-relevant fictional case from the [unified Buendía-family case collection](multidisciplinary-case-studies.md) and carries that same case through the modules and workbook. All ten cases have equal standing; no discipline is the default.
+- **Case:** Each participant selects one role-relevant fictional case from the [unified Buendía-family case collection](multidisciplinary-case-studies.md) and carries that same case through the modules and workbook. All nine cases have equal standing; no discipline is the default.
 - **Working method:** Plan → Refine → Build → Refine.
 - **Practice data:** Use fictional cases and synthetic data. Use real education information only in a specifically district-approved environment and in accordance with policy.
 
@@ -23,6 +23,19 @@ This is the definitive self-study map for the course. It brings the six applied 
 8. Review the evidence portfolio and competency checklist; identify one next step for independent practice or optional consultation.
 
 ## Ten-session master map
+
+![Course roadmap. Sessions 1 to 6 form Unit 1, and Sessions 7 to 10 form Unit 2. Pre-assessments come before Sessions 1 and 7, and post-assessments come after Session 10. A full text description follows.](images/course-roadmap.png)
+
+*Figure 1. Roadmap of the ten sessions and the assessment points.*
+
+**Text description of Figure 1.** The diagram reads from top to bottom in three groups.
+
+1. At the top, a box reads "Before Session 1: applied-course pre-assessment."
+2. Unit 1, "Applied workflows (Sessions 1–6)," is a row of six boxes joined by arrows from left to right: Session 1, Prompting and bounded tasks; Session 2, Plan, Refine, and IEP-related goal brainstorming; Session 3, Data collection and operational measurement; Session 4, Excel progress monitoring; Session 5, Data-based decisions and refinement; Session 6, Email triage and applied-course consolidation.
+3. An arrow leads from Session 6 to a box reading "Immediately before Session 7: AI-literacy pre-assessment," and another arrow leads from that box to Session 7.
+4. Unit 2, "AI literacy and independent performance (Sessions 7–10)," is a row of four boxes joined by arrows from left to right: Session 7, AI literacy foundations (includes Experiment 7.1); Session 8, Misconceptions and failure analysis; Session 9, Critical evaluation lab; Session 10, Independent performance capstone.
+5. An arrow leads from Session 10 to a final box reading "After Session 10: both post-assessments." 
+
 
 | Session | Module and focus | Participant activity | Evidence or artifact |
 |---|---|---|---|
@@ -79,7 +92,7 @@ By the end of Session 10, each participant should have:
 
 ## Time and delivery options
 
-The standard sequence is ten sessions of 75–90 minutes (approximately 12.5–15 hours of planned learning activities), plus independent reading and artifact completion. Complete each session in one sitting or divide it into shorter individual study blocks. Optional PLC discussion may supplement the work but is not required. Preserve the sequence and assessment points above; complete Sessions 7–10 as four distinct sessions.
+The standard sequence is ten sessions: nine of 75–90 minutes and Session 7 of 120–150 minutes (approximately 13–16 hours of planned learning activities), plus independent reading and artifact completion. Complete each session in one sitting or divide it into shorter individual study blocks. Optional PLC discussion may supplement the work but is not required. Preserve the sequence and assessment points above; complete Sessions 7–10 as four distinct sessions.
 
 ## Materials and prerequisites
 

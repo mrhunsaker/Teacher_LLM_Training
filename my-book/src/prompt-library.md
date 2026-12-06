@@ -74,7 +74,7 @@ Task and setting: [relevant conditions].
 
 BOUNDARIES
 - Do not invent facts or infer skills from diagnosis, eligibility, test score,
-  grades, or device ownership.
+  acuity, grades, or device ownership.
 - Separate provided facts, hypotheses, and unknowns.
 - Identify information needed before recommending an approach.
 - Offer options and trade-offs rather than a single prescribed answer.
@@ -120,8 +120,8 @@ Return:
 6. Possible educational or related-service connections and a reason for each.
 7. Evidence needed before selecting an instructional target.
 
-Do not infer communication, behavior, cognition, motivation, independence,
-or academic skill from diagnosis, eligibility label, test score, grades, or
+Do not infer functional vision, communication, behavior, cognition, motivation, independence,
+or academic skill from diagnosis, eligibility label, test score, acuity, grades, or
 device ownership. Do not recommend reducing or replacing services.
 Do not write a goal yet. Stop after the analysis.
 ```
@@ -172,7 +172,7 @@ Conduct a Q&A intake, one question at a time:
 Show a Q&A confirmation and wait for approval.
 
 Activity and purpose: [describe]
-Verified task conditions and tools: [describe]
+Verified access conditions and tools: [describe]
 Known successful steps: [list]
 Unknowns to observe: [list]
 Audience: [intended audience]

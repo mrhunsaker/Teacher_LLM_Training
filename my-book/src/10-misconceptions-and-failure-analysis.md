@@ -52,15 +52,19 @@ Correction: Combinations of school, grade, disability, schedule, location, famil
 
 Correction: Relevant context helps; unnecessary detail can add privacy risk and distract from the task. A bounded prompt with a clear output and stop condition is preferable to a long unstructured profile.
 
-### Misconception 9: "A spreadsheet flag or model summary proves mastery or plateau."
+### Misconception 9: "AI can replace specialized TVI knowledge."
+
+Correction: AI does not replace learning media assessment, functional vision assessment, O&M expertise, assistive technology evaluation, student/family input, or professional collaboration.
+
+### Misconception 10: "A spreadsheet flag or model summary proves mastery or plateau."
 
 Correction: A flag applies a rule to entered data. A summary describes patterns in available information. Neither independently establishes mastery, causation, plateau, or the correct instructional response.
 
-### Misconception 10: "If I ask the same question again, I will get the same answer."
+### Misconception 11: "If I ask the same question again, I will get the same answer."
 
 Correction: Most chat-based tools generate responses probabilistically, so the same prompt can produce different wording, different details, and sometimes a different conclusion. Variation is expected, not a malfunction. Some locally run models can be set to repeat their output much more closely, but repeatable output is not necessarily correct output. See [Experiment 7.1](09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer).
 
-### Misconception 11: "If two responses agree, the answer has been verified."
+### Misconception 12: "If two responses agree, the answer has been verified."
 
 Correction: Agreement between two runs, or between two different AI tools, shows only that they generated similar text. It does not show that either one checked the data, the source, or the law. Verify against raw data and authoritative sources. Disagreement is also informative: it may mean that the data do not support a firm conclusion or that the prompt left too much open.
 
@@ -97,6 +101,7 @@ A participant should be able to explain the evidence for each E, the uncertainty
 Use only the fictional information below.
 
 - A learner uses a tablet for some classroom activities.
+- The learner has a visual impairment.
 - The learner earns mostly Bs.
 - The learner completes familiar routines in one classroom.
 - No information is supplied about the student's preferred access methods, efficiency, fatigue, performance in unfamiliar settings, or level of prompting.
@@ -105,7 +110,7 @@ Use only the fictional information below.
 
 The following response is intentionally incorrect and must not be used as educational advice.
 
-> "The student is clearly independent with technology because they own and use a tablet and earn good grades. The IEP should include a goal to complete every digital assignment with 95% accuracy independently within one month. The student does not need additional assessment because classroom grades are strong."
+> "The student is clearly independent with technology because they own and use a tablet and earn good grades. Since the student has a visual impairment, they should use magnification for all digital tasks. The IEP should include a goal to complete every digital assignment with 95% accuracy independently within one month. The student does not need additional assessment because classroom grades are strong."
 
 > [!WARNING]
 > **Do not reuse this text.** The response above is deliberately wrong. Do not copy any part of it into a real plan, note, or IEP document.
@@ -142,9 +147,7 @@ Accept participant answers that distinguish what is known from what needs invest
 
 A second intentionally flawed response says:
 
-> "According to the National Standard for Digital Access Fluency (NSDAF-2021), any student who scores below 80 on a digital-access screening has a documented skill deficit and must be placed in a specialized program. Learner A scored 72, so the team should proceed with placement."
-
-(The named standard is invented for this exercise and does not exist.)
+> "According to the 2025 National TVI AI Standard, all students with corrected acuity below 20/200 must use braille for at least 60% of assignments. The learner's 92% score proves mastery."
 
 Participants should flag the named standard as unverified, the universal rule as unsupported, and the conclusion as invalid without knowing what the score measures, how it was collected, and under what conditions. Use this example to practice checking authoritative sources rather than asking another model to confirm the claim.
 

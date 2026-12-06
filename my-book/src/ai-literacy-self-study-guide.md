@@ -2,7 +2,7 @@
 
 This guide supports independent completion of the final four sessions in the ten-session course. It assumes you have completed Sessions 1–6 and continue using the same fictional case. Work through the sequence on your own; discussion with colleagues is optional, not required. The [Self-Directed Practice Guide](self-directed-practice-guide.md) covers Sessions 1–6. The [Course Map and Assessment Plan](course-map-and-assessment-plan.md) is the definitive source for sequence and assessment timing.
 
-All nine fictional cases have equal standing; no discipline is the default. Use the case selected at the start of the course. Do not introduce real student records into an unapproved tool.
+All ten fictional cases are available, and Case 1 (vision and access) is the default. Use the case selected at the start of the course. Do not introduce real student records into an unapproved tool.
 
 ## How to complete this phase
 

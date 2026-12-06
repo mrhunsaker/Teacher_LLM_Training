@@ -25,8 +25,8 @@ Each lab can be completed with a district-approved LLM or offline through partne
 ### Participant steps
 
 1. Rewrite each weak prompt:
-   - “Create a plan for my student.”
-   - “Write an IEP goal for this task.”
+   - “Make an ECC plan for my student.”
+   - “Write an IEP goal for braille.”
    - “Look at this data and tell me if the student is making progress.”
    - “Tell me what technology this student should use.”
 2. Choose one fictional activity.
@@ -154,8 +154,8 @@ Use these headings in your record:
 4. **District Newsletter — Monthly updates**  
    “Here are this month's announcements and optional training links.”
 
-5. **Colleague — Route-practice note**  
-   “Please review the route-practice note when you can.” No due date or impact is stated.
+5. **O&M Colleague — Route practice coordination**  
+   “Can we confirm the route practice location before the next scheduled session?” No date is stated.
 
 6. **Meeting Organizer — Team meeting**  
    “Please respond to the invitation for the meeting scheduled next Tuesday.” No response deadline is stated.
@@ -213,7 +213,7 @@ Do not connect a real mailbox or permit autonomous sending, deleting, archiving,
 
 ### Select a continuing case
 
-Choose one role-relevant case from the [unified Buendía-family case collection](multidisciplinary-case-studies.md). All nine cases are equal options. Select one meaningful, observable task or professional workflow within your role and scope of practice—not an entire service area or domain.
+Choose one role-relevant case from the [unified Buendía-family case collection](multidisciplinary-case-studies.md). All ten cases are available; Case 1 (vision and access) is the default. Select one meaningful, observable task or professional workflow within your role and scope of practice—not an entire service area or domain.
 
 > [!IMPORTANT]
 > **Choose a small task.** A bounded task, such as one routine or one skill, produces an artifact you can test. A whole service area does not.

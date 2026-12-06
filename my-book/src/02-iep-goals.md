@@ -98,6 +98,12 @@ IDEA requires measurable annual goals and a statement of how progress toward goa
 > **Check the source yourself.** Confirm the current regulation text and any additional state or district requirements directly, rather than relying on an AI summary of the law. [Module 9](11-critical-evaluation-lab.md) practices this check.
 
 
+## Example goal draft (synthetic vision/access example)
+
+“Given a digital classroom handout on the district-approved device with the learner's documented access settings enabled, Learner A will independently locate and use the magnification control to set a readable view in at least 10 of 11 scored opportunities (greater than 90%) across three consecutive, separate instructional sessions, as measured by a task-analysis checklist.”
+
+This example is not a recommended goal for every student. The team must decide whether 10/11 opportunities, three sessions, and the stated conditions represent meaningful performance. Define “independently,” specify whether setup assistance is allowed, and consider performance with unfamiliar documents and in other classrooms.
+
 ## Important measurement distinction
 
 Report both accuracy and assistance. A learner may complete a task accurately with verbal cues, modeling, or physical guidance. Those data are valuable, but they should not be recorded as independent performance. Define prompt levels before collecting data.

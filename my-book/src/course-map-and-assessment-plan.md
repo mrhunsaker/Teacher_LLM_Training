@@ -7,7 +7,7 @@ This is the definitive self-study map for the course. It brings the six applied 
 - **Audience:** Special education professionals and classroom partners across disciplines.
 - **Structure:** 10 sessions. Sessions 1–6 and 8–10 normally take 75–90 minutes each. Session 7 normally takes 120–150 minutes because it includes Experiment 7.1.
 - **Sequence:** Sessions 1–6 build practical workflows; Sessions 7–10 build AI literacy, critical evaluation, and independent performance.
-- **Case:** Each participant selects one role-relevant fictional case from the [unified Buendía-family case collection](multidisciplinary-case-studies.md) and carries that same case through the modules and workbook. All nine cases have equal standing; no discipline is the default.
+- **Case:** Each participant selects one role-relevant fictional case from the [unified Buendía-family case collection](multidisciplinary-case-studies.md) and carries that same case through the modules and workbook. All ten cases are available; Case 1 (vision and access) is the default.
 - **Working method:** Plan → Refine → Build → Refine.
 - **Practice data:** Use fictional cases and synthetic data. Use real education information only in a specifically district-approved environment and in accordance with policy.
 
@@ -103,7 +103,7 @@ The standard sequence is ten sessions: nine of 75–90 minutes and Session 7 of 
 - Keyboard and screen-reader workflows used by participants.
 - Simulated email for the Copilot triage activity; personal or district inbox access is not required.
 
-Participants should know the professional standards and scope-of-practice requirements relevant to their own roles.
+No programming experience or ECC background is required for participants using non-vision cases. Participants should know the professional standards and scope-of-practice requirements relevant to their own roles.
 
 ## Decision boundaries
 

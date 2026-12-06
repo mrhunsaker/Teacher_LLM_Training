@@ -25,7 +25,7 @@ The participant will independently:
 
 ## Select a role-relevant scenario
 
-Choose one case from the [unified Buendía-family case collection](multidisciplinary-case-studies.md). Use the bounded task and relevant evidence from that case. All nine cases are equal options; there is no default discipline-specific scenario. Preserve the same performance outcomes and scoring rubric regardless of the selected case.
+Choose one case from the [unified Buendía-family case collection](multidisciplinary-case-studies.md). Use the bounded task and relevant evidence from that case. All ten cases are available; Case 1 (vision and access) is the default. Preserve the same performance outcomes and scoring rubric regardless of the selected case.
 
 Examples of equivalent bounded capstone tasks include:
 
@@ -34,6 +34,7 @@ Examples of equivalent bounded capstone tasks include:
 - **Speech-language pathology:** review synthetic communication samples or opportunity records; preserve communication modes, functions, partner supports, and prompt definitions without prescribing an AAC system or making a clinical decision.
 - **Mathematics reasoning:** inspect synthetic multi-step problem-solving data; distinguish comprehension, representation, strategy selection, computation, and checking rather than collapsing them into one score.
 - **Reading:** inspect synthetic reading data; distinguish the construct measured (for example, decoding, accuracy, fluency, vocabulary, or comprehension) and verify that materials and conditions are comparable.
+- **Vision and access:** use Úrsula's case to examine one bounded access task, if that case fits your role.
 - **Occupational therapy:** review a synthetic pencil-use and cutting observation record; keep each task separate and distinguish observed steps, prompts, materials, and setup without recommending an intervention or making a clinical decision.
 - **Physical therapy and school mobility:** review a fictional observation plan for one routine transition; record route, congestion, supports actually used, and conditions without staging an unsafe trial or making a clinical decision.
 - **Adaptive physical education:** inspect synthetic participation records; separate the intended skill, the number and quality of practice opportunities, adaptations, and instruction, without prescribing activities.

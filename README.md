@@ -1,8 +1,8 @@
 # Special Education Professional Learning: Practical LLM Use
 
-A ten-session professional-learning course for special education teachers, teachers of deaf and hard-of-hearing students, school psychologists, speech-language pathologists (SLPs), occupational therapists (OTs), physical therapists (PTs), adapted physical education (APE) teachers, general education teachers, related-service providers, and classroom partners.
+A ten-session professional-learning course for special education teachers, teachers of students with visual impairments (TVIs), teachers of deaf and hard-of-hearing students, school psychologists, speech-language pathologists (SLPs), occupational therapists (OTs), physical therapists (PTs), adapted physical education (APE) teachers, general education teachers, related-service providers, and classroom partners.
 
-The course teaches bounded, privacy-conscious use of large language models (LLMs) and Microsoft 365 Copilot for educational planning, related-service workflows, IEP-related preparation, observation, progress monitoring, data review, and professional communication. Participants select one fictional case from a unified Buendía-family collection and use it throughout the course. All nine cases have equal standing and follow the same learning pathway; no discipline is the default.
+The course teaches bounded, privacy-conscious use of large language models (LLMs) and Microsoft 365 Copilot for educational planning, related-service workflows, IEP-related preparation, observation, progress monitoring, data review, and professional communication. Participants select one fictional case from a unified Buendía-family collection and use it throughout the course. All ten cases follow the same learning pathway. Case 1 (vision and access) is the default case; choose another if it better fits your professional role.
 
 ## Start here
 
@@ -52,7 +52,7 @@ The professional remains responsible for decisions within their role. AI does no
 
 ## Selecting a case
 
-Choose one of the nine fictional cases in the [unified Buendía-family case collection](my-book/src/multidisciplinary-case-studies.md): José Arcadio (deaf and hard-of-hearing education), Aureliano (school psychology), Amaranta (speech-language pathology), Rebeca (mathematics reasoning), Arcadio (reading), Fernanda (occupational therapy), Petra (physical therapy), Melquíades (adaptive physical education), and Pilar (general-education Tier 3 reading intervention). These are equal options, not nine required assignments. Use one case throughout the modules and workbook. Each case identifies known facts, unknowns, a bounded practice task, and professional boundaries.
+Choose one of the ten fictional cases in the [unified Buendía-family case collection](my-book/src/multidisciplinary-case-studies.md): Úrsula (vision and access; the default case), José Arcadio (deaf and hard-of-hearing education), Aureliano (school psychology), Amaranta (speech-language pathology), Rebeca (mathematics reasoning), Arcadio (reading), Fernanda (occupational therapy), Petra (physical therapy), Melquíades (adaptive physical education), and Pilar (general-education Tier 3 reading intervention). These are alternatives, not ten required assignments. Use one case throughout the modules and workbook. Each case identifies known facts, unknowns, a bounded practice task, and professional boundaries.
 
 ## Participant and self-directed learning resources
 
@@ -71,6 +71,7 @@ Choose one of the nine fictional cases in the [unified Buendía-family case coll
 The [Final Special Education Capstone Workbook](my-book/src/08-final-workbook.md) is a text-based Markdown workbook within the course. It is not a separate Excel file. CSV files provide spreadsheet-ready practice data and templates:
 
 - [Synthetic example progress-monitoring data](my-book/src/progress-monitoring-example.csv)
+- [TVI data-collection template](my-book/src/tvi-data-collection-template.csv) — vision-specific.
 - [Classroom data-collection template](my-book/src/classroom-data-collection-template.csv) — adapt for other disciplines.
 - [Improving progress dataset](my-book/src/datasets/improving-progress.csv)
 - [Variable performance dataset](my-book/src/datasets/variable-performance.csv)
@@ -82,7 +83,7 @@ No standalone XLSX workbook is included in this repository.
 
 - Use fictional or synthetic information for course practice. Removing a name alone does not establish de-identification.
 - For real work, use only specifically district-approved tools and data workflows; follow privacy, retention, sharing, and reporting requirements.
-- Do not infer communication, behavior, cognition, literacy, independence, or educational need from a diagnosis, eligibility label, test score, grades, or device ownership alone.
+- Do not infer functional vision, communication, behavior, cognition, literacy, independence, or educational need from a diagnosis, eligibility label, test score, acuity, grades, or device ownership alone.
 - Distinguish independent from prompted performance. Define valid opportunities, operational measures, accommodations, communication modes, and task conditions.
 - The greater-than-90%-across-three-sessions rule is a configurable training convention, not an IDEA or universal legal standard.
 - LLM output and spreadsheet flags are aids, not authorities. Verify claims, calculations, and sources.

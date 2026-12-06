@@ -31,7 +31,7 @@ Each lab can be completed with a district-approved LLM or offline through partne
    - “Tell me what technology this student should use.”
 2. Choose one fictional activity.
 3. Identify the task, audience, relevant facts, excluded information, constraints, output, and stop condition.
-4. Write a complete prompt using the [bounded prompt template](prompt-library.md#1-bounded-prompt-template).
+4. Write a complete prompt using the [bounded prompt template](prompt-library.md#1-bounded-prompt-and-task-specification).
 5. Review the response. Identify:
    - One unsupported claim.
    - One assumption.
@@ -72,7 +72,7 @@ A fictional learner is practicing a school-based task with six observable steps.
 1. Define an independent step and any relevant prompt levels.
 2. Identify conditions that must remain consistent or be documented.
 3. List missing information, including prompt definitions, task difficulty, setting, materials, and learner perspective.
-4. Use the [goal-development prompt](prompt-library.md#3-educational-goal-development-and-measurement) to brainstorm up to three target options.
+4. Use the [goal-development prompt](prompt-library.md#3-goal-or-outcome-development-and-measurement) to brainstorm up to three target options.
 5. Review each option for observable behavior, conditions, measurement, and individualized criterion.
 6. Explain why a fixed greater-than-90% criterion may or may not fit this task.
 
@@ -105,7 +105,7 @@ The fields include session, opportunities, independent correct responses, prompt
 
 1. Calculate independent accuracy for at least three sessions by hand.
 2. Describe the pattern without explaining why it happened.
-3. Ask the model to review the dataset using the [data-analysis prompt](prompt-library.md#5-data-analysis-and-progress-review).
+3. Ask the model to review the dataset using the [data-analysis prompt](prompt-library.md#6-data-analysis-and-progress-review).
 4. Check arithmetic and every claim against the raw rows.
 5. Identify at least three competing explanations.
 6. State what additional evidence would distinguish those explanations.
@@ -138,7 +138,7 @@ Use these headings in your record:
 
 **Purpose:** Produce an advisory action report without inventing deadlines or taking actions in a mailbox.
 
-**Practice boundary:** All messages below are fictional. Use the [email-triage prompt](prompt-library.md#7-morning-email-action-report). Do not connect a real mailbox during this lab.
+**Practice boundary:** All messages below are fictional. Use the [email-triage prompt](prompt-library.md#14-morning-email-action-report). Do not connect a real mailbox during this lab.
 
 ### Simulated messages
 

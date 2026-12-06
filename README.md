@@ -4,6 +4,22 @@ A ten-session professional-learning course for special education teachers, teach
 
 The course teaches bounded, privacy-conscious use of large language models (LLMs) and Microsoft 365 Copilot for educational planning, related-service workflows, IEP-related preparation, observation, progress monitoring, data review, and professional communication. Participants select one fictional case from a unified Buendía-family collection and use it throughout the course. All ten cases follow the same learning pathway. Case 1 (vision and access) is the default case; choose another if it better fits your professional role.
 
+## What you need
+
+- **A web browser** to read the book. The included GitHub Actions workflow publishes it to GitHub Pages; the address depends on your repository settings. You can also build it locally (see [Build and preview the mdBook](#build-and-preview-the-mdbook)).
+- **A district-approved AI tool.** Participants without one can use the offline options in the practice labs. For [Experiment 7.1](my-book/src/09-ai-literacy-foundations.md#experiment-71-same-question-new-chat-different-answer) in Session 7, you need **two different chat-based AI tools from different companies** (for example, two of ChatGPT, Claude, Microsoft Copilot, or Gemini). The experiment uses only invented data.
+- **A spreadsheet program** (Excel) for Sessions 4, 5, and 7.
+- **A word processor** for your prompt log, evidence portfolio, and the Experiment 7.1 record.
+- **No programming experience.** The scripts in this repository are for course authors, not participants.
+
+**Time.** Sessions 1–6 and 8–10 take about 75–90 minutes each. Session 7 takes about 120–150 minutes because it includes Experiment 7.1. The full course is about 13–16 hours of planned learning activities.
+
+## How to read the book
+
+- **Callouts.** Colored boxes mark notes, tips, important requirements, warnings, and cautions. The legend is in [Getting Started](my-book/src/getting-started.md#how-to-read-the-callouts-in-this-course). Treat **Caution** boxes as stop-and-confirm points.
+- **Diagrams.** Sixteen diagrams show the course roadmap, the Plan → Refine → Build → Refine cycle, the prompt, data, and email workflows, the Experiment 7.1 procedure, how deterministic and probabilistic processes differ, and the review and privacy decision flows. Each has alt text and a complete text description directly beneath it, so nothing depends on seeing the image.
+- **Experiment 7.1.** In Session 7 you run the same data-interpretation prompt twice in one AI tool (deleting the chat between runs) and once in a second tool, then compare the responses and check the arithmetic in a spreadsheet. The experiment shows that chat-based AI tools do not give one fixed answer, and it introduces deterministic versus probabilistic inference.
+
 ## Start here
 
 1. Read the [Course Overview](my-book/src/summary.md).
@@ -15,18 +31,18 @@ The course teaches bounded, privacy-conscious use of large language models (LLMs
 
 ## Ten-session curriculum map
 
-| Session | Focus | Participant evidence |
-|---|---|---|
-| 1 | Bounded prompting | Prompt and revision |
-| 2 | Plan, Refine, and brainstorm role-appropriate goals or targets | Planning brief and candidate target options |
-| 3 | Data collection and operational measurement | Operational definition and aligned data tool |
-| 4 | Excel progress monitoring | Excel-ready tracker and verified data summary |
-| 5 | Data-based decisions and refinement | Data interpretation and next-step plan |
-| 6 | Copilot email triage using simulated messages | Advisory action report with source verification |
-| 7 | AI literacy foundations | Explanation of model limits and tool selection; Experiment 7.1 comparison record |
-| 8 | Misconceptions and failure analysis | E/I/U/X annotation and revised prompt |
-| 9 | Critical evaluation | Verified claims, calculations, sources, accessibility, and privacy review |
-| 10 | Independent performance capstone | Artifact, verification record, reflection, and 0–3 capstone rubric |
+| Session | Focus | Time | Participant evidence |
+|---|---|---|---|
+| 1 | Bounded prompting | 75–90 min | Prompt and revision |
+| 2 | Plan, Refine, and brainstorm role-appropriate goals or targets | 75–90 min | Planning brief and candidate target options |
+| 3 | Data collection and operational measurement | 75–90 min | Operational definition and aligned data tool |
+| 4 | Excel progress monitoring | 75–90 min | Excel-ready tracker and verified data summary |
+| 5 | Data-based decisions and refinement | 75–90 min | Data interpretation and next-step plan |
+| 6 | Copilot email triage using simulated messages | 75–90 min | Advisory action report with source verification |
+| 7 | AI literacy foundations, including Experiment 7.1 | 120–150 min | Explanation of model limits and tool selection; Experiment 7.1 comparison record |
+| 8 | Misconceptions and failure analysis | 75–90 min | E/I/U/X annotation and revised prompt |
+| 9 | Critical evaluation | 75–90 min | Verified claims, calculations, sources, accessibility, and privacy review |
+| 10 | Independent performance capstone | 75–90 min | Artifact, verification record, reflection, and 0–3 capstone rubric |
 
 Sessions 1–6 are detailed in the [Self-Directed Practice Guide](my-book/src/self-directed-practice-guide.md). Sessions 7–10 are detailed in the [AI Literacy Self-Study Guide](my-book/src/ai-literacy-self-study-guide.md). Together, these guides provide the complete independent learning pathway.
 
@@ -76,6 +92,7 @@ The [Final Special Education Capstone Workbook](my-book/src/08-final-workbook.md
 - [Improving progress dataset](my-book/src/datasets/improving-progress.csv)
 - [Variable performance dataset](my-book/src/datasets/variable-performance.csv)
 - [Possible plateau dataset](my-book/src/datasets/possible-plateau.csv)
+- [Experiment 7.1 invented data](my-book/src/datasets/experiment-7-1-invented-data.csv) — the data used in the Session 7 experiment.
 
 No standalone XLSX workbook is included in this repository.
 
@@ -108,7 +125,7 @@ The generator processes every Markdown file in `my-book/handouts/markdown/`. The
 
 ## Build and preview the mdBook
 
-Install [mdBook](https://rust-lang.github.io/mdBook/) using the instructions for your operating system. The book configuration is `my-book/book.toml`; the navigation and chapter content are maintained in `my-book/src/SUMMARY.md` and `my-book/src/`.
+Install [mdBook](https://rust-lang.github.io/mdBook/) **version 0.5 or later** using the instructions for your operating system. Check with `mdbook --version`. Earlier versions do not render the callout boxes (`> [!NOTE]` and similar), which would appear as plain quoted text. The book configuration is `my-book/book.toml`; the navigation and chapter content are maintained in `my-book/src/SUMMARY.md` and `my-book/src/`.
 
 From the repository root, run:
 
@@ -140,8 +157,97 @@ The PDF sources in `my-book/docs/pandoc/pdf/src/` are Pandoc native-format docum
 
 ## Accessibility and release checks
 
-The course is text-first. Essential content is not conveyed only through images or color. Tables should remain simple, and graph interpretation should have a text explanation. Before release, complete the [Accessibility and Release QA Checklist](my-book/src/accessibility-and-release-checklist.md). Verify internal links, rendered heading hierarchy, keyboard navigation, and representative content using the screen readers and access technologies used by participants. A successful mdBook build does not by itself establish accessibility; record the test environment and results.
+The course is text-first. Essential content is not conveyed only through images or color. Every diagram has alt text and a full text description directly beneath it. Tables should remain simple, and graph interpretation should have a text explanation. Before release, complete the [Accessibility and Release QA Checklist](my-book/src/accessibility-and-release-checklist.md). Verify internal links, rendered heading hierarchy, keyboard navigation, and representative content using the screen readers and access technologies used by participants. A successful mdBook build does not by itself establish accessibility; record the test environment and results.
 
+
+## Repository layout
+
+```text
+my-book/
+  book.toml               mdBook configuration
+  custom.css              site styling
+  src/                    all chapters, guides, datasets, and images (edit here)
+    SUMMARY.md            navigation and chapter order
+    images/               diagram PNGs (used in lessons) and SVGs (editable sources)
+    datasets/             CSV practice datasets
+    pdf-style.tex         LaTeX styling for the PDF, including callout boxes
+  handouts/               Markdown sources, generated DOCX files, and the generator
+  scripts/diagrams/       diagram generator scripts
+  docs/                   generated output (HTML and PDF); do not edit by hand
+mdbook_generate.sh/.ps1   build the book and the companion PDF
+pandoc_generate.sh/.ps1   build only the PDF
+canvas_api_full_curriculum_sync.py   export to Canvas (see CANVAS_EXPORT_README.md)
+.github/workflows/        publish to GitHub Pages; regenerate handout DOCX files
+```
+
+## Authoring conventions
+
+**Callouts.** Use mdBook's built-in blockquote syntax. The first line names the type, and the box content follows on lines that start with `>`:
+
+```markdown
+> [!WARNING]
+> **Watch for scope creep.** If the model starts drafting goals before you asked, stop.
+```
+
+| Type | Use it for |
+|---|---|
+| `NOTE` | Background, context, or a clarification |
+| `TIP` | A shortcut or a good practice |
+| `IMPORTANT` | Something required to complete the activity correctly |
+| `WARNING` | A common error or a risk to accuracy, scope, or privacy |
+| `CAUTION` | A risk to a student, to privacy, or to a professional decision |
+
+Only these five types exist, and they do not take custom titles, so begin the text with a bold lead-in instead. Leave a blank line before and after each callout, and do not place one directly against another blockquote.
+
+**Figures.** Every diagram needs both of these in the lesson Markdown:
+
+```markdown
+![Short alt text: diagram type, main parts, and that a full description follows.](images/example.png)
+
+*Figure 1.1. Caption.*
+
+**Text description of Figure 1.1.** The full content of the diagram, in reading order, as a list or short paragraphs.
+```
+
+Put the meaning in the box text, not in color alone.
+
+**Fictional data.** All students, observations, and data in the course are invented. Do not add real student information to the repository.
+
+**Case references.** There are ten cases, and Case 1 (Úrsula, vision and access) is the default. If you add or remove a case, search for every count and case list (README, `summary.md`, `getting-started.md`, the course map, both guides, the labs, the capstone, and the handout workbook) so they stay consistent.
+
+**Before you commit.**
+
+1. Run `mdbook build` from `my-book/` and check for warnings.
+2. Check that new internal links and anchors resolve. Heading anchors are the lowercased heading text with spaces turned into hyphens and punctuation removed.
+3. If you edited a handout source, regenerate the DOCX files.
+4. If you edited a diagram, regenerate the images (next section) and update the text description.
+
+## Diagram generator
+
+The diagrams are generated by scripts, so they can be edited and rebuilt consistently. The scripts write SVG (editable source) and PNG (used in the lessons, because the PDF build cannot embed SVG reliably) into `my-book/src/images/`.
+
+    python -m pip install -r my-book/scripts/diagrams/requirements.txt
+    python my-book/scripts/diagrams/build_diagrams.py
+
+The scripts need Python 3, Pillow, CairoSVG (which needs the Cairo graphics library), and the DejaVu Sans font. See [the diagram generator README](my-book/scripts/diagrams/README.md) for the file list, which lesson uses each image, and how to add or change a diagram.
+
+## Export to a learning management system
+
+`canvas_api_full_curriculum_sync.py` can export the book as an IMS Common Cartridge package for Canvas without any credentials, or sync directly through the Canvas API. The recommended path is the offline export:
+
+    python -m pip install markdown
+    python canvas_api_full_curriculum_sync.py --export-imscc dist/curriculum.imscc
+
+See [CANVAS_EXPORT_README.md](CANVAS_EXPORT_README.md) for both workflows.
+
+## Troubleshooting
+
+- **Callouts appear as plain quoted text.** Your mdBook is older than 0.5. Upgrade it.
+- **Images are missing in the built book.** Confirm the files exist in `my-book/src/images/` and that the Markdown path is relative to the chapter (`images/name.png`).
+- **Diagram text is cut off or fonts look wrong.** Install DejaVu Sans, or set `DIAGRAM_FONT_DIR` to the folder that holds it.
+- **The PDF build fails.** Check `.env`, Pandoc, XeLaTeX, and the Eisvogel template as described in [Build the companion PDF](#build-the-companion-pdf).
+- **The Word handouts did not update.** Run `python my-book/handouts/scripts/build_handouts.py` and commit both the Markdown source and the DOCX.
+- **The "edit this page" link in the book returns a 404.** Check `edit-url-template` in `my-book/book.toml`.
 
 ## Standalone participant handouts
 

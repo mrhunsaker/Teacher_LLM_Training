@@ -10,7 +10,7 @@ preferred-dark-theme = "navy"
 git-repository-url = "https://github.com/mrhunsaker/Teacher_LLM_Training"
 git-repository-icon = "fab-github"
 additional-css = ["custom.css"]
-edit-url-template = "https://github.com/mrhunsaker/Teacher_LLM_Training/edit/master/guide/{path}"
+edit-url-template = "https://github.com/mrhunsaker/Teacher_LLM_Training/edit/main/my-book/{path}"
 admonitions = true
 mathjax-support = true
 sidebar-header-nav = true
@@ -49,18 +49,12 @@ show-hidden-lines = true
 output-file = "TeacherLLMTraining.pdf"
 to = "latex"
 pdf-engine = "xelatex"
-<<<<<<< Updated upstream
 file-scope = true 
 number-sections = true 
 standalone = true 
-=======
-file-scope = true
-number-sections = true
-standalone = true
->>>>>>> Stashed changes
-table-of-contents = true
-list-tables = true
-include-in-header = ["src/pdf-style.tex"]
+table-of-contents = true 
+list-tables = true 
+include-in-header = "src/pdf-style.tex"
 
 [output.pandoc.markdown.extensions]
 math = true

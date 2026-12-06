@@ -58,7 +58,7 @@ Use the assessments at four points:
 
 | When | Assessment | Purpose |
 |---|---|---|
-| Before Session 1 | [Applied-course pre-assessment](participant-assessments.md#pre-assessment) | Establish initial practical judgment about prompts, evidence, measurement, data, email triage, privacy, and professional responsibility |
+| Before Session 1 | [Applied-course pre-assessment](participant-assessments.md) | Establish initial practical judgment about prompts, evidence, measurement, data, email triage, privacy, and professional responsibility |
 | Immediately before Session 7 | [AI-literacy pre-assessment](ai-literacy-assessment.md#pre-assessment) | Establish initial understanding of LLM limits, verification, privacy, and when not to use AI |
 | During Session 10 | [Independent capstone](12-independent-performance-capstone.md) | Demonstrate independent performance on a bounded fictional task; score with the capstone's separate 0–3 rubric |
 | After the Session 10 capstone | Both parallel post-assessments | Compare item-level learning patterns and identify next-step practice priorities |
